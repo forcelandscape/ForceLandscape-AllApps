@@ -780,7 +780,7 @@ async function loadSys(){
    ÇİZİM
    ============================================================ */
 const TABS = [
-  ["durum","Durum"], ["uygulamalar","Uygulamalar"], ["letterbox","Letterbox"],
+  ["durum","Durum"], ["uygulamalar","Uygulamalar"], ["letterbox","Letterbox"], ["cerezler","YouTube Çerezleri"],
   ["kontrol","Kontrol"], ["olaylar","Olaylar"], ["kayitlar","Kayıtlar"], ["cihaz","Cihaz"],
   ["ayarlar","Ayarlar"], ["yardim","Yardım"]
 ];
@@ -871,6 +871,7 @@ async function render(){
     v.innerHTML = viewCihaz();
   }
   else if(TAB === "ayarlar") v.innerHTML = viewAyarlar();
+  else if(TAB === "cerezler"){ v.innerHTML = viewCerezler(); cerezKur(); }
   else v.innerHTML = viewYardim();
   window.scrollTo(0, y);
   if(TAB === "kayitlar") await fillLog();
@@ -1436,6 +1437,50 @@ function viewAyarlar(){
 }
 
 /* ---------------- YARDIM ---------------- */
+/* ---------------- YOUTUBE ÇEREZ ARACI ---------------- */
+function cerzEsc(s){ return String(s===undefined||s===null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;"); }
+const CEREZ_ALANLAR = ["SID","HSID","SSID","SAPISID","__Secure-3PAPISID","__Secure-1PAPISID","LOGIN_INFO"];
+function viewCerezler(){
+  const ornek = JSON.stringify([{name:"SID","value":"g.a000..."},{name:"HSID","value":"AQ256..."},{name:"SSID","value":"AccGuz..."},{name:"SAPISID","value":"tB5wOPy..."},{name:"__Secure-3PAPISID","value":"lHDTaHHE..."},{name:"__Secure-1PAPISID","value":"lHDTaHHE..."},{name:"LOGIN_INFO","value":"AFmmF2sw..."}],null,1);
+  return `<div class="card">
+    <h2>YouTube Çerezleri <span class="hint">— uygulama giriş yapma yardımı</span></h2>
+    <div class="hint">Tarayıcıda youtube.com açıkken: <b>F12 → Application → Cookies → https://www.youtube.com → sağ tık → “Copy all as JSON”</b>. Aşağıya yapıştır, “Çöz” basın ve çıkan metni uygulamadaki çerez kutusuna yapıştırın (SID=...; HSID=...; …). İşlem tamamen cihazınızda kalır; çerez verisi dışarı gönderilmez.</div>
+    <textarea id="cerezJson" rows="7" class="mono" placeholder="JSON dizisini buraya yapıştırın">${cerzEsc(ornek)}</textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="primary" id="cerezCoz">Çöz &amp; Hazırla</button>
+      <button class="sm ghost" id="cerezTemizle">Temizle</button>
+    </div>
+    <div id="cerezSonuc" style="margin-top:12px;display:none"></div>
+  </div>`;
+}
+function cerezKur(){
+  const el=$("cerezJson"), btn=$("cerezCoz"), temizle=$("cerezTemizle"), sonuc=$("cerezSonuc");
+  if(!el||!btn) return;
+  const kopala=(v,msg)=>{ if(!v){ toast("kopyalanacak metin yok"); return; } copyText(v, msg||"kopyalandı"); };
+  btn.onclick=()=>{
+    let arr;
+    try{ arr=JSON.parse(el.value||""); }catch(e){ toast("Geçersiz JSON: "+(e.message||e)); return; }
+    if(!Array.isArray(arr)){ toast("JSON bir dizi olmalı (Chrome “Copy all as JSON” biçimi)"); return; }
+    const map={};
+    for(const c of arr){ if(c&&c.name) map[String(c.name)] = String(c.value===undefined?"":c.value); }
+    const eksik=CEREZ_ALANLAR.filter(a=>!(a in map));
+    let html="";
+    if(eksik.length) html+=`<div class="warnbox">Dikkat: şunlar eksik → ${eksik.join(", ")}. İlgili kutular boş kalabilir.</div>`;
+    html+=`<div class="grid">`;
+    for(const a of CEREZ_ALANLAR){
+      const v=map[a]||"";
+      html+=`<div class="card"><div class="kv"><b>${cerzEsc(a)}</b><span style="display:flex;align-items:center;gap:6px"><span class="copyable mono" style="display:inline-block;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${cerzEsc(v)||"<i>yok</i>"}</span>${v?`<button class="sm" data-copy="${cerzEsc(v)}">kopyala</button>`:"<span class=\"b skip\" style=\"font-size:10px\">yok</span>"}</span></span></div></div>`;
+    }
+    html+=`</div>`;
+    const metin=CEREZ_ALANLAR.map(a=>a+"="+ (map[a]||"")).join("; ");
+    html+=`<div class="card" style="margin-top:10px"><div class="kv"><b>Uygulamaya yapıştırılacak metin</b><span><textarea id="cerezMetin" readonly rows="2" class="mono copyable">${cerzEsc(metin)}</textarea><button class="sm" id="cerezKopala">Hepsini kopyala</button></span></div><div class="hint" style="margin-top:6px">Uygulamadaki tek kutulara yukarıdan tek tek kopyalayabilir ya da bu metni tek seferde yapıştırabilirsin. Çerezler süresi dolduğunda işlemi tekrarla.</div></div>`;
+    sonuc.innerHTML=html;
+    sonuc.style.display="block";
+    const k=$("cerezKopala"); if(k) k.onclick=()=>kopala(metin,"çerez metni panoya kopyalandı");
+  };
+  temizle.onclick=()=>{ el.value=""; sonuc.style.display="none"; sonuc.innerHTML=""; toast("temizlendi"); };
+}
+
 function viewYardim(){
   return `
   <div class="card">
