@@ -52,6 +52,8 @@ ADIM 2 — BUNDAN SONRA TEK GIRECEGIN YER: USB KOKUNDEKI ANA MENU!
       [12] WinPE / Siyah Ekran Kurtarma Sihirbazi (PowerShell gerekmez: RevertPendingActions,
            ExplorerPatcher dxgi.dll yedekleme/geri alma, bcdboot UEFI onarimi, cevrimdisi SFC/CHKDSK)
       [13] Dosya SHA-256/MD5 dogrulama
+  [C]  CEVRIMDISI INDIRICI — USB'yi GERCEK surucu dosyalariyla doldurur
+       (Kuru kosu / Cekirdek ~1.2 GB / Hepsi ~3.7 GB)  -> CEVRIMDISI_LISTE.md
   [S]  SURUCU EKOSISTEMI v6.0 — 24 kategori / 254 resmi surucu kaydi
        (USB kokunde S_SURUCU_EKOSISTEMI.bat veya Suruculer\0_SURUCU_MERKEZI.bat)
        [A] akilli kurulum · [E] eksik aygitlar · [M] kapsam matrisi · [L] Linux

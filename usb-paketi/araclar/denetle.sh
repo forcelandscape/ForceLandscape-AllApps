@@ -1,41 +1,18 @@
 #!/usr/bin/env bash
-# Tum paket denetimi: sozdizimi + semantik + katalog + tutarlilik
+# Tum paket denetimi: sozdizimi + semantik + katalog + cevrimdisi + tutarlilik
 set -u
 cd "$(dirname "$0")/.."
 echo "== 1) pslex (tirnak/parantez/here-string) =="
 python3 araclar/pslex.py $(find . -name "*.ps1" | sort) | grep -v "^OK" || echo "  hepsi OK"
 echo
-echo "== 2) pslint (semantik: P1 hashtable, P2 bos kosul, P3 Matches, P7 -not -op, P9 yerel eylem) =="
+echo "== 2) pslint (semantik: P1 hashtable, P2 bos kosul, P3 Matches, P7 -not -op, P9 yerel eylem, P10 menu tusu) =="
 python3 araclar/pslint.py $(find . -name "*.ps1" | sort) --katalog sablon/Suruculer/suruculer.json | grep -vE "^OK" || echo "  hepsi OK"
 echo
-echo "== 3) katalog butunlugu =="
-python3 - <<'PY'
-import json, collections, sys
-d = json.load(open('sablon/Suruculer/suruculer.json', encoding='utf-8'))
-h = []
-ids = [c['id'] for c in d['kategoriler']]
-if d['schema'] != 'surucu-ekosistemi/v1': h.append('schema')
-if len(ids) != 24: h.append(f'kategori sayisi {len(ids)} (24 bekleniyor)')
-if len(d['kapsam_matrisi']) < 30: h.append('kapsam_matrisi < 30')
-for m in d['kapsam_matrisi']:
-    for kc in m['kategoriler']:
-        if kc not in ids: h.append('matris ref ' + kc)
-seen = set()
-for r in d['suruculer']:
-    if r['id'] in seen: h.append('tekrar id ' + r['id'])
-    seen.add(r['id'])
-    if r['yontem'] in ('page', 'direct', 'github') and not r['url'].startswith('https://'):
-        h.append('https degil ' + r['id'])
-    if r['kategori'] not in ids: h.append('bilinmeyen kategori ' + r['id'])
-for c in d['kategoriler']:
-    if not (c.get('kesif') or '').strip(): h.append('kesif bos ' + c['id'])
-    if not (c.get('kapsam_notu') or '').strip(): h.append('kapsam_notu bos ' + c['id'])
-y = collections.Counter(r['yontem'] for r in d['suruculer'])
-print(f"  {len(ids)} kategori / {len(d['suruculer'])} kayit / {len(d['kapsam_matrisi'])} kapsam sinifi")
-print("  yontem:", dict(y))
-print("  HATA:", h if h else "yok")
-sys.exit(1 if h else 0)
-PY
+echo "== 3) suruculer.json (24 kategori katalogu) =="
+python3 araclar/kontrol_katalog.py
+echo
+echo "== 3b) cevrimdisi.json (indirici katalogu) =="
+python3 araclar/kontrol_cevrimdisi.py
 echo
 echo "== 4) kodlama/satir sonu =="
 python3 - <<'PY'

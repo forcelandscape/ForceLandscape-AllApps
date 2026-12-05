@@ -11,6 +11,20 @@ hangi kategoriyle kapandigini (ya da neden kapanmadigini) satir satir gosterir.
 
 ---
 
+## 0. ONCE BUNU OKU: USB'de gercekten surucu var mi?
+
+**Hayir.** Bu depoda sadece katalog (adresler) var, **surucu dosyalari yok**.
+Gercek dosyalari indirmek icin: `CEVRIMDISI_INDIRICI.bat`
+
+| Soru | Cevap |
+|---|---|
+| Cekirdek set (~1.2 GB) | DirectX, VC++ x64+x86, 7-Zip, SDIO, Realtek LAN, Intel Wi-Fi, AMD chipset, NVIDIA GPU |
+| Tam set (~3.7 GB) | + eski VC++ yillari, .NET 8, Intel BT/Chipset/Ethernet, AMD Radeon, Realtek Audio |
+| Otomatik olmayan | **195 kayit** - uretici sayfasindan elle secilir |
+| 128 GB USB | 3.7 GB surucu + 28 GB ISO = ~32 GB, **96 GB bos kalir** |
+
+Tam liste: **`CEVRIMDISI_LISTE.md`**
+
 ## 1. Ne ile baslamaliyim? (60 saniye)
 
 | Adim | Yapilacak | Dosya |

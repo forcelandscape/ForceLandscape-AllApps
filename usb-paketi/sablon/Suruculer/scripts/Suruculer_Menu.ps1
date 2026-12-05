@@ -468,6 +468,7 @@ while ($true) {
     Write-Host "  [H] Hepsini listele (arama)" -ForegroundColor Green
     Write-Host "  [M] Kapsam matrisi (hangi donanim -> hangi kategori)" -ForegroundColor Green
     Write-Host "  [L] Linux surucu yardimcisi betigi uret (20_Linux_Firmware)" -ForegroundColor Green
+    Write-Host "  [C] CEVRIMDISI INDIRICI (USB'yi gercek dosyalarla doldur)" -ForegroundColor Magenta
     Write-Host ""
     Write-Host "  KATEGORILER:" -ForegroundColor Yellow
     $i = 0
@@ -496,6 +497,28 @@ while ($true) {
         Write-Host "             bash 00_LINUX_SURUCU_YARDIMCISI.sh liste" -ForegroundColor Cyan
         Write-Host "             bash 00_LINUX_SURUCU_YARDIMCISI.sh kur" -ForegroundColor Cyan
         [void](Read-Host "`n  Enter")
+        continue
+    }
+    if ($sec -match '^(?i)c$') {
+        Clear-Host
+        Write-Baslik2 "CEVRIMDISI INDIRICI"
+        $ind = Join-Path $PSScriptRoot "CevrimdisiIndirici.ps1"
+        if (Test-Path -LiteralPath $ind) {
+            $usbHarf = [System.IO.Path]::GetPathRoot($surucuDizin).TrimEnd(':\')
+            Write-Host ("  Hedef USB: " + $usbHarf) -ForegroundColor Cyan
+            Write-Host "  [1] Kuru kosu (plan + boyut)" -ForegroundColor White
+            Write-Host "  [2] Cekirdek indir (~1.2 GB)" -ForegroundColor White
+            Write-Host "  [3] Hepsi indir (~3.7 GB)" -ForegroundColor White
+            Write-Host "  [0] Geri" -ForegroundColor DarkGray
+            $sc = (Read-Host "  Secim").Trim()
+            if ($sc -eq "1") { & $ind -UsbDrive $usbHarf -KuruKosu }
+            elseif ($sc -eq "2") { & $ind -UsbDrive $usbHarf -SadeceCekirdek }
+            elseif ($sc -eq "3") { & $ind -UsbDrive $usbHarf }
+            [void](Read-Host "`n  Enter")
+        } else {
+            Write-Host ("  [HATA] Bulunamadi: " + $ind) -ForegroundColor Red
+            [void](Read-Host "`n  Enter")
+        }
         continue
     }
     if ($sec -match '^(?i)a$') { Show-AkilliKurulum; continue }
