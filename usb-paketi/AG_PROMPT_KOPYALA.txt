@@ -1,0 +1,107 @@
+﻿AG ICIN KOPYALA-YAPISTIR GOREV TALIMATI — v4 (BURADAN ASAGISINI AG'YE VER)
+=======================================================================
+
+GOREV: `Hazir_USB_Paketi` klasorundeki hazir altyapiyi kullanarak Windows 10/11 uzerinde
+MEVCUT Ventoy USB'sini SILMEDEN Win10 + Win11 coklu kurulum, cift-boot ve 55 programlik
+format-sonrasi kurulum paketiyle INSAN MUDAHALESI OLMADAN eksiksiz hale getir.
+
+1) PAKETI AC VE INCELE
+   - Paket: `Hazir_USB_Paketi.zip` (Google Drive klasoru: https://drive.google.com/drive/folders/1FZnqK0Xv2DGLzT_Uq31SH3yI9ABcVxvn)
+   - Tum indirme linkleri, yedek aynalar ve SHA-256/MD5 kilitleri `manifest.json`, `ek_manifest.json`,
+     `v4_manifest.json` ve `sablon/Format_Sonrasi/kisisel_programlar.json` icindedir.
+   - Rastgele web sitelerinden link arama; yalnizca bu manifestlerdeki dogrulanmis kaynaklari kullan.
+
+2) SURUCU GUVENLIGI (COK ONEMLI — MEVCUT G: USB'SI SILINMEYECEK!)
+   - Once `Get-Disk | Where-Object BusType -eq 'USB'` ile takili USB diskleri listele.
+   - Kullanicinin mevcut `Ventoy (G:)` belleginde 5 ISO + 67 INF surucu yedegi + yedekler VARDIR.
+   - Mevcut USB'de KESINLIKLE `-ConfirmUsbWipe` KULLANMA, format atma, bolum silme!
+   - `-ConfirmUsbWipe` YALNIZCA kullanici acikca "bos USB'yi sifirdan kur" derse kullanilabilir;
+     birden fazla USB takiliysa ve hedef harf kesin degilse DUR.
+
+3) MEVCUT USB'YI v4'E TAMAMLAMA (Yonetici terminalden paket klasorunde)
+   Temel komut (tek Ventoy USB takiliysa `-UsbDrive auto` da olur):
+     `.\AG_EKSIKSIZ_TAMAMLA_YONETICI.bat -UsbDrive G`
+   Kullanicinin indirdigi Ghost Win11 dosyasi `G-W11.P.24H2.U20.WPE64`:
+     - Once su yerlerde ara: `%USERPROFILE%\Downloads`, `%USERPROFILE%\Desktop`, `G:\` (USB koku), paket koku.
+       Betik bunlari zaten otomatik tarar; bulursa TEKRAR INDIRME (Pixeldrain gunluk 6 GB/IP limiti!).
+     - Dosya telefondan henuz aktarilmadiysa veya farkli klasordeyse kullanicidan yolunu iste ve:
+       `.\AG_EKSIKSIZ_TAMAMLA_YONETICI.bat -UsbDrive G -GhostWin11Path "C:\Yol\G-W11.P.24H2.U20.WPE64"`
+     - En guncel Ghost Win11 24H2 U33'u (5.85 GB) Pixeldrain API'den indirmesi sadece kullanici isterse:
+       `-IncludeGhostWin11U33` (kullanicinin gunluk Pixeldrain kotasi 4.78/6.00 GB olabilir — once yerel U20!).
+     - Ghost Win10 da eksikse yerelde aranir; kullanici isterse `-IncludeGhostWin10U32` ile cekilir.
+     - 55 programin acik kaynak kurucularini (~500 MB) USB'ye onbellege almak icin: `-OnbellegeProgramlar`
+     - Resmi Windows 10/11 TR ISO'lari istenmiyorsa: `-SkipOfficialWin10` / `-SkipOfficialWin11`
+
+   Bu betik hicbir mevcut dosyayi SILMEZ:
+     * `ISO\Ghost_Win11.iso` ve `ISO\Ghost_Win10.iso` cift katmanli dogrulamayla eklenir.
+       (Hedefte MD5'i tutmayan eski bir dosya varsa silinmez; `.REDDEDILDI_MD5_YEDEK` adina tasinir.)
+     * Memtest86+ 9.10, Super Grub2 2.06s4, ShredOS 0.43.1, resmi Win10/Win11 TR (Fido + 7za kontrolu).
+     * `ventoy\themes\GhostRescue` + `ventoy.json` (yedeklenip birlestirilir; varsayilan guvenli secim HBCD PE).
+     * `Cift_Boot\` sihirbazi, `Format_Sonrasi\` (4_Kisisel_55_Program..., 5_Oyun_Kayitlari_Ludusavi...),
+       `Programlar\Tasinabilir\Ludusavi`, `Yedekler\`, MSI B550 BIOS notlari, tasinabilir araclar.
+     * Mevcut `Suruculer\00_Bu_PC_Yedek` icindeki 67 INF'e dokunmaz.
+     * Sonucu `AG_Calisma\EK_TAMAMLAMA_RAPORU.json` ve `G:\USB_DOSYA_ENVANTERI.txt` olarak yazar.
+
+4) GHOST WIN11 DOGRULAMA KILITLERI (manifest.json -> ghost_spectre_win11)
+   - U20 (kullanicinin indirdigi `gqtVTFvh`, 5.397.850.244 bayt, sifre `24h2`):
+       SHA-256 : 42396bd1ace7f6cd942f51893b69472e34b1db3b8cc7bd59fe19de79759976b0
+       7z MD5  : 4c14f28018912feb1b5105f890d64503 (veya f726bed41eea273fc233bf62e705b589)
+       ISO MD5 : 4da53ee2e986534fd3a68c0129f6d539
+   - U33 (en guncel 24H2 `j3vasENc`, 5.849.254.802 bayt, sifre `24h2`):
+       SHA-256 : 328fede7a7e134854e9e7c2579c1a9c91e29fb9814a41dd2e1a465d8f58b75f2
+       7z MD5  : 39db2b1405700930684090de26405766
+       ISO MD5 : 81e1b4d67316b3415aee32133f83f946
+   - Arsiv dogrulanmadan acilmaz; cikan ISO'nun MD5'i resmi degerle eslesmeden USB'ye yazilmaz.
+   - C: diskinde bos yer azsa gecici cikarma otomatik USB uzerinde yapilir ve is bitince temizlenir.
+
+5) CIFT BOOT VE FORMAT SONRASI BETIKLERI (Kullanici istediginde calistirilir — diskte zorla islem yapma!)
+   - Kurulum oncesi alan ayirma (kullanici onayi olmadan Resize-Partition CALISTIRMA):
+       `G:\Cift_Boot\Cift_Boot_Sihirbazi_YONETICI.bat`
+       Salt-okunur rapor icin: `powershell -ExecutionPolicy Bypass -File G:\Cift_Boot\scripts\Cift_Boot_On_Kontrol_ve_Alan_Ayir.ps1 -SadeceRapor`
+   - Kurulum sonrasi onarim: `Cift_Boot_Kurulum_Sonrasi_Onarim.ps1` (UTC saat, 15 sn menu, Hizli Baslat=0, bcdboot /addlast)
+   - Ghost Win11 oyun/uyumluluk: `Ghost_Win11_Oyun_ve_Uyumluluk_Onarimi.ps1`
+   - Format sonrasi 55 program (format atilmis yeni Windows'ta):
+       1) `G:\Format_Sonrasi\1_Surucu_ve_Temel_Kurulum_YONETICI.bat`
+       2) `G:\Format_Sonrasi\4_Kisisel_55_Program_Tek_Tik_Kurulum_YONETICI.bat` (etkilesimli menu veya `-HepsiniKur`)
+       Yasaklar: Hydra/crack/KMS kurma; AAF Optimus Audio'yu `-IncludeAAF` / acik `AAFONAY` olmadan kurma;
+       TURZX HTTP paketlerini dogrulamasiz calistirma; NVIDIA Broadcast'i GTX karta kurmaya calisma.
+
+6) DOGRULAMA VE KULLANICIYA OZET
+   - `AG_Calisma\EK_TAMAMLAMA_RAPORU.json` dosyasini oku; `ghost_win11` ve `ghost_win10` girdilerini kontrol et.
+   - `G:\ISO\Ghost_Win11.iso` MD5'inin yukaridaki resmi degerlerden biri oldugunu dogrula.
+   - Kullaniciya kisa ozet ver: USB harfi, kalan bos alan, ISO listesi, Ghost Win11 surumu (U20/U33),
+     cift boot icin once `Cift_Boot_Sihirbazi_YONETICI.bat` [1], format sonrasi `Format_Sonrasi` 1 -> 4 sirasi
+     ve kurulum bitince Valorant icin fTPM + Secure Boot'un acilmasi gerektigi.
+
+
+7) v5 EK KURALLARI (04.12.2026 — ZORUNLU)
+   - `AG_Eksiksiz_Tamamla.ps1` artik v5 modundadir: `netboot.xyz.iso` + `netboot.xyz-sb.iso`,
+     `v5_manifest.json` 24 tasinabilir paketi (WinUtil 26.11.13, LocalSend Win+Linux+APK, FanControl,
+     OpenRGB, LibreHW, BleachBit, OOSU10, GPU-Z, PresentMon, Sophia + KeePassXC, PeaZip, Ludusavi Linux,
+     ProtonUp-Qt, RustDesk Win+Linux, Krokiet Win+Linux) ve yeni sablonlari
+     (`Format_Oncesi`, `Linux_Kurulum_Sonrasi`, `ventoy\answer_files`, `Suruculer\08_...`) kopyalar.
+   - Kullanici internet/cota sorunu yasarsa `-SkipV5Tasinabilirler` verilebilir; MEVCUT G:'de ASLA `-ConfirmUsbWipe` KULLANMA.
+   - `ventoy.json` `auto_install` ve `persistence` kayitlarinda HER ZAMAN `autosel: 0` ve `timeout: 0`
+     olmali; disk secimi iceren `<DiskConfiguration>` / otomatik bolum silen XML KESINLIKLE EKLEME.
+   - WinUtil'i `irm ... | iex` ile degil, `Format_Sonrasi\6_WinUtil_ve_Ince_Ayar_Merkezi_YONETICI.bat`
+     (SHA-256 kilitli + geri yukleme noktali + .reg yedekli) uzerinden calistir.
+   - ReShade ikili dosyasini ZIP/USB onbellegine KOPYALAMA (yazar lisansi yeniden dagitimi yasaklar);
+     sadece reshade.me'den indirip thumbprint `589690208A5E52FB96980C4A6698F50ACD47C49F` dogrula.
+   - Linux `.sh`/`.desktop`/`.tsv` dosyalarina Windows'ta CRLF/BOM YAZMA (LF + UTF-8 no-BOM; `.sh` 0755 kalmali).
+   - v5.1 KOMUTSUZLUK KURALI: Kullaniciya asla elle PowerShell/CMD/bash komutu yazdirma; her ozellik
+     cift tiklanabilir Turkce `.bat` (Windows) veya `.sh`+`.desktop` (Linux) baslaticidan erisilebilir olmali.
+     USB kok ana menusu `0_BASLA_USB_ANA_MENU_YONETICI.bat`, Linux ana menusu `00_BASLA_LINUX_ANA_MENU.sh`.
+     Eklenen her uygulamada `lisans` (ACIK KAYNAK / UCRETSIZ) + Turkce `ne_ise_yarar` alani ZORUNLUDUR.
+
+
+7) v6 SURUCU KURALLARI (05.12.2026 — ZORUNLU)
+   - Surucu isleri artik `Suruculer\suruculer.json` (surucu-ekosistemi/v1, 24 kategori /
+     254 kayit / 30 kapsam sinifi) uzerinden yurutulur. Elle "su surucuyu indir" yok.
+   - Mevcut USB'ye ekleme: `AG_SURUCU_EKOSISTEMI_EKLE.bat -UsbDrive G` -> HICBIR SEY SILMEZ;
+     rapor `G:\SURUCU_EKLENDI_RAPORU.txt`.
+   - Kurulumdan once geri yukleme noktasi, indirmede SHA-256 (varsa zorunlu) + Authenticode,
+     kurulumda pnputil, sonrasinda `pnputil /enum-drivers` + `Get-PnpDevice` ile GERCEK dogrulama.
+   - "Eksik kalmasin" iddiasi: `SURUCU_KAPSAM_TESTI.bat` PASS + kalan "!" aygit = 0 ise soylenir.
+   - Kaynak yalnizca uretici resmi sitesi / resmi GitHub / resmi CDN. 3. parti driver-pack YASAK.
+   - Kalan aygit: HWID -> catalog.update.microsoft.com -> SDIO -> OEM asistani sirasi.
+   - Linux tarafi: `20_Linux_Firmware\00_LINUX_SURUCU_YARDIMCISI.sh durum|liste|kur`.

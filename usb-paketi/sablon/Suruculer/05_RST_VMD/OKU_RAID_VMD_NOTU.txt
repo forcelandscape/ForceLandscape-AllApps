@@ -1,0 +1,12 @@
+﻿RAID / INTEL VMD / AMD RAIDXpert2 NOTU
+======================================
+1) BU BILGISAYAR AMD (MSI B550 GAMING GEN3): Intel VMD/RST YOKTUR!
+   - BIOS'ta SATA Mode = AHCI iken Windows 10/11 ve Linux Mint M.2 NVMe SSD'yi surucu istemeden gorur.
+   - Yalnizca BIOS'ta SATA Mode = RAID seciliyse Windows kurulum ekrani diski gormeyebilir.
+     MSI B550 GAMING GEN3 destek sayfasindan 'AM4 RAID Driver' (RAIDXpert2) indirip bu klasore cikar;
+     kurulumda 'Surucu yukle' ile rcbottom.inf -> rcraid.inf -> rccfg.inf sirasiyla yukle.
+     https://www.msi.com/Motherboard/B550-GAMING-GEN3/support#driver
+
+2) INTEL 11. nesil ve uzeri baska bir laptop/PC'de kurulum ekrani SSD'yi gormuyorsa:
+   - BIOS'ta VMD Controller'i kapat VEYA ureticinin 'Intel Rapid Storage Technology (IRST) VMD' surucusunu
+     bu klasore cikarip kurulum ekraninda 'Surucu yukle' ile goster.

@@ -1,0 +1,73 @@
+﻿GHOST SPECTRE WIN11 (24H2) + WIN10 & ÇİFT BOOT HIZLI BAŞLANGIÇ — v4
+====================================================================
+Tarih: 04.12.2026
+
+1) İNDİRDİĞİN GHOST WIN11 DOSYASI (U20) NASIL USB'YE GİRER?
+   Telefonda/PC'de indirdiğin dosya: G-W11.P.24H2.U20.WPE64  (5.397.850.244 bayt ≈ 5,03 GiB / 5,40 GB)
+   - Bu dosyayı PC'de "İndirilenler" (Downloads) veya "Masaüstü" klasörüne koyabilirsin
+     YA DA doğrudan USB belleğin köküne (G:\) kopyalayabilirsin — betik üç yeri de otomatik tarar!
+   - Tarayıcının "Zip arşivi ayrıştırılamadı" uyarısı NORMALDİR: dosya uzantısız/şifreli bir 7z arşividir
+     (şifresi: 24h2). Tarayıcıyla açmaya çalışma; AG betiği 7-Zip ile açar.
+   - Tek komut (yönetici):
+       .\AG_EKSIKSIZ_TAMAMLA_YONETICI.bat -UsbDrive G
+     Dosya başka klasördeyse:
+       .\AG_EKSIKSIZ_TAMAMLA_YONETICI.bat -UsbDrive G -GhostWin11Path "D:\Indirilenler\G-W11.P.24H2.U20.WPE64"
+
+   ÇİFT KATMANLI DOĞRULAMA (yanlış/bozuk dosya asla USB'ye ISO olarak geçmez):
+   - U20 (senin indirdiğin):
+       Arşiv SHA-256 : 42396bd1ace7f6cd942f51893b69472e34b1db3b8cc7bd59fe19de79759976b0
+       Resmî 7z MD5  : 4c14f28018912feb1b5105f890d64503  (bazı aynalarda f726bed41eea273fc233bf62e705b589)
+       İç ISO MD5    : 4da53ee2e986534fd3a68c0129f6d539  (Build 26100.6899 — 20.10.2025)
+   - U33 (en güncel 24H2, 22.11.2026 — Build 26100.9974):
+       Arşiv SHA-256 : 328fede7a7e134854e9e7c2579c1a9c91e29fb9814a41dd2e1a465d8f58b75f2
+       Resmî 7z MD5  : 39db2b1405700930684090de26405766
+       İç ISO MD5    : 81e1b4d67316b3415aee32133f83f946
+       Otomatik indirmek istersen: -IncludeGhostWin11U33
+   UYARI: Pixeldrain ücretsiz hesapta IP başına 6 GB/gün limit uygular. Ekran görüntünde 4,78/6,00 GB
+   kullanılmış görünüyordu; U20'yi zaten indirdiysen TEKRAR İNDİRME — yerel dosyayı göster, kota harcanmaz!
+   Hedef dosya: G:\ISO\Ghost_Win11.iso (Ventoy menüsünde "[2] Windows 11 Ghost Spectre 24H2").
+
+2) GHOST WPE KURULUM MENÜSÜNDE HANGİ SEÇENEK?
+   Ghost ISO açılınca karşına 5 seçenekli WPE menüsü gelir:
+   - COMPACT / SUPERLIGHT (UPGRADE): Mevcut Windows'un üstüne yükseltme yapar (dosyalar korunur).
+   - [4] NEW INSTALLATION: Temiz kurulum içindir; Ghost'un kendi hızlı kurulum ekranını açar.
+     * DİKKAT: Kuracağın bölümü sen seçersin. Çift boot yapıyorsan SADECE "Ayrılmamış Alan"ı seç!
+     * Mevcut Windows'u silmek istiyorsan yalnızca eski Windows bölümünü seç; EFI'ye dokunma.
+   - [5] BYPASS / Old Windows Setup: Klasik Windows kurulum sihirbazını açar (TPM/RAM kontrolünü atlar).
+     Windows.old klasörünü korumak veya bölüm seçimini klasik ekrandan yapmak istiyorsan bunu kullan.
+
+3) KURULUMDAN SONRA GHOST WIN11'DE BİLMEN GEREKEN 5 ŞEY
+   a) VALORANT / VANGUARD: Win11'de TPM 2.0 (AMD fTPM) + Secure Boot AÇIK ister!
+      - USB kurulumu takılırsa Secure Boot'u geçici kapat; KURULUM BİTİNCE BIOS'tan geri aç.
+      - MSI B550: Settings > Security > Trusted Computing > Security Device Support = Enable,
+        AMD fTPM switch = AMD CPU fTPM. Windows OS Configuration > Secure Boot = Enabled.
+      - UAC (EnableLUA) kapalıysa Vanguard ve Store sorun çıkarır; Cift_Boot sihirbazı [4] bunu denetler.
+   b) XBOX / MICROSOFT STORE / UWP: Superlite/SE'de WebView2 + Store servisleri + Admin Filter gerekir.
+      Cift_Boot\Cift_Boot_Sihirbazi_YONETICI.bat -> [4] WebView2'yi Microsoft imzasıyla kurar, servisleri açar.
+      Yerleşik Administrator hesabında Store açarken hata alırsan Ghost Toolbox'tan Admin Filter'ı ENABLE yap.
+   c) YAZICI: Print Spooler kapalı gelir -> sihirbaz [4] veya Ghost Toolbox OP1/5 ile aç.
+   d) TÜRKÇE DİL: Ghost kalıbı en-US'tur. Ayarlar > Time & Language > Language > Türkçe ekle.
+      Tam Türkçe ve sıfır modifikasyon istersen Ventoy'dan [4] Resmi Windows 11 TR ISO'yu kur.
+   e) LDOPLAYER 9 / 14: BIOS > OC > CPU Features > SVM Mode = Enabled olmalı.
+
+4) ÇİFT BOOT (Win10 + Win11 veya Windows + Linux) — SIFIR SORUN SIRASI
+   ADIM 1 (Kurulumdan ÖNCE — mevcut Windows içinden):
+     Cift_Boot\Cift_Boot_Sihirbazi_YONETICI.bat -> [1]
+     - Hangi bölümden (C: veya D:) kaç GB ayrılacağını seçersin (Linux: 100 GB, 2. Windows: 150 GB önerilir).
+     - NTFS hata taraması + BitLocker kurtarma anahtarı yedeği + BCD yedeği + Hızlı Başlat kapatma yapılır.
+     - Bölüm küçültülür ve sonunda AYRILMAMIŞ alan bırakılır (hiçbir şey silinmez/formatlanmaz!).
+   ADIM 2 (Kurulum SIRASINDA):
+     - Win10 + Win11: Önce Win10, sonra Win11 kur. Kurulum ekranında yalnız "Ayrılmamış Alan"ı seç.
+     - Windows + Linux: Önce Windows, sonra Linux Mint. Manuel bölümlemede boş alana Ext4 "/" oluştur;
+       EFI (100-260 MB FAT32) bölümünü BİÇİMLENDİRME!
+   ADIM 3 (Kurulumdan SONRA):
+     Cift_Boot\Cift_Boot_Sihirbazi_YONETICI.bat -> [3]
+     - Linux + Windows saat kaymasını düzeltir (RealTimeIsUniversal=1).
+     - Açılış menüsünü her başlangıçta 15 sn gösterir; diğer Windows menüde yoksa bcdboot /addlast ile ekler.
+     - GRUB'da Windows çıkmazsa Linux'ta tek komut (betik ekranda yazar): os-prober aç + update-grub.
+
+5) FORMAT SONRASI 55 KISAYOLUN TEK TIK KURULUMU
+   Format_Sonrasi\1_Surucu_ve_Temel_Kurulum_YONETICI.bat  (önce sürücü + VC++ + 7-Zip)
+   Format_Sonrasi\4_Kisisel_55_Program_Tek_Tik_Kurulum_YONETICI.bat  (55 kısayolun tamamı, kategorili menü)
+   Format_Sonrasi\5_Oyun_Kayitlari_Ludusavi_Yedekle_Geri_Yukle.bat  (oyun save yedeği/geri yükleme)
+   Detay: Format_Sonrasi\BENI_OKU_Format_Sonrasi.txt ve AG_TALIMATI.md §11.

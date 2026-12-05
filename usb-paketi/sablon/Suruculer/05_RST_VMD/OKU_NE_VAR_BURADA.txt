@@ -1,0 +1,48 @@
+﻿Depolama Denetleyicisi (RST / VMD / RAID)  (05_RST_VMD)
+========================================================
+
+Intel RST/VMD, AMD RAIDXpert2, ASMedia/JMicron/Marvell SATA.
+
+NOTLAR:
+ - kurulum ekrani disk gormuyorsa 'Surucu yukle' ile buradaki INF'ler verilir
+ - Intel VMD aciksa Windows kurulumu diski gormez; RST VMD INF gerekir
+ - AMD'de SATA modu AHCI olmali; RAID'den AHCI'ye gecis mavi ekran riski tasir
+
+KESIF (bu kategori hangi aygitlar icin): PCI sinif 0x0104 (RAID) / 0x0106 (SATA) / 0x0108 (NVMe); VEN_8086 DEV_9A0B/467F
+KAPSAM: Intel RST/VMD, AMD RAIDXpert2, 3. parti SATA (ASMedia/JMicron/Marvell) ve SSD araclari var. NVMe icin ek surucu gerekmez (stornvme).
+
+KAYITLAR (13 adet):
+ - [SAYFA] Intel Rapid Storage Technology (RST) + VMD  [Intel]
+        https://www.intel.com/content/www/us/en/download/849936/intel-rapid-storage-technology-driver-installation-software-with-intel-optane-memory-12th-to-15th-gen-platforms.html
+ - [SAYFA] Intel RST (11.-15. nesil / eski platformlar)  [Intel]
+        https://www.intel.com/content/www/us/en/download-center/home.html
+ - [SAYFA] AMD RAIDXpert2 / RAID suruculeri  [AMD]
+        https://www.amd.com/en/support/downloads/drivers.html/chipsets/am4/b550.html
+ - [SAYFA] AMD StoreMI  [AMD]
+        https://www.amd.com/en/support/download/drivers.html
+ - [SAYFA] ASMedia SATA (ASM1061/1062/1064) suruculeri  [ASMedia]
+        https://www.asmedia.com.tw/support
+ - [SAYFA] JMicron SATA (JMB36x) suruculeri  [JMicron]
+        https://www.jmicron.com/download.html
+ - [SAYFA] Marvell SATA (88SE91xx/92xx) suruculeri  [Marvell]
+        https://www.marvell.com/support/downloads.html
+ - [SAYFA] NVMe - Windows yerlesik (stornvme) surucusu  [Microsoft]
+        https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/nvme-drivers
+ - [SAYFA] Samsung NVMe surucusu + Magician  [Samsung]
+        https://semiconductor.samsung.com/consumer-storage/support/tools/
+ - [SAYFA] Crucial Storage Executive  [Micron/Crucial]
+        https://www.crucial.com/support/storage-executive
+ - [SAYFA] Western Digital Dashboard  [Western Digital]
+        https://support.wdc.com/downloads.aspx
+ - [SAYFA] Seagate SeaTools  [Seagate]
+        https://www.seagate.com/support/downloads/seatools/
+ - [SAYFA] Kingston SSD Manager  [Kingston]
+        https://www.kingston.com/support/ssd-manager
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

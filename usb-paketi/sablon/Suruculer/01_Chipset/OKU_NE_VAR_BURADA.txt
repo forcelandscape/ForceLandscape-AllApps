@@ -1,0 +1,38 @@
+﻿Yonga Seti (Chipset)  (01_Chipset)
+===================================
+
+Anakart yonga seti, Management Engine, Serial IO, PSP, termal cerceve.
+
+NOTLAR:
+ - chipset suruculeri ekran karti/ag surucusu DEGILDIR; once bunlar kurulur
+ - Intel: INF paketi + ME + Serial IO + DSA sirasi
+ - AMD: yonga seti paketi (B450/B550/A520/X570 ve AM5 B650/X670/A620)
+
+KESIF (bu kategori hangi aygitlar icin): PCI VEN_1022/8086 sinif 0x0600 (ISA koprusu) veya ACPI PNP0A08; Intel ME: PCI VEN_8086 sinif 0x0780; SerialIO: PCI VEN_8086 sinif 0x0C80
+KAPSAM: Intel (INF+ME+SerialIO) ve AMD (AM4/AM5/TRX) eksiksiz. OEM'e ozel chipset bilesenleri 10_ kategorisindedir.
+
+KAYITLAR (8 adet):
+ - [SAYFA] AMD Yonga Seti Suruculeri (AM4: A320/B350/X370/B450/X470/A520/B550/X570)  [AMD]
+        https://www.amd.com/en/support/downloads/drivers.html/chipsets/am4/b550.html
+ - [SAYFA] AMD Yonga Seti Suruculeri (AM5: A620/B650/X670)  [AMD]
+        https://www.amd.com/en/support/downloads/drivers.html/chipsets/am5/b650.html
+ - [SAYFA] AMD Yonga Seti Suruculeri (Is Istasyonu: TRX40/TRX50/WRX80/WRX90)  [AMD]
+        https://www.amd.com/en/support/downloads/drivers.html/chipsets/socket-strx4/trx40.html
+ - [SAYFA] Intel Chipset Device Software (INF Update Utility)  [Intel]
+        https://www.intel.com/content/www/us/en/download/19347/chipset-inf-utility.html
+ - [SAYFA] Intel Management Engine (ME) Suruculeri  [Intel]
+        https://www.intel.com/content/www/us/en/download/682431/intel-management-engine-drivers-for-windows-10-and-windows-11.html
+ - [SAYFA] Intel Serial IO (GPIO / I2C / UART)  [Intel]
+        https://www.intel.com/content/www/us/en/download/19653/intel-serial-io-driver-for-windows-10-windows-11-for-intel-nuc-9-extreme-laptop-kits.html
+ - [SAYFA] Intel Driver & Support Assistant (DSA)  [Intel]
+        https://www.intel.com/content/www/us/en/support/detect.html
+ - [SAYFA] Intel Download Center (manuel arama)  [Intel]
+        https://www.intel.com/content/www/us/en/download-center/home.html
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

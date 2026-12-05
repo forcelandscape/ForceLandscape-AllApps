@@ -1,0 +1,22 @@
+﻿Bu PC'nin Kendi Yedegi  (00_Bu_PC_Yedek)
+=========================================
+
+Format atmadan ONCE bu bilgisayardan cikarilmis INF/CAT/SYS paketleri.
+
+NOTLAR:
+ - once 3_Bu_PC_Suruculerini_Yedekle_YONETICI.bat calistir
+ - buradaki her sey ayni makineyi geri kurmak icin en guvenli kaynaktir
+ - baska bir PC'ye kurmayi deneME: imzali olsa da donanima ait olmayan INF zararsizdir ama ise yaramaz
+
+KESIF (bu kategori hangi aygitlar icin): Her makine: format oncesi pnputil /export-driver ile bu PC'nin kendi 3. parti surucu yedegi (en guvenli kaynak)
+KAPSAM: Bu klasor kayit degil cikti tutar: pnputil /export-driver sonucu INF/CAT/SYS. Ayni makineyi geri kurmak icin en guvenli kaynaktir.
+
+KAYITLAR (0 adet):
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

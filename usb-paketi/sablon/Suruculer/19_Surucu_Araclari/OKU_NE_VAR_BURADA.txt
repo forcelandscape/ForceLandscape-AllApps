@@ -1,0 +1,40 @@
+﻿Surucu Araclari (teshis / temizlik)  (19_Surucu_Araclari)
+==========================================================
+
+pnputil, DISM, DSE, WDK, USB Tree Viewer, Update Catalog.
+
+NOTLAR:
+ - 'bilinmeyen aygit' icin Donanim Kimligi (HWID) al ve Catalog'da ara
+ - surucu kaldirmadan once DSE ile depoyu incele
+
+KESIF (bu kategori hangi aygitlar icin): Her '!' aygit: HWID -> catalog.update.microsoft.com
+KAPSAM: HWID -> Catalog, DSE, pnputil/DISM/drvload, USB Tree, Autoruns/ProcMon/Sigcheck, ADK.
+
+KAYITLAR (10 adet):
+ - [SAYFA] Microsoft Update Catalog (HWID ile surucu ara)  [Microsoft]
+        https://www.catalog.update.microsoft.com/
+ - [GITHUB] DriverStore Explorer (RAPR) 1.0.75  [lostindark]
+        https://github.com/lostindark/DriverStoreExplorer/releases
+ - [ARAC] HWID kopyalayici (yerel betik)  [Paket]
+ - [SAYFA] pnputil / DISM / drvload (Windows yerlesik)  [Microsoft]
+        https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/pnputil-command-syntax
+ - [SAYFA] DevCon (WDK komut satiri)  [Microsoft]
+        https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/devcon
+ - [SAYFA] USB Device Tree Viewer  [Uwe Sieber]
+        https://www.uwe-sieber.de/usbtreeview_e.html
+ - [SAYFA] Sysinternals Autoruns  [Microsoft]
+        https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns
+ - [SAYFA] Process Monitor (ProcMon)  [Microsoft]
+        https://learn.microsoft.com/en-us/sysinternals/downloads/procmon
+ - [SAYFA] Sigcheck (imza dogrulama)  [Microsoft]
+        https://learn.microsoft.com/en-us/sysinternals/downloads/sigcheck
+ - [SAYFA] Windows ADK / DISM araclari  [Microsoft]
+        https://learn.microsoft.com/en-us/windows-hardware/get-started/adk-install
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

@@ -1,0 +1,26 @@
+﻿MSI B550 Cevrimdisi Paket  (08_MSI_B550_Cevrimdisi_Suruculer)
+==============================================================
+
+Bu kasa icin onceden indirilmis LAN/Audio/Chipset paketleri.
+
+NOTLAR:
+ - internet hic yoksa ilk denenecek yer
+ - indirici betik yalnizca download.msi.com ve drivers.amd.com kullanir
+
+KESIF (bu kategori hangi aygitlar icin): Ayni taban + internet yok
+KAPSAM: Cevrimdisi LAN/ses/chipset + indirici betik. Kendi kendine yeterlidir (internet yokken kurulur).
+
+KAYITLAR (3 adet):
+ - [ARAC] MSI B550 cevrimdisi LAN/Audio/Chipset indirici  [MSI / AMD]
+ - [SAYFA] MSI B550 Realtek RTL8111H LAN - Win10  [MSI]
+        https://www.msi.com/Motherboard/B550-GAMING-GEN3/support#driver
+ - [SAYFA] MSI B550 Realtek RTL8111H LAN - Win11  [MSI]
+        https://www.msi.com/Motherboard/B550-GAMING-GEN3/support#driver
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

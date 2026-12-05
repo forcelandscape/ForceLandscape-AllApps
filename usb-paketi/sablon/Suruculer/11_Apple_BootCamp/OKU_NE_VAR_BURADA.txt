@@ -1,0 +1,24 @@
+﻿Apple / Boot Camp  (11_Apple_BootCamp)
+=======================================
+
+Intel Mac'lerde Windows icin Apple Windows Support Software.
+
+NOTLAR:
+ - Apple Silicon (M1/M2/M3/M4) Boot Camp DESTEKLEMEZ
+ - dogru paket macOS'ta Boot Camp Assistant > Action > Download Windows Support Software ile iner
+ - buradaki baglantilar yedek/kolaylik icindir
+
+KESIF (bu kategori hangi aygitlar icin): Win32_ComputerSystem.Manufacturer = 'Apple Inc.' ve Intel islemci
+KAPSAM: Intel Mac icin resmi yol anlatildi; Apple Silicon icin Boot Camp YOKTUR (18_ ARM bolumune bakilir).
+
+KAYITLAR (1 adet):
+ - [SAYFA] Apple Boot Camp - Windows Support Software  [Apple]
+        https://support.apple.com/en-us/102465
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

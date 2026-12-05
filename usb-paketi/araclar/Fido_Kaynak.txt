@@ -1,0 +1,7 @@
+Fido v1.72 - PowerShell script to download official Microsoft Windows retail ISO URLs
+Author: Pete Batard (pbatard)
+Source: https://github.com/pbatard/Fido
+Tag: v1.72 (2026-11-03)
+License: GNU GPL v3 or later (see Fido_LICENSE_GPLv3.txt in this folder)
+Bundled file: Fido.ps1 (unmodified)
+SHA-256: 89a26b4a8be2721e610ba3f563ec44024e6cf7975938ee5b61d624d2bfbf4643

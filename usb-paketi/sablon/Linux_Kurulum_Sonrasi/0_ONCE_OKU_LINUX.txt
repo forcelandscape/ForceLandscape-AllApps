@@ -1,0 +1,113 @@
+======================================================================
+ LINUX ALTIN REHBER (v5.1 — KOMUT YAZMADAN ÇİFT TIKLA!)
+ MSI B550 GAMING GEN3 + Ryzen + NVIDIA + Windows Çift Boot
+======================================================================
+
+★ HİÇ KOMUT YAZMADAN NASIL ÇALIŞTIRACAKSIN?
+  1) Dosya yöneticisinde USB (Ventoy) > Linux_Kurulum_Sonrasi klasörünü aç.
+  2) En üstteki şu dosyaya ÇİFT TIKLA:
+        00_BASLA_LINUX_ANA_MENU.sh     (veya 00_BASLA_LINUX_ANA_MENU.desktop)
+  3) Dosya yöneticine göre çift tıklayınca ne çıkarsa:
+     • Linux Mint (Nemo) : "Terminalde Çalıştır" / "Çalıştır" düğmesine bas.
+     • Ubuntu (Dosyalar) : Metin editörü açılırsa dosyaya SAĞ TIKLA ->
+       "Program Olarak Çalıştır" (veya .desktop dosyasında "Başlatmaya İzin Ver /
+       Allow Launching" de, sonra çift tıkla).
+     • KDE Plasma (Dolphin): "Çalıştır (Execute)" düğmesine bas.
+     • XFCE (Thunar)       : "Çalıştır (Execute)" düğmesine bas.
+  4) Karşına grafik Türkçe menü (veya numaralı menü) gelir. Terminal açıp
+     'bash /media/...' YAZMANA GEREK YOK!
+
+★ MENÜDEKİ AÇIK KAYNAK TAŞINABİLİR ARAÇLAR — NE İŞE YARARLAR?
+  (Her biri ayrıca 01_ ... 08_ dosyasına çift tıklanarak tek başına da açılır.
+   USB'de yoksa resmî GitHub'dan indirilmesi için onay ister ve SHA-256 doğrular!)
+
+  [1] LocalSend — Telefon ↔ Bilgisayar Kablosuz Dosya Aktarımı
+      Aynı Wi-Fi'da Android/iPhone, Windows ve Linux arasında internetsiz/bulutsuz
+      dosya ve fotoğraf gönderir. Windows'taki ve telefonundaki LocalSend ile anında görüşür.
+  [2] KeePassXC — Şifre ve 2FA Kasası
+      Tüm parolalarını ve 2FA kodlarını şifreli .kdbx kasasında tutar. Windows'taki
+      KeePassXC kasanı olduğu gibi açar (iki sistemde ortak kasa!).
+  [3] Ludusavi — Oyun Kayıt (Save) Yedekleme
+      Steam/Heroic/Lutris oyun kayıtlarını yedekler ve geri yükler. Windows'taki
+      yedek klasörüyle (USB > Yedekler > Oyun_Kayitlari_Ludusavi) uyumludur.
+  [4] PeaZip — Arşiv Aç ve Sıkıştır
+      Kurulum yapmadan 7z/RAR/ZIP/TAR arşivlerini açar ve oluşturur.
+  [5] Krokiet (Czkawka) — Çift Dosya & Büyük Klasör Bulucu
+      Kopya fotoğraf/video/dosyaları, en büyük klasörleri ve boş klasörleri bulur.
+  [6] RustDesk — Uzaktan Masaüstü Yardım
+      Güvendiğin birinin ekranını uzaktan görüp yardım etmesini sağlar (AnyDesk alternatifi).
+      ID ve şifreyi SADECE güvendiğin kişiye ver!
+  [7] OpenRGB — Anakart / RAM / GPU RGB Kontrolü
+      MSI Mystic Light, ASUS Aura vb. yerine tüm RGB ışıklarını tek yerden kapatır/renklendirir.
+  [8] ProtonUp-Qt — GE-Proton Kurucu (Steam & Heroic)
+      Windows oyunlarının Linux'ta daha uyumlu açılması için GE-Proton'u 2 tıkla kurar.
+      Kurduktan sonra Steam/Heroic'i yeniden başlat!
+  [9] Sistem Kurulum Sonrası Sihirbazı
+      Sistemde kalıcı değişiklik yapan adımlar (aşağıda C bölümü). Yönetici parolanı
+      yalnızca paket kurulurken görünür terminalde sorar.
+  [10] Ventoy Kalıcı Bellek (Persistence) Oluşturucu
+      Canlı Linux'ta yaptığın değişiklikleri USB'de saklayan casper-rw.dat üretir.
+
+  NEDEN ~/.cache ALTINA AÇILIYOR?
+  exFAT USB'lerde çalıştırma izni (chmod) tutulmaz ve bazı sistemler USB'yi 'noexec'
+  bağlar; ayrıca taze Ubuntu/Mint'te AppImage için 'libfuse2' kurulu olmayabilir.
+  Başlatıcımız paketi önce SHA-256 ile doğrular, ilk açılışta ~/.cache/usb-tasinabilir
+  altına FUSE gerektirmeden (--appimage-extract) açar. Sonraki çift tıklamalar ANINDA açılır!
+
+======================================================================
+A) KURULUMDAN ÖNCE (Windows'tayken — hepsi USB ana menüsünden çift tıkla):
+  1) USB kökünde 0_BASLA_USB_ANA_MENU_YONETICI.bat > [1] Dijital Hayat Yedeği
+     ve [2] Ludusavi oyun save yedeği al.
+  2) Aynı menüden [4] Çift Boot Sihirbazı > [6] seç:
+     Hızlı Başlat'ı ve Hazırda Bekletme'yi kapatır, BitLocker'ı 2 yeniden başlatma
+     askıya alır (elle powercfg / manage-bde YAZMANA GEREK YOK!).
+  3) Çift Boot Sihirbazı > [1] ile C:'den AYRILMAMIŞ (Unallocated) alan aç (80-150 GB).
+     hiberfil.sys engellerse ekranda [E] diyerek otomatik kapatıp devam edebilirsin.
+  4) BIOS (MSI Click BIOS 5):
+     - fTPM: AÇIK | Secure Boot: AÇIK kalabilir (Mint/Ubuntu/Fedora imzalı shim destekler;
+       NVIDIA kurunca MOK onayı yapacaksın). SVM Mode: Enabled (Windows emülatörü için).
+     - Above 4G Decoding + Re-Size BAR: AÇIK.
+     - SATA Mode: AHCI (RAID değil!). RAID'de kurulu Windows varsa AHCI'ye çekmek Windows'u bozar!
+
+B) KURULUM SIRASI (Linux Mint 22.3 / Ubuntu):
+  - Ventoy menüsünden Linux Mint'i seç. Önce 'Start Linux Mint' ile CANLI dene:
+    Ethernet (RTL8111H), ses, çözünürlük ve yenileme hızı çalışıyor mu bak!
+  - 'Install Linux Mint' aç:
+    * 'Multimedia codecs' kutusunu İŞARETLE.
+    * Disk ekranında: AYRILMAMIŞ alan varsa 'Install alongside Windows Boot Manager'
+      (Windows Boot Manager'ın yanına kur) seçeneğini kullan.
+    * 'Erase disk and install' (Diski sil ve kur) SEÇME — Windows'unu ve D:'ni siler!
+    * 'Something else' (Başka bir şey) dersen sadece AYRILMAMIŞ alana dokun:
+        EFI bölümü: MEVCUT EFI System Partition (FAT32, 100-512 MB) -> FORMATLAMA!
+        / (kök): ext4, en az 40-60 GB (oyunlar için mümkünse 100+ GB)
+        swap: RAM 16 GB+ ise takas dosyası yeterli.
+    * Saat dilimi: Istanbul | Klavye: Turkish Q.
+
+C) KURULUMDAN HEMEN SONRA (altın sıra — [9] Sistem Kurulum Sonrası Sihirbazı):
+  1) GRUB menüsünde hem Linux hem 'Windows Boot Manager' görünüyor mu bak.
+  2) 00_BASLA_LINUX_ANA_MENU.sh > [9] Sistem Kurulum Sonrası Sihirbazı'nı aç:
+     [1] Güncelleme + kodekler
+     [2] Timeshift -> İLK sistem anlık görüntüsü (NVIDIA'dan ÖNCE mutlaka!)
+     [3] NVIDIA sürücüsü (+ Secure Boot MOK parolası: yeniden başlatınca mavi ekranda
+         'Enroll MOK' -> 'Continue' -> 'Yes' -> belirlediğin parola -> Reboot!)
+     [4] Sensörler + CoolerControl (fan/pompa + NCT6687 çipi) + OpenRGB udev kuralları
+     [5] Steam + MangoHud + gamemode + Heroic; ardından menüden [8] ProtonUp-Qt ile GE-Proton kur
+     [6] GRUB os-prober + saat uyumu (Windows ile saat 3 saat kaymasın)
+
+D) AKLA GELMEYECEK LINUX TUZAKLARI:
+  - Valorant & League of Legends: Riot Vanguard çekirdek anti-cheat'i yüzünden Linux'ta ÇALIŞMAZ.
+    Wine/Proton/VM ile denemek hesap banına yol açabilir -> bu oyunlar için Windows çift boot şart!
+  - Steam + NTFS ortak kütüphane: Proton 'compatdata' (prefix) klasöründe sembolik link kullanır.
+    NTFS üzerinde Steam oyunlarında güncelleme/açılış hatası alırsan Linux Steam kütüphanesini
+    EXT4/BTRFS bölümüne kur; ortak NTFS'i sadece medya/belge için kullan.
+  - Çift tıklanan .desktop dosyası "Güvenilmeyen başlatıcı (Untrusted launcher)" derse:
+    Dosyaya sağ tıkla -> "Başlatmaya İzin Ver / Allow Launching" seçeneğine bir kez bas.
+    (Bu, Linux'un exFAT USB'den gelen kısayollar için aldığı standart bir güvenlik önlemidir.)
+  - Windows büyük güncellemesi GRUB'u gizlerse: BIOS'ta (F11/DEL) Boot Priority #1'i tekrar
+    'ubuntu' / 'Linux Mint' yap; Windows'ta USB > Cift_Boot > [3] ile Windows girişlerini onarabilirsin.
+
+E) AĞDAN KURTARMA (ISO indiremediğinde):
+  - USB ISO\ klasöründe netboot.xyz.iso (~4 MB) var. Secure Boot kapalıysa netboot.xyz,
+    açıksa netboot.xyz-sb.iso seç -> Ethernet kablon takılıysa menüden Debian/Ubuntu/Fedora/Arch/
+    SystemRescue gibi düzinelerce canlı sistemi USB'ye tekrar yazmadan indirip başlatır!
+======================================================================

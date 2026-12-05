@@ -1,0 +1,45 @@
+﻿BIOS / UEFI / Mikrokod  (21_BIOS_UEFI_Firmware)
+================================================
+
+Anakart BIOS'lari, Intel/AMD mikrokod, Secure Boot anahtarlari, TPM.
+
+NOTLAR:
+ - BIOS guncellemesi sirasinda elektrik kesilirse anakart brick olabilir
+ - once mevcut BIOS surumunu ve anakart modelini dogrula
+ - BitLocker aciksa once askiya al
+
+KESIF (bu kategori hangi aygitlar icin): Win32_BIOS.SMBIOSBIOSVersion + Win32_BaseBoard.Product + Get-Tpm
+KAPSAM: MSI/ASUS/Gigabyte/ASRock + Lenovo/HP/Dell/Apple + Intel/AMD mikrokod + TPM kontrolu + fwupd.
+
+KAYITLAR (12 adet):
+ - [SAYFA] MSI BIOS (B550 GAMING GEN3 / MS-7B86)  [MSI]
+        https://www.msi.com/Motherboard/B550-GAMING-GEN3/support#bios
+ - [SAYFA] ASUS BIOS / EZ Flash  [ASUS]
+        https://www.asus.com/tr/support/download-center/
+ - [SAYFA] Gigabyte BIOS / Q-Flash  [Gigabyte]
+        https://www.gigabyte.com/tr/Support
+ - [SAYFA] ASRock BIOS / Instant Flash  [ASRock]
+        https://www.asrock.com/support/index.tr.asp
+ - [SAYFA] Intel islemci mikrokod / guvenlik yamalari  [Intel]
+        https://www.intel.com/content/www/us/en/developer/topic-technology/software-security-guidance/processors-affected-consolidated-product-cpu-model.html
+ - [SAYFA] AMD islemci mikrokod / AGESA  [AMD]
+        https://www.amd.com/en/support/download/drivers.html
+ - [SAYFA] Lenovo BIOS (ThinkPad/ThinkCentre)  [Lenovo]
+        https://pcsupport.lenovo.com/tr/tr/
+ - [SAYFA] HP BIOS (HP Notebook/Desktop)  [HP]
+        https://support.hp.com/tr-tr/drivers
+ - [SAYFA] Dell BIOS (Latitude/XPS/Optiplex)  [Dell]
+        https://www.dell.com/support/home/tr-tr?app=drivers
+ - [SAYFA] Apple firmware / Boot Camp (EFI)  [Apple]
+        https://support.apple.com/en-us/102465
+ - [ARAC] TPM 1.2/2.0 & Secure Boot durumu (yerel)  [Paket]
+ - [SAYFA] Linux'tan BIOS guncelleme (fwupd)  [fwupd]
+        https://fwupd.org/lvfs/devices/
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

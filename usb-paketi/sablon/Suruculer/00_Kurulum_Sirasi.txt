@@ -1,0 +1,75 @@
+﻿SURUCU KURULUM SIRASI (FORMAT SONRASI) — v5
+==================================================
+
+0) TEK TIK TEMEL KURULUM (once bunu calistir):
+   Format_Sonrasi\1_Surucu_ve_Temel_Kurulum_YONETICI.bat
+   -> 00_Bu_PC_Yedek INF'lerini kurar; Ethernet hala yoksa 08_MSI_B550_Cevrimdisi_Suruculer
+      klasorundeki imza-dogrulanmis Realtek LAN'i dener; 7-Zip + VC++ + (varsa) AMD B550
+      Chipset'i kurar ve ilk geri yukleme noktasini alir.
+
+0A) EVRENSEL SURUCU EKOSISTEMI (v6.0) — TEK GIRIS:
+   Suruculer\0_SURUCU_MERKEZI.bat
+   -> 24 kategori / 254 resmi kayit: chipset, LAN/Wi-Fi/BT, GPU, ses, RST/VMD,
+      el konsollari, OEM laptoplar, Apple Boot Camp, sanal makine, cevre birimi,
+      yazici, NAS, USB/Thunderbolt, eski donanim, ARM Windows, araclar, Linux, BIOS.
+   -> [A] AKILLI KURULUM: bu makineyi tanir ve sirayi kendisi kurar.
+   -> [E] EKSIK AYGITLAR: kalan sari unlemli aygitlar + HWID + rapor.
+   -> [M] KAPSAM MATRISI: 30 donanim sinifi -> hangi kategoriyle kapaniyor.
+   -> [L] Linux yardimcisi: 20_Linux_Firmware\00_LINUX_SURUCU_YARDIMCISI.sh
+   Detay: ..\SURUCU_EKOSISTEMI.md   |   Kapsam testi: ..\SURUCU_KAPSAM_TESTI.bat
+
+0B) INTERNET HIC YOKSA — ACIL PLANLAR:
+   a) Android USB Tethering: Telefonu USB kablosuyla bagla -> Ayarlar > Ag/Hotspot >
+      'USB ile internet paylasimi' AC. Windows telefonu cogu zaman surucusuz modem gorur!
+   b) Suruculer\5_MSI_B550_Cevrimdisi_Suruculer_Indir_YONETICI.bat (format atmadan once calistir!):
+      MSI resmi Realtek LAN (Win10 + Win11), Realtek Audio ve AMD B550 Chipset 8.11.26.148'i
+      download.msi.com / drivers.amd.com'dan indirip WHQL .cat / AMD imzasini dogrular.
+   c) 06_SDIO_Offline: SDIO_x64.exe ac -> SADECE 'Network' paketlerini sec (77 GB indirme!).
+   d) Hiren's BootCD PE (ISO [1]) icinden WinPE_DRVLOAD_Inf_Yukle.bat ile canli INF yukleme.
+
+STANDART SIRA:
+1) AMD B550 Chipset (8.11.26.148 — Win10 & Win11) : Ryzen CPPC2 guc plani + PCIe/USB/SMBus
+2) LAN / Wi-Fi                                   : Internet acilir
+3) NVIDIA Ekran Karti                            : NVIDIA App (ve temiz kurulum istersen NVCleanstall)
+4) Realtek Ses + Bluetooth
+5) Bilgisayari YENIDEN BASLAT
+6) Format_Sonrasi\4_Kisisel_55_Program_Tek_Tik_Kurulum_YONETICI.bat (kisisel programlar)
+7) Format_Sonrasi\6_WinUtil_ve_Ince_Ayar_Merkezi_YONETICI.bat (geri alinabilir ince ayarlar)
+
+NOTLAR:
+- 05_RST_VMD: B550 AMD AM4 anakartta Intel RST/VMD YOKTUR (o bolum Intel laptop/PC'ler icindir).
+  AMD RAID kullaniyorsan: https://drivers.amd.com/drivers/amd_raid_software_2.20.19.037.exe
+  Normal kullanimda BIOS'ta SATA Mode = AHCI olmali; kurulu Windows'u RAID'den AHCI'ye cevirirken
+  once Guvenli Mod (safeboot minimal) hazirlamazsan INACCESSIBLE_BOOT_DEVICE mavi ekrani alirsin!
+- 07_MSI_B550_BIOS: En guncel kararli 7B86vPB4 (21.08.2026). SADECE MS-7B86 + M-FLASH + once BitLocker yedegi!
+- WinPE_ve_Siyah_Ekran_Kurtarma_Komutlari.txt: Guncelleme dongusu / ExplorerPatcher cokmesi / bozuk EFI onarimi.
+
+
+EVRENSEL SURUCU EKOSISTEMI (v6.0) — KATEGORI HARITASI
+=====================================================
+ 00_Bu_PC_Yedek                         Bu makineden cikarilmis INF/CAT/SYS (en guvenli)
+ 01_Chipset                             Intel INF+ME+SerialIO, AMD AM4/AM5/TRX
+ 02_LAN_WiFi                            Realtek/Intel/MediaTek/Qualcomm + tethering
+ 03_Ekran_Karti                         NVIDIA/AMD/Intel (guncel+eski+is istasyonu) + DDU/NVCleanstall
+ 04_Ses_Bluetooth                       Realtek/Intel/VIA/C-Media/ASMedia + sanal ses
+ 05_RST_VMD                             Intel RST/VMD, AMD RAIDXpert2, ASMedia/JMicron/Marvell
+ 06_SDIO_Offline                        Snappy Driver Installer Origin + resmi torrent
+ 07_MSI_B550_BIOS                       MS-7B86 BIOS, M-FLASH
+ 08_MSI_B550_Cevrimdisi_Suruculer       Bu kasa icin cevrimdisi LAN/ses/chipset
+ 09_Tasinabilir_El_Konsollari           Steam Deck, ROG Ally, Legion Go, Claw, Ayaneo, GPD, OneX
+ 10_OEM_Laptop_Marka                    21 marka + Clevo/Surface/System76
+ 11_Apple_BootCamp                      Intel Mac Windows Support Software
+ 12_Sanal_Makine                        virtio-win, VMware Tools, VBox GA, Hyper-V, QEMU
+ 13_CevreBirimi_Oyun                    Kol/HOTAS/tablet/RGB/fan (29 kayit)
+ 14_Yazici_Tarayici                     16 marka + POS/etiket + 3D
+ 15_Ag_Depolama_NAS                     Kurumsal NIC, HBA/RAID, NAS
+ 16_USB_Thunderbolt_Kart_Okuyucu        TB/USB4, DisplayLink, kart okuyucu, usbipd
+ 17_Eski_Donanim                        Windows 7/8.1 cagi + WinPE surucu gomme
+ 18_Arm_Windows                         Snapdragon X, Surface ARM, ARM ISO
+ 19_Surucu_Araclari                     HWID->Catalog, DSE, pnputil/DISM/drvload
+ 20_Linux_Firmware                      linux-firmware, fwupd, NVIDIA/AMD, CUPS, xpadneo
+ 21_BIOS_UEFI_Firmware                  Anakart BIOS'lari + mikrokod + TPM
+ 22_Evrensel_Araclar                    Windows Update, OEM asistani, SDIO, depo temizligi
+ 23_Oyun_Program_Gereksinimleri         DirectX June 2010, tum VC++ yillari, .NET 3.5/4.8/8/9,
+                                        Vulkan, OpenAL, PhysX, Java, WebView2, XNA, Media Pack
+                                        ("dll eksik / oyun acilmiyor" hatalarinin cozumu)

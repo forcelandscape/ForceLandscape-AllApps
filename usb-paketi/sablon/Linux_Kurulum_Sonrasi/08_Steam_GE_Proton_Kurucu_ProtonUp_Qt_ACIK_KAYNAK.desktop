@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=ProtonUp-Qt — GE-Proton Kurucu (Steam & Heroic)
+Name[tr]=ProtonUp-Qt — GE-Proton Kurucu (Steam & Heroic)
+Comment=Windows oyunlarının Linux'ta daha iyi açılması için GE-Proton sürümlerini 2 tıkla indirip Steam/Heroic'e kurar.
+Comment[tr]=Windows oyunlarının Linux'ta daha iyi açılması için GE-Proton sürümlerini 2 tıkla indirip Steam/Heroic'e kurar.
+Exec=bash -c 'p="$(echo "$1" | sed "s|^file://||")"; exec bash "$(dirname "$p")/08_Steam_GE_Proton_Kurucu_ProtonUp_Qt_ACIK_KAYNAK.sh"' _ %k
+Icon=applications-games
+Terminal=false
+Categories=Utility;
+Keywords=yedek;usb;arac;portable;

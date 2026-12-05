@@ -1,0 +1,39 @@
+﻿USB / Thunderbolt / Kart Okuyucu  (16_USB_Thunderbolt_Kart_Okuyucu)
+====================================================================
+
+USB denetleyicileri, Thunderbolt/USB4, DisplayLink dock, SD/microSD.
+
+NOTLAR:
+ - DisplayLink dock'ta goruntu ancak DisplayLink surucusu ile gelir
+ - Thunderbolt icin BIOS'ta Security Level ve surucu birlikte gerekir
+
+KESIF (bu kategori hangi aygitlar icin): PCI sinif 0x0C03 (USB) / 0x0880 (Thunderbolt); DisplayLink VID_17E9; sinif 0x08 (kart okuyucu)
+KAPSAM: Thunderbolt/USB4, DisplayLink, ASMedia/VIA/Renesas, kart okuyucular, usbipd-win.
+
+KAYITLAR (9 adet):
+ - [SAYFA] Intel Thunderbolt / USB4 DCH suruculeri  [Intel]
+        https://www.intel.com/content/www/us/en/download/19620/thunderbolt-software-and-drivers-for-windows-10.html
+ - [SAYFA] DisplayLink USB grafik surucusu  [Synaptics]
+        https://www.synaptics.com/products/displaylink-graphics/downloads/windows
+ - [SAYFA] ASMedia USB 3.x denetleyicileri  [ASMedia]
+        https://www.asmedia.com.tw/support
+ - [SAYFA] Renesas/NEC USB 3.0 denetleyicileri (uPD720200/201)  [Renesas]
+        https://www.renesas.com/us/en/document/mat/usb-30-host-controllers-driver-download
+ - [SAYFA] VIA VL805/VL806 USB 3.x denetleyicileri  [VIA Labs]
+        https://www.via-labs.com/support.php
+ - [SAYFA] FTDI USB suruculeri (VCP + D2XX)  [FTDI]
+        https://ftdichip.com/drivers/
+ - [SAYFA] Kart okuyucu suruculeri (Realtek/GenesysLogic)  [Realtek]
+        https://www.realtek.com/Download/List?cate_id=597
+ - [SAYFA] Genesys Logic kart okuyucu suruculeri  [Genesys Logic]
+        https://www.genesyslogic.com.tw/en/download.php
+ - [GITHUB] usbipd-win 5.3 (USB'yi ag uzerinden paylasma)  [dorssel]
+        https://github.com/dorssel/usbipd-win/releases
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

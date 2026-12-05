@@ -1,0 +1,20 @@
+﻿MSI B550 GAMING GEN3 (MS-7B86) — CEVRIMDISI SURUCU KLASORU
+==========================================================
+Ne ise yarar?
+Yeni Windows kurulumunda (ozellikle Win11 24H2 veya Ghost Compact) Windows Update
+Ethernet surucusunu hemen bulamazsa internetsiz kalirsin. Bu klasorde:
+  - LAN_Win11_RTL8111H\  : Realtek PCIe GbE (RTL8111H 1GbE) Win11 surucusu
+  - LAN_Win10_RTL8111H\  : Realtek PCIe GbE Win10 surucusu
+  - Ses_Realtek_Audio\   : Realtek HD Audio (on panel + arka jak)
+  - AMD_Chipset_B550_8.11.26.148.exe : AMD imzasi dogrulanmis resmi B550 yonga seti
+
+Nasil doldurulur (interneti olan herhangi bir Windows'ta, format atmadan once!):
+  Suruculer\5_MSI_B550_Cevrimdisi_Suruculer_Indir_YONETICI.bat
+  -> Sadece download.msi.com ve drivers.amd.com kullanir; WHQL .cat / AMD imzasi kontrol eder
+     ve DOGRULAMA_RAPORU.txt icine indirilen ZIP/EXE'nin gercek SHA-256'sini yazar.
+
+Telefondan internet baglama acil plani (USB Tethering):
+  Surucu yoksa ve LAN da calismazsa Android telefonu USB kablosuyla bagla ->
+  Telefon Ayarlari > Ag > Hotspot > 'USB ile internet paylasimi' (USB Tethering) AC.
+  Windows RNDIS surucusunu genelde kutuphanesinden tanir ve aninda internete girersin!
+  Telefonuna kurmak icin LocalSend APK'si: Programlar\Telefon_Android\

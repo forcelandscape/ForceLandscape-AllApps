@@ -1,0 +1,212 @@
+{
+  "schema": "hazir-usb-v4-manifest/v1",
+  "verified_date": "2026-12-04",
+  "ghost_spectre_win11": {
+    "official_hub": "https://ghostclouds.win/wp/g-w11-p-24h2-x64-2/",
+    "fetch_mode": "local_downloads_first_then_optional_pixeldrain_api",
+    "why_local_first": "Kullanici G-W11.P.24H2.U20.WPE64 dosyasini zaten indirdi; Pixeldrain ucretsiz IP basina gunluk 6 GB limiti uygular. Betik once Downloads/Masaustu/Paket kokundeki .WPE64/.7z/.iso dosyalarini tarar; otomatik indirme sadece acikca -IncludeGhostWin11U33 veya -GhostWin11Url verilirse yapilir.",
+    "dest_usb": "ISO/Ghost_Win11.iso",
+    "extract_password_candidates": [
+      "",
+      "24h2"
+    ],
+    "notes": {
+      "secure_boot": "USB'den kurulum takilirsa BIOS'ta Secure Boot gecici kapatilabilir (veya Custom Mode). ANCAK Valorant/Vanguard ve Windows 11 tam uyumlulugu icin KURULUM BITTIKTEN SONRA fTPM 2.0 + Secure Boot ACILMALIDIR.",
+      "uwp_xbox_store": "Superlite/SE surumlerinde Microsoft Store / Xbox / UWP uygulamalari icin Ghost Toolbox'tan Admin Filter (OP1/6 veya 42/16) + WebView2 Runtime (51/1/5) acik olmali; Xbox app kurulmalidir.",
+      "printer": "Yazici icin Print Spooler servisini ac (Ghost Toolbox OP1/5 veya Cift_Boot/Ghost uyumluluk betigi).",
+      "windows_old": "Ghost WPE menusunde 'NEW INSTALLATION' Windows.old klasorunu silmez/birakir; 'Old Windows Setup' ve 'Upgrade' seceneklerinin farkini OKU_GHOST_WIN11_VE_CIFT_BOOT.txt dosyasindan oku.",
+      "language": "Ghost Spectre Win11 kalibi en-US tabanlidir; kurulumdan sonra Ayarlar -> Time & Language -> Language uzerinden Turkce dil paketi eklenebilir (Superlite'ta bazen FOD/Language Pack servisleri Toolbox'tan acilmalidir). Tam Turkce istenirse ISO/Win11_TR.iso kullan."
+    },
+    "accepted_releases": [
+      {
+        "release": "W11 PRO 24H2 U20 (2025-10-20) - Build 26100.6899 (Kullanicinin indirdigi surum)",
+        "archive_filename": "G-W11.P.24H2.U20.WPE64",
+        "archive_7z_md5": "4c14f28018912feb1b5105f890d64503",
+        "extra_archive_7z_md5": [
+          "f726bed41eea273fc233bf62e705b589"
+        ],
+        "iso_md5": "4da53ee2e986534fd3a68c0129f6d539",
+        "extract_password_candidates": [
+          "",
+          "24h2"
+        ],
+        "official_hub": "https://ghostclouds.win/wp/g-w11-p-24h2-x64-2/",
+        "pixeldrain_mirror": {
+          "page": "https://pixeldrain.com/u/gqtVTFvh",
+          "info_api": "https://pixeldrain.com/api/file/gqtVTFvh/info",
+          "direct_api": "https://pixeldrain.com/api/file/gqtVTFvh",
+          "expected_size": 5397850244,
+          "expected_sha256": "42396bd1ace7f6cd942f51893b69472e34b1db3b8cc7bd59fe19de79759976b0"
+        }
+      },
+      {
+        "release": "W11 PRO 24H2 U21 (2025-11) - Build 26100.6899+",
+        "archive_filename": "W11.P.24H2.U21.WPE64",
+        "archive_7z_md5": "47300a46add44a9edc1181b071b29b10",
+        "iso_md5": "c1e29c020cc2151a318c253d058596b0",
+        "extract_password_candidates": [
+          "",
+          "24h2"
+        ],
+        "google_doc": "https://docs.google.com/document/d/1NrvFWxLnxRR6_W8YWSwJ387wiCpML4Jsu783hOmOkzc/edit"
+      },
+      {
+        "release": "W11 PRO 24H2 U33 (2026-11-22) - Build 26100.9974 (En guncel 24H2)",
+        "archive_filename": "W11.P.24H2.U33.WPE64",
+        "archive_7z_md5": "39db2b1405700930684090de26405766",
+        "iso_md5": "81e1b4d67316b3415aee32133f83f946",
+        "extract_password_candidates": [
+          "",
+          "24h2"
+        ],
+        "google_doc": "https://docs.google.com/document/d/1MPbhnEAkGYWwBoLIYjEk2j91Zn1qFvGrXK48f3RcwQQ/edit",
+        "pixeldrain_mirror": {
+          "page": "https://pixeldrain.com/u/j3vasENc",
+          "info_api": "https://pixeldrain.com/api/file/j3vasENc/info",
+          "direct_api": "https://pixeldrain.com/api/file/j3vasENc",
+          "expected_size": 5849254802,
+          "expected_sha256": "328fede7a7e134854e9e7c2579c1a9c91e29fb9814a41dd2e1a465d8f58b75f2"
+        }
+      }
+    ],
+    "security_rules": [
+      "Once indirilen arsivin Pixeldrain SHA-256 veya resmi 7z MD5 degeri dogrulanir.",
+      "24h2 sifresiyle 7za ile acilan ic ISO'nun MD5'i de resmi ISO MD5 ile birebir eslesmelidir; cift katmanli kontrol gecilmeden ISO/Ghost_Win11.iso yazilmaz.",
+      "GoShare / Swift / SETUP.EXE reklam paketleri kesinlikle calistirilmaz."
+    ]
+  },
+  "dual_boot_defaults": {
+    "linux_unallocated_gb_recommended": 100,
+    "second_windows_unallocated_gb_recommended": 120,
+    "min_free_gb_to_keep_on_source": 40,
+    "win10_win11_order": "Once Windows 10, sonra Windows 11 (Windows 11 boot dosyalari daha yeni oldugu icin geriye uyumlu yonetir).",
+    "rules": [
+      "Her iki sistem de AYNI kip olmali: UEFI + GPT (Legacy/MBR ile UEFI/GPT karistirilamaz).",
+      "Bolum kucultme sadece NTFS uzerinde Get-PartitionSupportedSize sinirlari icinde yapilir; alan AYRILMAMIS (unallocated) birakilir, Linux bolumleri Windows'tan formatlanmaz.",
+      "BitLocker aciksa kurtarma anahtari yedeklenir ve koruyucular gecici askiya alinir (Suspend-BitLocker).",
+      "Windows Hizli Baslat (Fast Startup / HiberbootEnabled=0) kapatilir; aksi halde NTFS bolumleri Linux'ta salt-okunur acilir ve acilis menusu atlanabilir.",
+      "Linux + Windows saat kaymasi icin Windows'ta RealTimeIsUniversal=1 (UTC) ayarlanir."
+    ]
+  },
+  "usb_precache_apps": [
+    {
+      "id": "ludusavi",
+      "name": "Ludusavi 0.31.0 (Oyun kayit dosyasi yedekleme — format oncesi calistir!)",
+      "urls": [
+        "https://github.com/mtkennerly/ludusavi/releases/download/v0.31.0/ludusavi-v0.31.0-win64.zip"
+      ],
+      "sha256": "f47a8ad8c708f01d2eb124704973beffab205e292f5287a10fc4a101f8d68706",
+      "dest_dir": "Programlar/Tasinabilir/Ludusavi",
+      "main_exe": "ludusavi.exe"
+    },
+    {
+      "id": "yt_dlp",
+      "name": "yt-dlp 2026.11.23",
+      "urls": [
+        "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp.exe"
+      ],
+      "sha256": "622ed48023cac1daa52a3bf3a6ac38f03514de214b5f0fa069389fd0f6d17e5c",
+      "dest_file": "Programlar/Kisisel_Onbellek/yt-dlp.exe"
+    },
+    {
+      "id": "twinkle_tray",
+      "name": "Twinkle Tray 1.17.2",
+      "urls": [
+        "https://github.com/xanderfrangos/twinkle-tray/releases/download/v1.17.2/Twinkle.Tray.v1.17.2.exe"
+      ],
+      "sha256": "04714c95945304e2dbb92e587cf062667ef653efa19f9c28db2c80225aa08136",
+      "dest_file": "Programlar/Kisisel_Onbellek/Twinkle.Tray.v1.17.2.exe"
+    },
+    {
+      "id": "pear_ytmusic",
+      "name": "Pear Desktop / YouTube Music 3.12.1",
+      "urls": [
+        "https://github.com/pear-devs/pear-desktop/releases/download/v3.12.1/YouTube-Music-3.12.1.exe"
+      ],
+      "sha256": "ddc87114ff31a7441fc1536e521a342eabcc7cd347ddfb720d899f1e030aa377",
+      "dest_file": "Programlar/Kisisel_Onbellek/YouTube-Music-3.12.1.exe"
+    },
+    {
+      "id": "obs_studio",
+      "name": "OBS Studio 33.0.3",
+      "urls": [
+        "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-x64-Installer.exe"
+      ],
+      "sha256": "700be33c01468c2a1e43820bbcc49ba914f570f0f82250022bb680fba43b2a67",
+      "dest_file": "Programlar/Kisisel_Onbellek/OBS-Studio-33.0.3-Windows-x64-Installer.exe"
+    },
+    {
+      "id": "playnite",
+      "name": "Playnite 10.66",
+      "urls": [
+        "https://github.com/JosefNemec/Playnite/releases/download/10.66/Playnite1066.exe"
+      ],
+      "sha256": "3af3eb1e85496b0ffda54b4286df7318f02a6957c23e02c8b2cb0ebb5a9b3310",
+      "dest_file": "Programlar/Kisisel_Onbellek/Playnite1066.exe"
+    },
+    {
+      "id": "ayugram",
+      "name": "AyuGram Desktop 7.2.9",
+      "urls": [
+        "https://github.com/AyuGram/AyuGramDesktop/releases/download/v7.2.9/AyuGram.zip"
+      ],
+      "sha256": "69aab831164169a6713314bb06792314d4e3af8fba6f1cfbdf2cdcbf44364684",
+      "dest_file": "Programlar/Kisisel_Onbellek/AyuGram-7.2.9.zip"
+    },
+    {
+      "id": "nicotine_plus",
+      "name": "Nicotine+ 3.3.11",
+      "urls": [
+        "https://github.com/nicotine-plus/nicotine-plus/releases/download/3.3.11/windows-x86_64-installer.zip"
+      ],
+      "sha256": "27508b0e5ca496a998011855afa120f8eebc6d34828e5f445d172318a4715733",
+      "dest_file": "Programlar/Kisisel_Onbellek/nicotine-3.3.11-installer.zip"
+    },
+    {
+      "id": "antigravity_tools",
+      "name": "Antigravity Tools 5.0.5",
+      "urls": [
+        "https://github.com/lbjlaq/Antigravity-Manager/releases/download/v5.0.5/Antigravity.Tools_5.0.5_x64_en-US.msi"
+      ],
+      "sha256": "f5223217a3743db6a99df35e06d616e37512d5519a0f1cf0f1d267ca8f5ce697",
+      "dest_file": "Programlar/Kisisel_Onbellek/Antigravity.Tools_5.0.5_x64_en-US.msi"
+    },
+    {
+      "id": "mpvnet",
+      "name": "mpv.net 7.1.2.0",
+      "urls": [
+        "https://github.com/mpvnet-player/mpv.net/releases/download/v7.1.2.0/mpv.net-v7.1.2.0-setup-x64.exe"
+      ],
+      "sha256": "d9ad12a9bc007576506eb632bef0d79389eb0c25d113ab4e22dcb75e386b81d7",
+      "dest_file": "Programlar/Kisisel_Onbellek/mpv.net-v7.1.2.0-setup-x64.exe"
+    },
+    {
+      "id": "hidhide",
+      "name": "HidHide 1.5.230",
+      "urls": [
+        "https://github.com/nefarius/HidHide/releases/download/v1.5.230.0/HidHide_1.5.230_x64.exe"
+      ],
+      "sha256": "f4bbbcb82e6258641b887c74bc81c4c5f66e4aa811808dfc304347687b7605f6",
+      "dest_file": "Programlar/Kisisel_Onbellek/HidHide_1.5.230_x64.exe"
+    },
+    {
+      "id": "ds4windows",
+      "name": "DS4Windows 3.9.9 x64",
+      "urls": [
+        "https://github.com/schmaldeo/DS4Windows/releases/download/v3.9.9/DS4Windows_3.9.9_x64.zip"
+      ],
+      "expected_size": 4248352,
+      "github_api_tag_url": "https://api.github.com/repos/schmaldeo/DS4Windows/releases/tags/v3.9.9",
+      "dest_file": "Programlar/Kisisel_Onbellek/DS4Windows_3.9.9_x64.zip"
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg 9.1 essentials (YouTube Indirici icin)",
+      "urls": [
+        "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.7z"
+      ],
+      "sha256": "835b9a733445ba7a56a37a26cf7bde84e2f3ce7da2a8ec984276bb2abb1b922c",
+      "dest_file": "Programlar/Kisisel_Onbellek/ffmpeg-9.1-essentials_build.7z"
+    }
+  ]
+}

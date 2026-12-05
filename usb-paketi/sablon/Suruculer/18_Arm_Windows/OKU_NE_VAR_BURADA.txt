@@ -1,0 +1,32 @@
+﻿ARM Windows (Snapdragon X, Surface ARM)  (18_Arm_Windows)
+==========================================================
+
+Qualcomm Snapdragon X/X2, Adreno, ARM64 laptoplar.
+
+NOTLAR:
+ - x64 suruculer ARM'de CALISMAZ; mutlaka ARM64 paket gerekir
+ - surucu kaynagi OEM'dir (Lenovo/HP/Dell/Samsung/Surface)
+ - Windows 11 ARM ISO Microsoft'un kendi sayfasindan iner
+
+KESIF (bu kategori hangi aygitlar icin): PROCESSOR_ARCHITECTURE = ARM64
+KAPSAM: Snapdragon X/X2, Surface ARM, Raspberry Pi topluluk, ARM ISO. x64 surucu ARM'de CALISMAZ kurali vurgulanir.
+
+KAYITLAR (5 adet):
+ - [SAYFA] Qualcomm Snapdragon X / X Elite suruculeri  [Qualcomm]
+        https://www.qualcomm.com/products/mobile-computers/snapdragon-x-series
+ - [SAYFA] Windows on ARM genel bilgi + ISO  [Microsoft]
+        https://www.microsoft.com/en-us/software-download/windows11arm64
+ - [SAYFA] Surface ARM modelleri (Pro 11/12, Laptop 7)  [Microsoft]
+        https://support.microsoft.com/en-us/surface/download-drivers-and-firmware-for-surface-pro
+ - [GITHUB] Raspberry Pi 5 / ARM SBC Windows (WoR)  [Topluluk]
+        https://github.com/worproject/RPi-Windows-Drivers
+ - [SAYFA] Chromebook / ARM laptop Linux alternatifi  [Topluluk]
+        https://gitlab.com/kernel-firmware/linux-firmware
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

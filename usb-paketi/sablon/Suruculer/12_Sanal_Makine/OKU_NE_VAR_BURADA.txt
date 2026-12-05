@@ -1,0 +1,35 @@
+﻿Sanal Makine (VM)  (12_Sanal_Makine)
+=====================================
+
+virtio-win, VirtualBox Guest Additions, VMware Tools, Hyper-V.
+
+NOTLAR:
+ - virtio suruculeri ISO icinden 'Surucu yukle' ile secilir
+ - VM icinde GPU yoksa oyun/3D uygulamalari yazilimsal calisir
+
+KESIF (bu kategori hangi aygitlar icin): Model VirtualBox / VMware / Virtual Machine veya BIOS Hyper-V / QEMU
+KAPSAM: virtio-win (ISO + guest tools), VMware Tools, VirtualBox GA, Hyper-V, QEMU agent, Parallels. Hypervisor'a ozel paketler tam.
+
+KAYITLAR (7 adet):
+ - [INDIR] virtio-win (QEMU/KVM Windows suruculeri) - ISO  [Red Hat / Fedora]
+        https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso
+ - [INDIR] virtio-win guest tools (otomatik kurucu EXE/MSI)  [Red Hat / Fedora]
+        https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win-guest-tools.exe
+ - [SAYFA] Oracle VirtualBox Guest Additions  [Oracle]
+        https://download.virtualbox.org/virtualbox/
+ - [SAYFA] VMware Tools (Windows)  [Broadcom / VMware]
+        https://packages.vmware.com/tools/releases/latest/windows/
+ - [SAYFA] Hyper-V entegrasyon bilesenleri  [Microsoft]
+        https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/about/
+ - [SAYFA] QEMU Guest Agent (Windows)  [QEMU projesi]
+        https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/
+ - [SAYFA] Parallels Desktop suruculeri (Mac host)  [Parallels]
+        https://kb.parallels.com/
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

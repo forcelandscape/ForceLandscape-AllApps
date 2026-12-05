@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=OpenRGB — Anakart / RAM / GPU RGB Kontrolü
+Name[tr]=OpenRGB — Anakart / RAM / GPU RGB Kontrolü
+Comment=Anakart, RAM ve ekran kartı RGB ışıklarını tek yerden kapatır veya renklendirir.
+Comment[tr]=Anakart, RAM ve ekran kartı RGB ışıklarını tek yerden kapatır veya renklendirir.
+Exec=bash -c 'p="$(echo "$1" | sed "s|^file://||")"; exec bash "$(dirname "$p")/07_RGB_Isik_Kontrol_OpenRGB_ACIK_KAYNAK.sh"' _ %k
+Icon=preferences-color
+Terminal=false
+Categories=Utility;
+Keywords=yedek;usb;arac;portable;

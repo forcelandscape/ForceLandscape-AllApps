@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Sistem Kurulum Sonrası Sihirbazı (NVIDIA, Fan, Oyun, GRUB)
+Name[tr]=Sistem Kurulum Sonrası Sihirbazı (NVIDIA, Fan, Oyun, GRUB)
+Comment=Timeshift yedeği, NVIDIA + MOK, CoolerControl, Steam/MangoHud ve çift boot onarımı
+Comment[tr]=Timeshift yedeği, NVIDIA + MOK, CoolerControl, Steam/MangoHud ve çift boot onarımı
+Exec=bash -c 'p="$(echo "$1" | sed "s|^file://||")"; exec bash "$(dirname "$p")/Linux_Kurulum_Sonrasi.sh"' _ %k
+Icon=system-settings
+Terminal=true
+Categories=System;Settings;

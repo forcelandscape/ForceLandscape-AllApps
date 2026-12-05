@@ -1,0 +1,50 @@
+﻿Ekran Karti (GPU)  (03_Ekran_Karti)
+====================================
+
+NVIDIA GeForce/Quadro, AMD Radeon, Intel Arc/Iris/UHD.
+
+NOTLAR:
+ - mumkunse once chipset, sonra GPU
+ - eski kartlarda guncel surucu desteklemiyorsa 'legacy' bolumune bak
+ - DDU/NVCleanstall temiz kurulum araclaridir, surucu degildir
+
+KESIF (bu kategori hangi aygitlar icin): PCI sinif 0x0300 (VGA) / 0x0302 (3D) / 0x0380 (Display)
+KAPSAM: NVIDIA/AMD/Intel'in guncel + eski + is istasyonu + APU surumleri var; DDU/NVCleanstall temiz kurulum araclari da listelendi.
+
+KAYITLAR (14 adet):
+ - [SAYFA] NVIDIA App (surucu + guncelleme merkezi)  [NVIDIA]
+        https://www.nvidia.com/en-us/software/nvidia-app/
+ - [SAYFA] NVIDIA GeForce Surucu Indirme (manuel)  [NVIDIA]
+        https://www.nvidia.com/en-us/drivers/
+ - [SAYFA] NVIDIA Dizustu (Notebook) Suruculeri  [NVIDIA]
+        https://www.nvidia.com/en-us/geforce/drivers/
+ - [SAYFA] NVIDIA RTX / Quadro (Is Istasyonu) Suruculeri  [NVIDIA]
+        https://www.nvidia.com/en-us/drivers/
+ - [SAYFA] NVIDIA Eski Kart Suruculeri (Fermi/Kepler/700 serisi)  [NVIDIA]
+        https://www.nvidia.com/en-us/drivers/
+ - [SAYFA] NVCleanstall (NVIDIA temiz kurulum paketleyici)  [TechPowerUp]
+        https://www.techpowerup.com/download/techpowerup-nvcleanstall/
+ - [SAYFA] AMD Radeon (Adrenalin) Suruculeri  [AMD]
+        https://www.amd.com/en/support/download/drivers.html
+ - [SAYFA] AMD Radeon Eski Kart Suruculeri (HD 5000-7000, R7/R9)  [AMD]
+        https://www.amd.com/en/support/download/drivers.html
+ - [SAYFA] AMD Ryzen APU (Vega/RDNA) suruculeri  [AMD]
+        https://www.amd.com/en/support/download/drivers.html
+ - [SAYFA] AMD Radeon PRO (FirePro/W6000) Suruculeri  [AMD]
+        https://www.amd.com/en/support/download/drivers.html
+ - [SAYFA] Intel Arc / Iris Xe / Core Ultra Grafik Suruculeri  [Intel]
+        https://www.intel.com/content/www/us/en/download/785597/intel-arc-graphics-windows.html
+ - [SAYFA] Intel 6.-10. Nesil Islemci Grafik Suruculeri  [Intel]
+        https://www.intel.com/content/www/us/en/download/776137/intel-7th-10th-gen-processor-graphics-windows.html
+ - [SAYFA] Intel Grafik - DCH / eski surucu arsivi  [Intel]
+        https://www.intel.com/content/www/us/en/download-center/home.html
+ - [SAYFA] Display Driver Uninstaller (DDU)  [Wagnardsoft]
+        https://www.wagnardsoft.com/display-driver-uninstaller-DDU-
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

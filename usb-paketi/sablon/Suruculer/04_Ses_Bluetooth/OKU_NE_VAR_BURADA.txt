@@ -1,0 +1,44 @@
+﻿Ses ve Bluetooth  (04_Ses_Bluetooth)
+=====================================
+
+Realtek/Intel/VIA ses, HDMI/DP ses, USB ses kartlari, sanal ses aygitlari.
+
+NOTLAR:
+ - 'High Definition Audio Denetleyicisi' genelde Windows'un kendi surucusudur
+ - Realtek HD Audio icin OEM paketi her zaman daha dogru calisir
+ - Bluetooth: once Wi-Fi/BT kartinin surucusu, sonra ses profili
+
+KESIF (bu kategori hangi aygitlar icin): PCI sinif 0x0403 (HD Audio) veya USB sinif 0x01; BT: USB VID_8087/0A12/0BDA sinif 0xE0
+KAPSAM: Realtek/Intel/VIA/C-Media/ASMedia + sanal ses (VB-Audio, EqualizerAPO). HDMI ses GPU surucusuyle gelir (03_).
+
+KAYITLAR (11 adet):
+ - [SAYFA] Realtek High Definition Audio (HD Audio) suruculeri  [Realtek]
+        https://www.realtek.com/Download/List?cate_id=593
+ - [SAYFA] Realtek USB Audio suruculeri  [Realtek]
+        https://www.realtek.com/Download/List?cate_id=593
+ - [SAYFA] Intel Display Audio (HDMI/DP ses)  [Intel]
+        https://www.intel.com/content/www/us/en/download-center/home.html
+ - [SAYFA] NVIDIA HDMI Audio  [NVIDIA]
+        https://www.nvidia.com/en-us/drivers/
+ - [SAYFA] AMD HDMI Audio (Radeon)  [AMD]
+        https://www.amd.com/en/support/download/drivers.html
+ - [SAYFA] VIA HD Audio (VT1705/VT1828)  [VIA]
+        https://www.via.com.tw/en/support/
+ - [SAYFA] C-Media USB Audio (CM108/CM6533)  [C-Media]
+        https://www.cmedia.com.tw/support/download-center
+ - [SAYFA] ASMedia USB audio denetleyicileri  [ASMedia]
+        https://www.asmedia.com.tw/support
+ - [SAYFA] VB-Audio Virtual Cable / Voicemeeter  [VB-Audio]
+        https://vb-audio.com/Cable/
+ - [SAYFA] Equalizer APO + Peace  [SourceForge]
+        https://sourceforge.net/projects/equalizerapo/
+ - [SAYFA] Nahimic / Sonic Studio (MSI/ASUS ses efektleri)  [A-Volute / ASUS]
+        https://www.msi.com/support/download
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

@@ -1,0 +1,181 @@
+﻿================================================================================
+ GHOST RESCUE USB — v5: AKLINA GELMEYECEK SENARYOLAR, WINUTIL & WINDOWS+LINUX RAPORU
+ Dogrulama tarihi: 04.12.2026 | Kapsam: Kurulum ONCESI / SIRASI / SONRASI (Win + Linux + USB)
+================================================================================
+
+BOLUM 1 — DURUST DURUM TESPITI: "HER SEY %100 KAPSAAMA ALINDI MI?"
+--------------------------------------------------------------------------------
+Hicbir USB paketi her senaryoyu %100 otomatik cozemez; ama v5 ile bilinen kritik bosluklarin
+tamamina hazir arac + otomatik yedek + geri donus plani koyduk. Durust sinir tablosu:
+
+  SENARYO (cogu insanin aklima gelmez)                     | v5 COZUMU / SINIRI
+  ---------------------------------------------------------+--------------------------------------------------------
+  1. Win11 24H2 resmi kurulumda BitLocker kendiliginden    | COZULDU: ventoy\answer_files\Win10_Win11_Guvenli_Kurulum.xml
+     acilir; kurtarma anahtari kaybolunca diske erisilemez | (PreventDeviceEncryption=true). Disk secimi %100 MANUEL.
+  2. Ventoy auto_install eklentisi varsayilan olarak 1.    | COZULDU: Set-VentoyConfig HER KAYITTA autosel=0 + timeout=0
+     sablonu OTOMATIK secer!                               | zorlar. Ilk secenek daima "Boot WITHOUT template".
+  3. D:/E: veri diskleri BitLocker'li; C: silinince oto    | COZULDU: Format_Oncesi_Dijital_Hayat_Yedekle tum disklerin
+     kilit acma anahtari gider, D: kilitli kalir           | 48 haneli parolasini 01_KRITIK_...txt dosyasina cikarir.
+  4. Chrome/Brave/Edge sifreleri DPAPI + App-Bound sifreli | SINIR (Windows tasarimi): Eski profil klasorunu kopyalamak
+     oldugundan yeni Windows'ta ACILMAZ                    | sifreleri getirmez! Betik yer imi+eklentiyi tek tik HTML
+                                                           | yapar; sifreler icin FORMAT ONCESI Sync veya CSV disa aktarim sart.
+  5. Firefox yer imi (.jsonlz4) ve sifreleri               | COZULDU: bookmarkbackups/*.jsonlz4 + key4.db/logins.json
+                                                           | (Ana parola yoksa Firefox sifreleri tasinabilir; Sync yine onerilir.)
+  6. Taze kurulumda Ethernet/LAN surucusu yok, internet    | COZULDU (3 katman): 67 INF yedegi -> 08_MSI_B550_Cevrimdisi
+     yok, diger suruculer indirilemiyor                    | (MSI Realtek Win10/Win11 + WHQL .cat kontrolu) -> Android USB
+                                                           | Tethering acil plani + SDIO Network paketi + netboot.xyz.
+  7. Telefon/baska PC'den dosya tasirken Pixeldrain 6 GB   | COZULDU: LocalSend 1.19.0 (PC portable + Android arm64 APK +
+     gunluk kotasi doldu veya disari upload istenmiyor     | Linux Flatpak/AppImage) ayni Wi-Fi'da kotasiz/sifreli gonderir.
+  8. WinUtil'de "Standard Debloat" -> Ghost Superlite'ta   | COZULDU: WinUtil_Guvenli_Baslat Ghost algilar, preset'e karsi
+     Xbox/Store/Vanguard/yazici zaten kirpik oldugu icin   | uyarir; ONCE geri yukleme + Servisler_Start_Once.reg + gorev CSV,
+     ikinci kesim sistemi bozar                            | SONRA degisen servis fark raporu + tek tik geri alma uretir.
+  9. ExplorerPatcher / Open-Shell cakismasi -> siyah ekran | COZULDU: Katalog ui_shell_conflict_check ile StartIsBack/SE/
+     veya explorer.exe cokme dongusu                       | EP/Open-Shell tespit eder; WinPE dxgi.dll yeniden adlandirma notu.
+ 10. ReShade lisansi yeniden dagitimi yasaklar + anti-     | COZULDU: ZIP/USB onbellegine GOMULMEZ; reshade.me'den indirilip
+     cheat'li oyunlarda (Valorant/LoL/Faceit) ban riski    | X.509 thumbprint 589690208A5E52FB96980C4A6698F50ACD47C49F dogrulanir.
+ 11. Linux'ta Valorant & LoL calismaz (Vanguard cekirdek   | SINIR (Riot politikasi): Linux/Proton/VM'de CALISMAZ; denemek ban
+     anti-cheat)                                           | riski tasir. Bu yuzden Windows cift boot korunmali!
+ 12. Linux'ta MSI B550 kasa fanlari sensors'te gorunmez    | COZULDU: CoolerControl + nct6687d-dkms (veya nct6683 force=1)
+     (Nuvoton NCT6687D/NCT6683 Super I/O cipi)             | + i2c-dev otomatik yukleme; fancontrol servisi cakismasi kapatilir.
+ 13. Secure Boot acikken Linux NVIDIA modulu yuklenmez     | COZULDU: MOK enroll adim adim rehber (Ubuntu/Mint, Fedora akmods,
+     ("Key was rejected by service" / ekran gelmez)        | Arch sbctl notu); netboot.xyz-sb.iso (Microsoft imzali shim).
+ 14. Windows Buyuk Guncellemesi GRUB'u gizler veya saat    | COZULDU: Linux_Kurulum_Sonrasi.sh [6] os-prober + update-grub +
+     3 saat kayar / NTFS D: Linux'ta salt-okunur acilir    | timedatectl set-local-rtc 1; Windows tarafinda powercfg /h off.
+ 15. Windows guncellemesi "degisiklikler geri aliniyor"    | COZULDU: WinPE_ve_Siyah_Ekran_Kurtarma_Komutlari.txt ->
+     dongusune girer; herkes format der                    | dism /Image:X:\ /Cleanup-Image /RevertPendingActions + bcdboot.
+ 16. Sahte kapasiteli / bozulmaya baslayan USB bellek      | COZULDU: Tum ISO/arac kopyalarinda hedef hash dogrulanir;
+     dosyalari sessizce bozar                              | ayrica _Linkler altinda F3 (Linux f3probe/f3write) & H2testw/Validrive.
+ 17. Macrium Reflect Free emekli oldu; temiz Windows       | COZULDU: Kurulum diski -> Rescuezilla; Windows icinden -> Hasleo
+     imajini her sey kurulduktan sonra almak istersin      | Backup Suite Free 6.0.2 (WinPE medyasi + disk klonlama + delta yedek).
+ 18. Canli Linux USB'de yaptigin ayarlar yeniden baslatinca| COZULDU (opsiyonel): Ventoy_Kalici_Bellek_Olustur.sh (diskte .dat
+     kaybolur                                              | olusturur; dosya YOKSA ventoy.json hic degismez).
+ 19. Windows'u VHDX icine kurup tek dosya olarak tasimak   | HAZIR ARAC: Ventoy resmi vtoyboot (Windows VHDX yerel destekler;
+     veya Linux'u .vhdx/.raw imajdan Ventoy ile acmak      | Linux icin vtoyboot.sh notu _Linkler'de). Otomatik kurmayiz.
+ 20b. "Tek bir surucu bile eksik kalmasin" (chipset/GPU/ses/LAN/    | COZULDU: SURUCU EKOSISTEMI v6.0 -> 24 kategori / 254 kayit,
+      yazici/kol/tablet/el konsolu/eski donanim/ARM/Linux)          | 30 kapsam sinifi, akilli kurulum, HWID->Update Catalog, SDIO
+                                                                    | Rehber: SURUCU_EKOSISTEMI.md
+ 20. Ghost Win11 U20 arsivin zaten indi ama kotadan tekrar | COZULDU: AG_Eksiksiz_Tamamla once G:\, Downloads, Masaustu tarar;
+     indiremiyorsun                                        | hash tutmuyorsa REDDEDILDI olarak korur, asla sessiz silmez.
+
+NELERI BILEREK PAKETE KOYMADIK (ve neden):
+  - Medicat / Strelec / Hiren's "resmi olmayan" genisletilmis surumler: Ticari yazilimlarin lisanssiz/
+    crack'li kopyalarini barindirir; zararli yazilim ve telif riski vardir. Onun yerine RESMI Hiren's
+    BootCD PE 1.0.8 + Rescuezilla + SystemRescue/netboot.xyz + acik kaynak tasinabilir araclar kullanilir.
+  - Hydra Launcher / KMS / GoShare / crack: Guvenlik ve yasallik kurali geregi kesinlikle yok.
+  - Rastgele "Windows hizlandirma .reg paketleri" / "KMS38 / Debloater .bat": Ne yaptigi belirsiz,
+    geri alinamaz degisiklikler yaptigi icin yok. Sadece acik kaynak & geri alinabilir araclar var.
+  - DDU (Display Driver Uninstaller): Resmi wagnardsoft.com arastirma gunu 502 dondugu icin rastgele
+    ayna eklenmedi; resmi link _Linkler'de, yerine SHA-256 kilitli NVCleanstall + temiz kurulum var.
+  - MSI Center / Armoury Crate / 5 farkli RGB yazilimi: FanControl + OpenRGB + LibreHardwareMonitor
+    (Linux'ta CoolerControl + OpenRGB) ayni isi reklamsiz ve cakismasiz yapar.
+
+================================================================================
+BOLUM 2 — KURULUM SONRASI ETKILI WINUTIL KULLANIMI (ADIM ADIM)
+================================================================================
+Neden 'irm https://christitus.com/win | iex' YERINE bu merkez?
+  - O komut o anki sunucudan ne donerse dogrudan calistirir (hash/imza kilidi yoktur).
+  - Bizim merkez: GitHub 26.11.13 winutil.ps1 -> SHA-256 (e9d05a59...be66d) dogrular ->
+    geri yukleme noktasi + servis .reg + gorev CSV alir -> calistirir -> fark raporu cikarir.
+
+1) Format_Sonrasi\6_WinUtil_ve_Ince_Ayar_Merkezi_YONETICI.bat ac -> [1] sec.
+2) Ekranda sistemin "GHOST SPECTRE" mi "RESMI WINDOWS" mu oldugunu goreceksin:
+
+   >>> GHOST SPECTRE (Superlite / Compact) ise:
+       - 'Standard / Minimal Debloat' preset'ini TOPLU UYGULAMA!
+       - Tweaks sekmesinden SADECE tek tek:
+           [X] Disable Telemetry          [X] Disable Activity History
+           [X] Disable Consumer Features  [X] Disable Bing Search in Start
+           [X] Show File Extensions       [X] Show Hidden Files
+           [X] Disable Sticky Keys        [X] NumLock on Startup
+           [X] Classic Right-Click Menu (Win11)
+           [X] Disable Lockscreen Ads/Tips
+       - Updates sekmesi: 'Security Settings (Delay Feature Updates)' -> SE arayuzunu korur.
+       - Xbox / Store / Edge(WebView2) / Spooler kaldirma kutularini SECME!
+
+   >>> RESMI WINDOWS 10 / 11 ise:
+       - Once O&O ShutUp10++ [4] > Create restore point > 'Apply only recommended settings'.
+       - Sonra WinUtil > Tweaks > 'Desktop' sec -> Xbox/Store/OneDrive/Yazici kullandigin
+         ogelerin tikini KALDIR -> Run Tweaks.
+       - Install sekmesinden eksik programlarini da WinUtil icinden kurdurabilirsin.
+
+3) WinUtil'i kapatinca bu pencere 'Degisen_Servisler_Raporu.txt' acar.
+4) Bir sey ters giderse (ses gitti, yazici calismadi, Xbox acilmadi):
+   - 6_WinUtil... > [3] (servis .reg geri yukle) -> Yeniden baslat.
+   - Hala sorun varsa: rstrui.exe -> 'WinUtil_Oncesi_...' noktasina don.
+   - Ghost ozel sorunuysa: Cift_Boot_Sihirbazi_YONETICI.bat > [4] (WebView2 / Admin Filter / TPM).
+
+================================================================================
+BOLUM 3 — ARASTIRILAN HAZIR PROJELERIN HARITASI (ONCE / SIRASI / SONRA x WIN/LINUX)
+================================================================================
+KURULUM ONCESI (Yedekleme & Hazirlik):
+  - Windows: Yedekler\0_FORMAT_ONCESI_TAM_HAZIRLIK (Dijital Hayat + Ludusavi + BCD/BitLocker/Reg + INF)
+  - Tam disk imaji: Rescuezilla 2.6.2 (USB boot, Clonezilla GUI) | Windows icinden: Hasleo Backup Suite Free 6.0.2
+  - Oyun save: mtkennerly/ludusavi 0.31.0 | Surucu disa aktarim: pnputil /export-driver + SDIO
+  - USB sagligi/sahte kapasite: F3 (AltraMayor/f3 — Linux'ta f3probe + f3write/f3read), Windows: H2testw / Validrive
+
+KURULUM SIRASI (Boot, Cevap Dosyasi, Bolumleme, Agdan Kurulum):
+  - Ventoy 1.1.19 eklentileri: auto_install (guvenli BitLocker-off XML, autosel=0), persistence (.dat),
+    menu_tip/alias/class + GhostRescue 1080p tema, vtoyboot (VHDX/imaj boot — opsiyonel)
+  - Resmi Windows ISO: pbatard/Fido.ps1 (Microsoft sunucusundan canli link + 7za boot.wim/install.wim kontrolu)
+  - Agdan kurulum/kurtarma: netbootxyz/netboot.xyz 3.0.3 (multiarch + Secure Boot shim)
+  - Bolumleme: GParted Live 1.8.1 + Windows Disk Yonetimi / Cift_Boot_Sihirbazi (guvenli NTFS kucultme)
+  - Mini Windows kurtarma: Hiren's BootCD PE 1.0.8 (WinNTSetup, AOMEI, Recuva, TestDisk, AnyDesk)
+
+KURULUM SONRASI — WINDOWS:
+  - Surucu & donanim: AMD B550 Chipset 8.11.26.148, NVIDIA App / TechPowerUp NVCleanstall 1.19.0,
+    MSI Afterburner + RTSS, Rem0o/FanControl V287 (.NET 4.8), CalcProgrammer1/OpenRGB 1.1,
+    LibreHardwareMonitor 0.9.6, CrystalDiskInfo, HWiNFO, TechPowerUp GPU-Z 2.72.0, Twinkle Tray
+  - Ince ayar & gizlilik: ChrisTitusTech/winutil 26.11.13, O&O ShutUp10++ 3.7.1143,
+    undergroundwires/privacy.sexy 0.13.8, farag2/Sophia-Script-for-Windows 8.1.0 (W11) / 7.1.0 (W10)
+  - Arayuz: ramensoftware/windhawk 1.7.3 (onerilen), valinet/ExplorerPatcher, Open-Shell 4.4.198 (cakisma kilitli)
+  - Bakim & paket: BCUninstaller/BCUninstaller 6.3, Devolutions/UniGetUI 2026.3.6, Antibody WizTree 4.34,
+    BleachBit 6.0.6, ShareX 22.5.0, M2Team/NanaZip, qBittorrent 5.3.1, PowerToys 0.102.3290
+  - Dosya aktarimi: localsend/localsend 1.19.0 (kotasiz Wi-Fi)
+  - Oyun mod/analiz: CXWorld/CapFrameX 1.9.2 + GameTechDev/PresentMon 2.6.0, beeradmoore/dlss-swapper 1.2.7.0,
+    ReShade 6.8.0 (thumbprint kilitli, yalniz tek oyunculu)
+
+KURULUM SONRASI — LINUX (Mint 22.3 / Ubuntu 26.04 / Fedora / Arch):
+  - Betik: Linux_Kurulum_Sonrasi\Linux_Kurulum_Sonrasi.sh (bash ... ile calistir)
+  - Sistem yedegi: Timeshift (RSYNC/BTRFS) / Fedora Snapper
+  - Surucu & Secure Boot: ubuntu-drivers / Mint Driver Manager, RPM Fusion akmod-nvidia, MOK enroll / sbctl
+  - Fan & RGB: coolercontrol/coolercontrol 5.x + nct6687d-dkms (MSI Nuvoton!), lm-sensors, OpenRGB AppImage
+  - Oyun: Steam (Proton), ProtonUp-Qt (GE-Proton — Davidoc26/ProtonUp-Qt / net.davidotek.pupgui2),
+    Heroic Games Launcher (Epic/GOG), Lutris, MangoHud (flightlessmango/MangoHud), Feral gamemode,
+    goverlay, vkBasalt; uyumluluk kontrolu: protondb.com & areweanticheatyet.com
+  - Cift boot: GRUB os-prober, timedatectl set-local-rtc 1; acilis kurtarma: Super Grub2 Disk 2.06s4
+
+SON KONTROL (USB'de):
+  Ventoy menusunde F5 -> Tools -> Check plugin json configuration (ventoy.json) -> hatasiz olmali!
+================================================================================
+
+
+======================================================================
+V5.1 EK — ÇİFT TIKLA & KOMUTSUZ KULLANIM (Windows + Linux + Android)
+======================================================================
+- USB kökünde `0_BASLA_USB_ANA_MENU_YONETICI.bat` (`_Menu\Usb_Ana_Menu.ps1`): tüm alt
+  menüleri tek çatıdan açar; ana menü kendisi yönetici istemez, alt işlem gerektiriyorsa UAC ister.
+- `2_Klasor_Kur.ps1` artık yalnızca `Suruculer`/`_Linkler` değil `Sync-UsbTemplates` ile TÜM
+  şablonları birleştirir ve `Set-VentoyConfig` ile yalnızca mevcut ISO'lara göre güvenli
+  `ventoy.json` üretir (kör şablon kopyalama kaldırıldı).
+- `Kisisel_Programlar_Kurulum.ps1` etkileşimli modda kategori seçimine ek olarak `[U]` ile
+  62 adımın TEK TEK açılıp kapatılmasını, `[AK]` ile yalnızca açık kaynakları bırakmayı,
+  her adımda `lisans` + `ne_ise_yarar` gösterimini ve hata sonunda `[E]` ile otomatik tekrarı destekler.
+- `Programlar\tasinabilir_araclar.json` + 18 Türkçe `.bat` başlatıcı: EXE yoksa resmî URL'den
+  indirip SHA-256 / Authenticode doğrulamadan çalıştırmaz; `winutil` girdisi ham betiği değil
+  güvenli merkezi açar. HWiNFO'da SHA yoksa ZIP içi `HWiNFO64.EXE` Authenticode zorunludur.
+- `v5_manifest.json` taşınabilir seti 24 pakete çıktı (yeni açık kaynak çapraz-platform set):
+  KeePassXC 2.8.0 (Win zip + Linux AppImage), PeaZip 11.4.0 (Win zip + Linux Qt6 tar.gz),
+  Ludusavi 0.31.0 Linux tar.gz, LocalSend 1.19.0 Linux AppImage, ProtonUp-Qt 2.16.0 AppImage,
+  RustDesk 1.5.3 (Win exe + Linux AppImage), Krokiet/Czkawka 12.0.2 (Win zip + Linux zip).
+- Linux `ortak_baslat.sh` + `00_BASLA_LINUX_ANA_MENU.sh` + `.desktop` dosyaları:
+  zenity/kdialog varsa grafik onay/ilerleme kullanır; yoksa uygun terminal emülatörünü kendi açar
+  (`x-terminal-emulator`, `ptyxis`, `kgx`, `gnome-terminal`, `konsole`, `xfce4-terminal`...).
+  Paketler SHA-256 sonrası `~/.cache/usb-tasinabilir/<id>_<sha12>` altına açılır; AppImage'da
+  `--appimage-extract` -> `squashfs-root/AppRun` tercih edildiği için `libfuse2` ve exFAT `noexec`
+  engeline takılmaz. SINIR: GNOME/Nautilus'un "Allow Launching / Program Olarak Çalıştır" onayı
+  işletim sisteminin zorunlu güvenlik adımıdır; bunu aşan bir otomasyon yapılmamıştır.
+- Çift Boot: küçültme sınırı `hiberfil.sys`'e takıldığında artık parametre istemeden ekranda `[E]`
+  ile hazırda bekletmeyi kapatıp `Get-PartitionSupportedSize` sınırını yeniden hesaplar; `[6]`
+  Hızlı Başlat/Hazırda Bekletme + 2 yeniden başlatmalık BitLocker askıya alma eklendi.
+- `Suruculer\WinPE_Kurtarma_Sihirbazi_YONETICI.bat`: saf CMD ile PowerShell olmayan WinPE'de de
+  menülü çalışır; her onarım öncesi hedef Windows/EFI harfini gösterir ve `[E/H]` onayı ister.

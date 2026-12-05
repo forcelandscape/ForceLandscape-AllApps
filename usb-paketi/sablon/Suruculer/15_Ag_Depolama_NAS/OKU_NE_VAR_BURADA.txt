@@ -1,0 +1,43 @@
+﻿Ag, Depolama, NAS, RAID Karti  (15_Ag_Depolama_NAS)
+====================================================
+
+10G/25G NIC, HBA/RAID kartlari, NVMe/SSD araclari, NAS.
+
+NOTLAR:
+ - kurumsal NIC/HBA suruculeri Windows Server icin de ayni pakettedir
+ - NAS'in kendisi Windows surucusu istemez; istemci tarafi SMB'dir
+
+KESIF (bu kategori hangi aygitlar icin): PCI sinif 0x0200 (10G/25G: VEN_15B3/14E4/8086); HBA sinif 0x0107; UNC NAS paylasimi
+KAPSAM: Kurumsal NIC + HBA/RAID + NAS isletim sistemleri + istemci araclari.
+
+KAYITLAR (11 adet):
+ - [SAYFA] NVIDIA/Mellanox ConnectX suruculeri (10/25/40/100G)  [NVIDIA]
+        https://network.nvidia.com/products/adapter-software/ethernet/windows/winof-2/
+ - [SAYFA] Broadcom NetXtreme/NetXtreme-E suruculeri  [Broadcom]
+        https://www.broadcom.com/products/ethernet-connectivity/network-adapters
+ - [SAYFA] Intel kurumsal NIC suruculeri (X710/E810/I350)  [Intel]
+        https://www.intel.com/content/www/us/en/download/15084/intel-ethernet-adapter-complete-driver-pack.html
+ - [SAYFA] Realtek 2.5G/5G/10G (RTL8125/8126/8127) NIC  [Realtek]
+        https://www.realtek.com/Download/List?cate_id=584
+ - [SAYFA] Broadcom/LSI HBA ve RAID (SAS 3008/3108, MegaRAID)  [Broadcom]
+        https://www.broadcom.com/products/storage/raid-controllers
+ - [SAYFA] Microchip Adaptec RAID kartlari  [Microchip]
+        https://www.microchip.com/en-us/products/storage/raid-controllers
+ - [SAYFA] HighPoint RAID/HBA kartlari  [HighPoint]
+        https://www.highpoint-tech.com/support
+ - [SAYFA] Synology NAS - istemci araclari (DSM/Drive)  [Synology]
+        https://www.synology.com/tr-tr/support/download
+ - [SAYFA] QNAP NAS - istemci araclari (Qfinder)  [QNAP]
+        https://www.qnap.com/tr-tr/download
+ - [SAYFA] TrueNAS / OpenMediaVault (NAS isletim sistemi)  [iXsystems / topluluk]
+        https://www.truenas.com/download-truenas-core/
+ - [SAYFA] Windows Server NIC/HBA surucu merkezi  [Microsoft]
+        https://www.catalog.update.microsoft.com/
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

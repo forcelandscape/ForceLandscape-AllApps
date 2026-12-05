@@ -1,0 +1,1543 @@
+{
+  "schema": "kisisel-program-katalogu/v2",
+  "verified_date": "2026-12-04",
+  "source": "C:\\Users\\Administrator\\Desktop\\Programlar (55 kisayol) — resmi uretici + acik kaynak GitHub release varliklari",
+  "categories": [
+    {
+      "id": "surucu_donanim",
+      "order": 1,
+      "title": "1) Sürücü, Ekran Kartı & Donanım (Önce bunlar!)",
+      "default_selected": true
+    },
+    {
+      "id": "tarayici_web",
+      "order": 2,
+      "title": "2) Tarayıcılar & PWA Web Uygulamaları",
+      "default_selected": true
+    },
+    {
+      "id": "ag_uzak",
+      "order": 3,
+      "title": "3) Ağ & Uzaktan Erişim",
+      "default_selected": true
+    },
+    {
+      "id": "iletisim",
+      "order": 4,
+      "title": "4) İletişim, Sosyal & P2P",
+      "default_selected": true
+    },
+    {
+      "id": "medya_indirme",
+      "order": 5,
+      "title": "5) Medya, Altyazı & Video İndirme",
+      "default_selected": true
+    },
+    {
+      "id": "oyun_yayin",
+      "order": 6,
+      "title": "6) Oyun, Emülatör & Yayın",
+      "default_selected": true
+    },
+    {
+      "id": "gelistirici_bulut",
+      "order": 7,
+      "title": "7) Geliştirici, Yapay Zekâ & Bulut",
+      "default_selected": true
+    },
+    {
+      "id": "uzman_bakim_gizlilik",
+      "order": 8,
+      "title": "8) Uzman Bakım, Gizlilik & İnce Ayar Araçları (v5 — kurar, kendi kendine ayar DEĞİŞTİRMEZ)",
+      "default_selected": true
+    },
+    {
+      "id": "arayuz_oyun_modlari",
+      "order": 9,
+      "title": "9) Arayüz & Oyun Modları (v5 — Varsayılan KAPALI, çakışma kontrollü)",
+      "default_selected": false
+    },
+    {
+      "id": "istege_bagli_riskli",
+      "order": 10,
+      "title": "10) İsteğe Bağlı / Uyarı Gerektirenler (Varsayılan KAPALI)",
+      "default_selected": false
+    },
+    {
+      "id": "haric_tutulan",
+      "order": 11,
+      "title": "11) Hariç Tutulanlar (Kurulmaz — sadece bilgi)",
+      "default_selected": false
+    }
+  ],
+  "apps": [
+    {
+      "id": "nvidia_app",
+      "name": "NVIDIA App",
+      "category": "surucu_donanim",
+      "desktop_label": "NVIDIA App",
+      "method": "official_dynamic",
+      "page_url": "https://www.nvidia.com/en-us/software/nvidia-app/",
+      "url_regex": "https://[a-z.]*download\\.nvidia\\.com/nvapp/client/[^\"'\\s<>]+\\.exe",
+      "fallback_urls": [
+        "https://us.download.nvidia.com/nvapp/client/"
+      ],
+      "expected_signer_contains": "NVIDIA",
+      "silent_args": [
+        "-s",
+        "-noreboot",
+        "-noeula"
+      ],
+      "detect_paths": [
+        "%ProgramFiles%\\NVIDIA Corporation\\NVIDIA App\\CEF\\NVIDIA app.exe",
+        "%LocalAppData%\\NVIDIA Corporation\\NVIDIA app\\CEF\\NVIDIA app.exe"
+      ],
+      "requires_nvidia_gpu": true,
+      "note": "Ekran karti surucusunu ve ShadowPlay'i yonetir. Once bu kurulmali.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "NVIDIA ekran kartı sürücüsü, ShadowPlay kayıt ve oyun grafik ayarları."
+    },
+    {
+      "id": "amd_chipset_b550",
+      "name": "AMD B550 Chipset Sürücüsü 8.11.26.148 (03.12.2026 — Win10 & Win11)",
+      "category": "surucu_donanim",
+      "desktop_label": "AMD B550 Chipset",
+      "method": "official_direct",
+      "urls": [
+        "https://drivers.amd.com/drivers/amd_chipset_software_8.11.26.148.exe"
+      ],
+      "page_url": "https://www.amd.com/en/support/downloads/drivers.html/chipsets/am4/b550.html",
+      "expected_signer_contains": "Advanced Micro Devices",
+      "silent_args": [
+        "-install"
+      ],
+      "detect_paths": [
+        "C:\\AMD\\AMD-Chipset-Software*"
+      ],
+      "detect_uninstall_regex": "AMD Chipset",
+      "requires_amd_chipset": true,
+      "precache_optional": true,
+      "note": "Ryzen CPPC2 guc planlari, PCI/PCIe, USB, SMBus ve GPIO suruculeri. Resmi AMD paketi (03.12.2026), AMD Authenticode imzasi dogrulanir.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Ryzen işlemcinin güç planı, PCIe/USB/SMBus anakart sürücüleri (B550 için şart)."
+    },
+    {
+      "id": "nvidia_broadcast",
+      "name": "NVIDIA Broadcast",
+      "category": "surucu_donanim",
+      "desktop_label": "NVIDIA Broadcast",
+      "method": "official_dynamic",
+      "page_url": "https://www.nvidia.com/en-us/geforce/broadcasting/broadcast-app/",
+      "url_regex": "https://[a-z.]*download\\.nvidia\\.com/[^\"'\\s<>]*Broadcast[^\"'\\s<>]*\\.exe",
+      "fallback_urls": [
+        "https://www.nvidia.com/en-us/geforce/broadcasting/broadcast-app/"
+      ],
+      "expected_signer_contains": "NVIDIA",
+      "silent_args": [
+        "-s",
+        "-noreboot"
+      ],
+      "detect_paths": [
+        "%ProgramFiles%\\NVIDIA Corporation\\NVIDIA Broadcast\\NVIDIA Broadcast.exe",
+        "%ProgramFiles%\\NVIDIA Corporation\\NVIDIA Broadcast\\NVIDIA Broadcast UI.exe"
+      ],
+      "requires_rtx_gpu": true,
+      "note": "SADECE RTX ekran kartlarinda calisir. GTX kartta kurulmaz/atlanir; NVIDIA App icinden Discover > Broadcast da kurulabilir.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "RTX ekran kartıyla mikrofon gürültü engelleme ve kamera arka plan silme."
+    },
+    {
+      "id": "msi_afterburner",
+      "name": "MSI Afterburner (+ RivaTuner OSD)",
+      "category": "surucu_donanim",
+      "desktop_label": "MSI Afterburner",
+      "method": "official_dynamic_zip",
+      "page_url": "https://www.msi.com/Landing/afterburner/graphics-cards",
+      "url_regex": "https://download\\.msi\\.com/uti_exe/vga/MSIAfterburnerSetup\\.zip\\?__token__=[^\"'\\s<>]+",
+      "fallback_urls": [
+        "https://download.msi.com/uti_exe/vga/MSIAfterburnerSetup.zip"
+      ],
+      "expected_signer_contains": "Micro-Star|MSI",
+      "silent_args": [
+        "/S"
+      ],
+      "detect_paths": [
+        "%ProgramFiles(x86)%\\MSI Afterburner\\MSIAfterburner.exe",
+        "%ProgramFiles%\\MSI Afterburner\\MSIAfterburner.exe"
+      ],
+      "note": "MSI indirme tokeni 7 gunde doldugu icin kurulum aninda resmi MSI sayfasindan taze link cozulur ve MSI imzasi dogrulanir. RivaTuner (RTSS) OSD icin birlikte kurulur.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Ekran kartı hız aşırtma, fan eğrisi ve oyun içi FPS/sıcaklık göstergesi (RTSS OSD)."
+    },
+    {
+      "id": "cpuz",
+      "name": "CPU-Z",
+      "category": "surucu_donanim",
+      "desktop_label": "CPU-Z",
+      "method": "winget",
+      "winget_id": "CPUID.CPU-Z",
+      "fallback_urls": [
+        "https://www.cpuid.com/softwares/cpu-z.html"
+      ],
+      "detect_paths": [
+        "%ProgramFiles%\\CPUID\\CPU-Z\\cpuz.exe"
+      ],
+      "note": "Islemci / anakart / RAM SPD bilgisi.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "İşlemci, anakart, RAM kanal/frekans ve SPD bilgilerini gösterir."
+    },
+    {
+      "id": "crystaldiskinfo",
+      "name": "CrystalDiskInfo",
+      "category": "surucu_donanim",
+      "desktop_label": "CrystalDiskInfo",
+      "method": "winget",
+      "winget_id": "CrystalDewWorld.CrystalDiskInfo",
+      "fallback_urls": [
+        "https://crystalmark.info/en/software/crystaldiskinfo/"
+      ],
+      "detect_paths": [
+        "%ProgramFiles%\\CrystalDiskInfo\\DiskInfo64.exe"
+      ],
+      "note": "SSD/NVMe SMART saglik kontrolu. USB uzerinde ayrica SHA-256 dogrulanmis tasinabilir surumu de var.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "SSD/NVMe/HDD sağlık yüzdesi, sıcaklık ve toplam yazılan veriyi gösterir."
+    },
+    {
+      "id": "twinkle_tray",
+      "name": "Twinkle Tray",
+      "category": "surucu_donanim",
+      "desktop_label": "Twinkle Tray",
+      "method": "github_pinned",
+      "version": "1.17.2",
+      "urls": [
+        "https://github.com/xanderfrangos/twinkle-tray/releases/download/v1.17.2/Twinkle.Tray.v1.17.2.exe"
+      ],
+      "sha256": "04714c95945304e2dbb92e587cf062667ef653efa19f9c28db2c80225aa08136",
+      "size": 92407640,
+      "expected_signer_contains": "Xander",
+      "silent_args": [
+        "/S"
+      ],
+      "precache": true,
+      "detect_paths": [
+        "%LocalAppData%\\Programs\\twinkle-tray\\Twinkle Tray.exe"
+      ],
+      "note": "Harici monitor parlakligini gorev cubugundan DDC/CI ile ayarlar.",
+      "allow_unsigned_if_sha256": true,
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Harici monitörün parlaklığını görev çubuğundan kaydırıcıyla ayarlar."
+    },
+    {
+      "id": "hidhide",
+      "name": "HidHide Configuration Client",
+      "category": "surucu_donanim",
+      "desktop_label": "HidHide",
+      "method": "github_pinned",
+      "version": "1.5.230.0",
+      "urls": [
+        "https://github.com/nefarius/HidHide/releases/download/v1.5.230.0/HidHide_1.5.230_x64.exe"
+      ],
+      "sha256": "f4bbbcb82e6258641b887c74bc81c4c5f66e4aa811808dfc304347687b7605f6",
+      "expected_signer_contains": "Nefarius|NEFARIOUS",
+      "silent_args": [
+        "/quiet",
+        "/norestart"
+      ],
+      "precache": true,
+      "detect_paths": [
+        "%ProgramFiles%\\Nefarius Software Solutions\\HidHide\\HidHideClient.exe",
+        "%ProgramFiles%\\Nefarius Software Solutions e.U.\\HidHide\\HidHideClient.exe"
+      ],
+      "note": "DS4Windows'tan ONCE kurulur: fiziksel DualShock 4'u gizleyip cift giris (double input) sorununu onler.",
+      "size": 8078016,
+      "sha256_source": "microsoft/winget-pkgs manifests/n/Nefarius/HidHide/1.5.230 (CI dogrulamali)",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Fiziksel kolu gizleyip DS4Windows çift tuş (double input) sorununu önler."
+    },
+    {
+      "id": "ds4windows",
+      "name": "DS4Windows (schmaldeo aktif fork)",
+      "category": "surucu_donanim",
+      "desktop_label": "DS4Windows",
+      "method": "github_portable_zip",
+      "version": "3.9.9",
+      "urls": [
+        "https://github.com/schmaldeo/DS4Windows/releases/download/v3.9.9/DS4Windows_3.9.9_x64.zip"
+      ],
+      "sha256": null,
+      "install_dir": "%ProgramFiles%\\DS4Windows",
+      "main_exe": "DS4Windows.exe",
+      "expected_signer_contains": "schmaldeo",
+      "allow_unsigned_if_sha256": false,
+      "precache": true,
+      "detect_paths": [
+        "%ProgramFiles%\\DS4Windows\\DS4Windows.exe"
+      ],
+      "note": "Ryochan7 surumu arsivlendigi icin aktif gelistirilen resmi devam fork'u (schmaldeo) kullanilir. Not: ViGEmBus resmi olarak emekliye ayrildi (2023); Xbox 360 emulasyonu gerekirse DS4Windows ayarlarindan surucu seceneklerini kontrol et.",
+      "size": 4248352,
+      "github_api_tag_url": "https://api.github.com/repos/schmaldeo/DS4Windows/releases/tags/v3.9.9",
+      "require_live_github_asset_match": true,
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "PS4/PS5 kolunu Windows'ta Xbox kolu gibi çalıştırır, makro ve profil yapar."
+    },
+    {
+      "id": "turzx_usbmonitor",
+      "name": "TURZX UsbMonitor (3.5\" / 5\" IPS Ekran)",
+      "category": "surucu_donanim",
+      "desktop_label": "Turzx UsbMonitor",
+      "method": "turzx_official",
+      "page_url": "https://www.turzx.com/",
+      "fallback_page": "http://www.turzx.com/",
+      "install_dir": "C:\\Tools\\Turzx_UsbMonitor",
+      "detect_paths": [
+        "C:\\Tools\\Turzx_UsbMonitor\\**\\UsbMonitor*.exe",
+        "C:\\Tools\\Turzx_UsbMonitor\\**\\usbmonitor*.exe"
+      ],
+      "note": "TURZX resmi sitesi (turzx.com > DOWNLOAD) HTTPS sertifikasi duzgun olmadigindan tarayici uyarisi verebilir; sadece ekranin boyutuna (3.5 veya 5 inç) uygun paket secilir, UsbMonitor yonetici calistirilir.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Kasa içi 3.5\"/5\" TURZX IPS ekranda sıcaklık/FPS teması gösterir."
+    },
+    {
+      "id": "ghost_toolbox",
+      "name": "Ghost Toolbox (Ghost Spectre yerleşik)",
+      "category": "surucu_donanim",
+      "desktop_label": "Ghost Toolbox",
+      "method": "builtin_ghost_toolbox",
+      "detect_paths": [
+        "C:\\Windows\\GhostToolbox",
+        "C:\\GhostToolbox",
+        "%ProgramData%\\GhostToolbox"
+      ],
+      "note": "Ghost Spectre kurduysan zaten sistemde gomuludur; internetten 3. parti kopyasini INDIRME. Resmi Windows kurduysan Toolbox calismaz (gerekmez).",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Ghost Spectre içinde hazır gelen servis/Defender/Store aç-kapa aracı."
+    },
+    {
+      "id": "brave",
+      "name": "Brave Browser",
+      "category": "tarayici_web",
+      "desktop_label": "Brave",
+      "method": "winget",
+      "winget_id": "Brave.Brave",
+      "fallback_urls": [
+        "https://laptop-updates.brave.com/latest/winx64"
+      ],
+      "fallback_file_name": "BraveBrowserSetup.exe",
+      "expected_signer_contains": "Brave Software",
+      "fallback_silent_args": [],
+      "detect_paths": [
+        "%ProgramFiles%\\BraveSoftware\\Brave-Browser\\Application\\brave.exe",
+        "%LocalAppData%\\BraveSoftware\\Brave-Browser\\Application\\brave.exe"
+      ],
+      "note": "PWA kisayollari (Keep, Instagram, TikTok, YouTube) icin birincil tarayici olarak da kullanilabilir.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Reklam/izleyici engelleyicili hızlı Chromium tarayıcı; PWA kısayolları için önerilir."
+    },
+    {
+      "id": "chrome",
+      "name": "Google Chrome",
+      "category": "tarayici_web",
+      "desktop_label": "Google Chrome",
+      "method": "winget",
+      "winget_id": "Google.Chrome",
+      "fallback_urls": [
+        "https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise64.msi"
+      ],
+      "expected_signer_contains": "Google",
+      "fallback_silent_args": [
+        "/qn",
+        "/norestart"
+      ],
+      "detect_paths": [
+        "%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe",
+        "%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe"
+      ],
+      "note": "Google resmi kurumsal tam MSI paketi ile yedek kurulum desteklenir.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Google Chrome tarayıcı (resmî kurumsal MSI yedeğiyle kurulur)."
+    },
+    {
+      "id": "opera_gx",
+      "name": "Opera GX",
+      "category": "tarayici_web",
+      "desktop_label": "Opera GX",
+      "method": "winget",
+      "winget_id": "Opera.OperaGX",
+      "fallback_urls": [
+        "https://net.geo.opera.com/opera_gx/stable/windows"
+      ],
+      "fallback_file_name": "Opera_GX_Setup.exe",
+      "expected_signer_contains": "Opera",
+      "fallback_silent_args": [
+        "--silent",
+        "--allusers=1",
+        "--launchopera=0"
+      ],
+      "detect_paths": [
+        "%LocalAppData%\\Programs\\Opera GX\\opera.exe",
+        "%ProgramFiles%\\Opera GX\\opera.exe"
+      ],
+      "note": "Oyuncu tarayicisi (RAM/CPU sinirlayici).",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "RAM/CPU sınırlayıcılı oyuncu tarayıcısı."
+    },
+    {
+      "id": "pwa_shortcuts",
+      "name": "PWA Masaüstü Uygulamaları (Keep, Instagram, TikTok, YouTube, Docs, Sheets, Slides)",
+      "category": "tarayici_web",
+      "desktop_label": "Brave PWA (Keep / Instagram / TikTok / YouTube) + Google Docs/Sheets/Slides",
+      "method": "pwa_bundle",
+      "depends_any": [
+        "brave",
+        "chrome"
+      ],
+      "apps": [
+        {
+          "name": "Google Keep",
+          "url": "https://keep.google.com/"
+        },
+        {
+          "name": "Instagram",
+          "url": "https://www.instagram.com/"
+        },
+        {
+          "name": "TikTok",
+          "url": "https://www.tiktok.com/"
+        },
+        {
+          "name": "YouTube",
+          "url": "https://www.youtube.com/"
+        },
+        {
+          "name": "Google Docs",
+          "url": "https://docs.google.com/document/"
+        },
+        {
+          "name": "Google Sheets",
+          "url": "https://docs.google.com/spreadsheets/"
+        },
+        {
+          "name": "Google Slides",
+          "url": "https://docs.google.com/presentation/"
+        }
+      ],
+      "note": "Sahte kurulum dosyasi yok: Brave veya Chrome'un --app= ozelligiyle Masaustu\\Programlar altina bagimsiz pencere kisayollari olusturulur.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Keep, YouTube, Instagram, TikTok, Docs/Sheets/Slides'ı bağımsız pencere uygulaması yapar."
+    },
+    {
+      "id": "tailscale",
+      "name": "Tailscale",
+      "category": "ag_uzak",
+      "desktop_label": "Tailscale",
+      "method": "winget",
+      "winget_id": "Tailscale.Tailscale",
+      "fallback_urls": [
+        "https://pkgs.tailscale.com/stable/tailscale-setup-latest-amd64.msi"
+      ],
+      "expected_signer_contains": "Tailscale",
+      "fallback_silent_args": [
+        "/qn",
+        "/norestart"
+      ],
+      "detect_paths": [
+        "%ProgramFiles%\\Tailscale\\tailscale-ipn.exe",
+        "%ProgramFiles(x86)%\\Tailscale IPN\\tailscale-ipn.exe"
+      ],
+      "note": "Zero-config WireGuard mesh VPN (telefondan/uzaktan PC'ye guvenli erisim).",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Telefonundan veya başka şehirden kendi PC'ne şifreli özel ağ (WireGuard VPN) kurar."
+    },
+    {
+      "id": "parsec",
+      "name": "Parsec",
+      "category": "ag_uzak",
+      "desktop_label": "Parsec",
+      "method": "winget",
+      "winget_id": "Parsec.Parsec",
+      "fallback_urls": [
+        "https://builds.parsecgaming.com/package/parsec-windows.exe"
+      ],
+      "expected_signer_contains": "Parsec",
+      "fallback_silent_args": [
+        "/silent"
+      ],
+      "detect_paths": [
+        "%ProgramFiles%\\Parsec\\parsecd.exe",
+        "%LocalAppData%\\Parsec\\parsecd.exe"
+      ],
+      "note": "Dusuk gecikmeli uzaktan oyun / masaustu.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Çok düşük gecikmeli uzaktan masaüstü / uzaktan oyun akışı."
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "category": "iletisim",
+      "desktop_label": "Discord",
+      "method": "winget",
+      "winget_id": "Discord.Discord",
+      "fallback_urls": [
+        "https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64"
+      ],
+      "fallback_file_name": "DiscordSetup.exe",
+      "expected_signer_contains": "Discord",
+      "fallback_silent_args": [
+        "-s"
+      ],
+      "detect_paths": [
+        "%LocalAppData%\\Discord\\Update.exe"
+      ],
+      "note": "Squirrel tabanli sessiz kurulum.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Oyun ve arkadaş sesli sohbet / ekran paylaşımı."
+    },
+    {
+      "id": "ayugram",
+      "name": "AyuGram Desktop",
+      "category": "iletisim",
+      "desktop_label": "AyuGram",
+      "method": "github_portable_zip",
+      "version": "7.2.9",
+      "urls": [
+        "https://github.com/AyuGram/AyuGramDesktop/releases/download/v7.2.9/AyuGram.zip"
+      ],
+      "sha256": "69aab831164169a6713314bb06792314d4e3af8fba6f1cfbdf2cdcbf44364684",
+      "install_dir": "%LocalAppData%\\Programs\\AyuGram",
+      "main_exe": "AyuGram.exe",
+      "alt_main_exe": "Telegram.exe",
+      "allow_unsigned_if_sha256": true,
+      "precache": true,
+      "detect_paths": [
+        "%LocalAppData%\\Programs\\AyuGram\\AyuGram.exe",
+        "%LocalAppData%\\Programs\\AyuGram\\Telegram.exe"
+      ],
+      "note": "Acik kaynakli ucuncu parti Telegram istemcisi; Telegram hesabinla giris yaparsin (hassas klasor: tdata — yedeklerken dikkat).",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Açık kaynaklı üçüncü parti Telegram masaüstü istemcisi (ek gizlilik özellikli)."
+    },
+    {
+      "id": "nicotine_plus",
+      "name": "Nicotine+",
+      "category": "iletisim",
+      "desktop_label": "Nicotine+",
+      "method": "github_zip_installer",
+      "version": "3.3.11",
+      "urls": [
+        "https://github.com/nicotine-plus/nicotine-plus/releases/download/3.3.11/windows-x86_64-installer.zip"
+      ],
+      "sha256": "27508b0e5ca496a998011855afa120f8eebc6d34828e5f445d172318a4715733",
+      "expected_signer_contains": "Nicotine+",
+      "allow_unsigned_if_sha256": true,
+      "silent_args": [
+        "/S"
+      ],
+      "precache": true,
+      "detect_paths": [
+        "%ProgramFiles%\\Nicotine+\\Nicotine+.exe",
+        "%LocalAppData%\\Programs\\Nicotine+\\Nicotine+.exe"
+      ],
+      "note": "Soulseek P2P muzik paylasim istemcisi (GPL-3.0).",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Soulseek ağında açık kaynak, reklamsız P2P müzik paylaşım istemcisi."
+    },
+    {
+      "id": "mpvnet",
+      "name": "mpv.net",
+      "category": "medya_indirme",
+      "desktop_label": "mpv.net",
+      "method": "github_pinned",
+      "version": "7.1.2.0",
+      "urls": [
+        "https://github.com/mpvnet-player/mpv.net/releases/download/v7.1.2.0/mpv.net-v7.1.2.0-setup-x64.exe"
+      ],
+      "expected_signer_contains": "stax76",
+      "allow_unsigned_if_sha256": true,
+      "silent_args": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/SP-"
+      ],
+      "detect_paths": [
+        "%ProgramFiles%\\mpv.net\\mpvnet.exe",
+        "%LocalAppData%\\Programs\\mpv.net\\mpvnet.exe"
+      ],
+      "note": "MPV tabanli hafif Windows medya oynatici (otomatik en guncel x64 setup, imza kontrollu).",
+      "sha256": "d9ad12a9bc007576506eb632bef0d79389eb0c25d113ab4e22dcb75e386b81d7",
+      "size": 38021649,
+      "precache": true,
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "mpv tabanlı çok hafif ve yüksek kaliteli video/medya oynatıcı."
+    },
+    {
+      "id": "foobar2000",
+      "name": "foobar2000",
+      "category": "medya_indirme",
+      "desktop_label": "foobar2000",
+      "method": "winget",
+      "winget_id": "PeterPawlowski.foobar2000",
+      "fallback_urls": [
+        "https://www.foobar2000.org/download"
+      ],
+      "detect_paths": [
+        "%ProgramFiles%\\foobar2000\\foobar2000.exe",
+        "%ProgramFiles(x86)%\\foobar2000\\foobar2000.exe"
+      ],
+      "note": "Referans muzik oynatici.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Referans kalitesinde, özelleştirilebilir müzik çalar ve ses dönüştürücü."
+    },
+    {
+      "id": "subtitle_edit",
+      "name": "Subtitle Edit",
+      "category": "medya_indirme",
+      "desktop_label": "Subtitle Edit",
+      "method": "winget",
+      "winget_id": "Nikse.SubtitleEdit",
+      "fallback_urls": [
+        "https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.4.0/SubtitleEdit-Windows-x64-Setup.exe"
+      ],
+      "expected_signer_contains": "Nikse",
+      "allow_unsigned_if_sha256": true,
+      "fallback_silent_args": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/SP-"
+      ],
+      "ensure_winget_prereqs": [
+        "Microsoft.DotNet.DesktopRuntime.10",
+        "Microsoft.DotNet.DesktopRuntime.8"
+      ],
+      "detect_paths": [
+        "%ProgramFiles%\\Subtitle Edit\\SubtitleEdit.exe"
+      ],
+      "note": "5.x surumu .NET Desktop Runtime gerektirir; betik eksikse otomatik kurar.",
+      "fallback_sha256": "d7f83a1b618bb881e2f3b5b5ab7e8638b9b98007b2b5e40099bfcb7bb607fa8f",
+      "fallback_size": 61690303,
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Altyazı senkronlama, düzenleme, çeviri ve Whisper ile sesi altyazıya dökme."
+    },
+    {
+      "id": "pear_ytmusic",
+      "name": "Pear Desktop (YouTube Music)",
+      "category": "medya_indirme",
+      "desktop_label": "YouTube Music (Pear)",
+      "method": "github_pinned",
+      "version": "3.12.1",
+      "urls": [
+        "https://github.com/pear-devs/pear-desktop/releases/download/v3.12.1/YouTube-Music-3.12.1.exe"
+      ],
+      "sha256": "ddc87114ff31a7441fc1536e521a342eabcc7cd347ddfb720d899f1e030aa377",
+      "allow_unsigned_if_sha256": true,
+      "silent_args": [
+        "/S"
+      ],
+      "precache": true,
+      "detect_paths": [
+        "%LocalAppData%\\Programs\\youtube-music\\YouTube Music.exe"
+      ],
+      "note": "Reklamsiz eklenti destekli acik kaynak YouTube Music masaustu istemcisi.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "YouTube Music'i reklamsız, eklenti destekli masaüstü uygulaması gibi çalıştırır."
+    },
+    {
+      "id": "fdm",
+      "name": "Free Download Manager",
+      "category": "medya_indirme",
+      "desktop_label": "Free Download Manager",
+      "method": "winget",
+      "winget_id": "SoftDeluxe.FreeDownloadManager",
+      "fallback_urls": [
+        "https://files2.freedownloadmanager.org/6/latest/fdm_x64_setup.exe"
+      ],
+      "expected_signer_contains": "SoftDeluxe",
+      "fallback_silent_args": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART"
+      ],
+      "detect_paths": [
+        "%LocalAppData%\\Softdeluxe\\Free Download Manager\\fdm.exe",
+        "%ProgramFiles%\\Softdeluxe\\Free Download Manager\\fdm.exe"
+      ],
+      "note": "SADECE files2.freedownloadmanager.org / resmi winget kaynagi kullanilir.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "İndirmeleri parçalara bölerek hızlandıran, devam ettirebilen indirme yöneticisi."
+    },
+    {
+      "id": "youtube_indirici",
+      "name": "YouTube İndirici (yt-dlp + ffmpeg — VBS yerine çalışan sürüm)",
+      "category": "medya_indirme",
+      "desktop_label": "YouTube_Indirici",
+      "method": "yt_dlp_bundle",
+      "yt_dlp_url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp.exe",
+      "yt_dlp_sha256": "622ed48023cac1daa52a3bf3a6ac38f03514de214b5f0fa069389fd0f6d17e5c",
+      "ffmpeg_url": "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.7z",
+      "ffmpeg_sha256": "835b9a733445ba7a56a37a26cf7bde84e2f3ce7da2a8ec984276bb2abb1b922c",
+      "precache": true,
+      "detect_paths": [
+        "C:\\Tools\\YouTube_Indirici\\YouTube_Indirici.vbs"
+      ],
+      "note": "Eski yerel YouTube_Indirici.vbs dosyasinin reklamsiz, guncel ve bozulmayan karsiligi: MP4 (en iyi kalite) veya MP3 secip Indirilenler\\YouTube klasorune kaydeder.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "yt-dlp + FFmpeg ile çift tıkla YouTube MP4 (en iyi kalite) / MP3 indirme klasörü."
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "category": "oyun_yayin",
+      "desktop_label": "Steam",
+      "method": "winget",
+      "winget_id": "Valve.Steam",
+      "fallback_urls": [
+        "https://cdn.akamai.steamstatic.com/client/installer/SteamSetup.exe"
+      ],
+      "expected_signer_contains": "Valve",
+      "fallback_silent_args": [
+        "/S"
+      ],
+      "detect_paths": [
+        "%ProgramFiles(x86)%\\Steam\\steam.exe",
+        "%ProgramFiles%\\Steam\\steam.exe"
+      ],
+      "note": "Format oncesi C:\\Program Files (x86)\\Steam\\steamapps\\common veya baska diskteki kutuphane korunursa oyunlari bastan indirmen gerekmez.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Steam oyun mağazası ve kütüphanesi (mevcut steamapps klasörünü tanıyabilir)."
+    },
+    {
+      "id": "epic_games",
+      "name": "Epic Games Launcher",
+      "category": "oyun_yayin",
+      "desktop_label": "Epic Games",
+      "method": "winget",
+      "winget_id": "EpicGames.EpicGamesLauncher",
+      "fallback_urls": [
+        "https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherInstaller.msi"
+      ],
+      "expected_signer_contains": "Epic Games",
+      "fallback_silent_args": [
+        "/qn",
+        "/norestart"
+      ],
+      "detect_paths": [
+        "%ProgramFiles(x86)%\\Epic Games\\Launcher\\Portal\\Binaries\\Win64\\EpicGamesLauncher.exe",
+        "%ProgramFiles%\\Epic Games\\Launcher\\Portal\\Binaries\\Win64\\EpicGamesLauncher.exe"
+      ],
+      "note": "MSI sessiz kurulum desteklenir.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Epic Games mağazası, ücretsiz haftalık oyunlar ve Unreal oyunları."
+    },
+    {
+      "id": "riot_client",
+      "name": "Riot Client (League of Legends / Valorant)",
+      "category": "oyun_yayin",
+      "desktop_label": "Riot Client",
+      "method": "winget",
+      "winget_id": "RiotGames.LeagueOfLegends",
+      "alt_winget_id": "RiotGames.Valorant",
+      "fallback_urls": [
+        "https://valorant.secure.dyn.riotcdn.net/channels/public/x/installer/current/live.live.eu.exe"
+      ],
+      "fallback_file_name": "Install_VALORANT.exe",
+      "expected_signer_contains": "Riot Games",
+      "fallback_silent_args": [],
+      "detect_paths": [
+        "C:\\Riot Games\\Riot Client\\RiotClientServices.exe",
+        "%ProgramData%\\Riot Games\\Metadata\\valorant.live"
+      ],
+      "note": "ONEMLI: Valorant/Vanguard Windows 11'de TPM 2.0 (fTPM) + Secure Boot ACIK ister. Ghost Superlite'ta ayrica UAC/Admin Filter acik olmalidir (Cift_Boot\\Ghost_Win11_Oyun betigine bak).",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "League of Legends ve Valorant başlatıcısı (Vanguard için TPM + Secure Boot açık olmalı)."
+    },
+    {
+      "id": "playnite",
+      "name": "Playnite",
+      "category": "oyun_yayin",
+      "desktop_label": "Playnite",
+      "method": "github_pinned",
+      "version": "10.66",
+      "urls": [
+        "https://github.com/JosefNemec/Playnite/releases/download/10.66/Playnite1066.exe"
+      ],
+      "sha256": "3af3eb1e85496b0ffda54b4286df7318f02a6957c23e02c8b2cb0ebb5a9b3310",
+      "allow_unsigned_if_sha256": true,
+      "silent_args": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/SP-"
+      ],
+      "precache": true,
+      "detect_paths": [
+        "%LocalAppData%\\Playnite\\Playnite.DesktopApp.exe",
+        "%ProgramFiles%\\Playnite\\Playnite.DesktopApp.exe"
+      ],
+      "note": "Steam/Epic/GOX/emulator kutuphanelerini tek arayuzde birlestirir.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Steam/Epic/GOG/emülatör oyunlarını tek bir güzel kütüphane arayüzünde birleştirir."
+    },
+    {
+      "id": "obs_studio",
+      "name": "OBS Studio",
+      "category": "oyun_yayin",
+      "desktop_label": "OBS Studio",
+      "method": "github_pinned",
+      "version": "33.0.3",
+      "urls": [
+        "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-x64-Installer.exe"
+      ],
+      "sha256": "700be33c01468c2a1e43820bbcc49ba914f570f0f82250022bb680fba43b2a67",
+      "expected_signer_contains": "OBS",
+      "silent_args": [
+        "/S"
+      ],
+      "precache": true,
+      "detect_paths": [
+        "%ProgramFiles%\\obs-studio\\bin\\64bit\\obs64.exe"
+      ],
+      "note": "NVENC donanim kodlayici ile kayit/yayin.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "NVENC donanım hızlandırmalı ekran kaydı ve canlı yayın stüdyosu."
+    },
+    {
+      "id": "insights_capture",
+      "name": "Insights Capture",
+      "category": "oyun_yayin",
+      "desktop_label": "Insights Capture",
+      "method": "official_direct",
+      "urls": [
+        "https://download.overwolf.com/install/Download?ExtensionId=fljbachcphmmjflapcokloinfikfpdhepkobcbco"
+      ],
+      "file_name": "InsightsCapture_Overwolf_Setup.exe",
+      "expected_signer_contains": "Overwolf",
+      "silent_args": [
+        "-silent"
+      ],
+      "detect_paths": [
+        "%ProgramFiles(x86)%\\Overwolf\\Overwolf.exe",
+        "%LocalAppData%\\Overwolf\\Overwolf.exe"
+      ],
+      "note": "Resmi insights.gg dagiticisi Overwolf altyapisini kullanir (arka planda servis calistirir). Ghost Superlite'ta WebView2/.NET gerekebilir.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Oyun içi önemli anları otomatik kaydeden klip aracı (Overwolf tabanlı)."
+    },
+    {
+      "id": "ldplayer9",
+      "name": "LDPlayer 9 (Android 9 — Kararlı)",
+      "category": "oyun_yayin",
+      "desktop_label": "LDPlayer 9",
+      "method": "official_direct",
+      "urls": [
+        "https://setup.ldrescdn.com/download/LDPlayer9.exe?n=LDPlayer9_ens_1001_ld.exe"
+      ],
+      "file_name": "LDPlayer9_Setup.exe",
+      "expected_signer_contains": "Changzhi|Xuanzhi|XUANZHI|LDPlayer",
+      "silent_args": [],
+      "conflicts_with": [
+        "ldplayer14"
+      ],
+      "detect_paths": [
+        "C:\\LDPlayer\\LDPlayer9.0\\dnplayer.exe",
+        "C:\\LDPlayer\\LDPlayer9\\dnplayer.exe",
+        "D:\\LDPlayer\\LDPlayer9.0\\dnplayer.exe"
+      ],
+      "note": "BIOS'ta SVM Mode (AMD sanallastirma) ACIK olmali. LDPlayer 14 ile ayni anda secme.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Bilgisayarda Android 9 oyun/uygulama çalıştıran kararlı emülatör (SVM açık olmalı)."
+    },
+    {
+      "id": "ldplayer14",
+      "name": "LDPlayer 14 Beta (Android 14)",
+      "category": "oyun_yayin",
+      "desktop_label": "LDPlayer 14",
+      "method": "official_direct",
+      "default_selected": false,
+      "urls": [
+        "https://setup.ldrescdn.com/download/LDPlayer14.exe?n=LDPlayer14_ens_1397_ld.exe"
+      ],
+      "file_name": "LDPlayer14_Setup.exe",
+      "expected_signer_contains": "Changzhi|Xuanzhi|XUANZHI|LDPlayer",
+      "silent_args": [],
+      "conflicts_with": [
+        "ldplayer9"
+      ],
+      "detect_paths": [
+        "C:\\LDPlayer\\LDPlayer14\\dnplayer.exe",
+        "C:\\LDPlayer\\LDPlayer14.0\\dnplayer.exe",
+        "D:\\LDPlayer\\LDPlayer14\\dnplayer.exe"
+      ],
+      "note": "Beta surum; yeni Android 14 gerektiren oyunlar icin. Kararli kullanim icin LDPlayer 9 varsayilandi.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Android 14 gerektiren yeni mobil oyunlar için beta emülatör (LDPlayer 9 yerine)."
+    },
+    {
+      "id": "antigravity_ide",
+      "name": "Google Antigravity IDE",
+      "category": "gelistirici_bulut",
+      "desktop_label": "Antigravity IDE",
+      "method": "winget",
+      "winget_id": "Google.AntigravityIDE",
+      "fallback_urls": [
+        "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.9.0-4671306730438656/windows-x64/Antigravity%20IDE.exe"
+      ],
+      "fallback_file_name": "Antigravity_IDE_Setup.exe",
+      "expected_signer_contains": "Google",
+      "fallback_silent_args": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/MERGETASKS=!runcode"
+      ],
+      "detect_paths": [
+        "%LocalAppData%\\Programs\\Antigravity\\Antigravity.exe",
+        "%ProgramFiles%\\Antigravity\\Antigravity.exe"
+      ],
+      "note": "Resmi Google Antigravity IDE (v2.9.0 dogrulandi; winget her zaman guncel surumu getirir).",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Google'ın yapay zekâ ajanlı kod geliştirme editörü (Antigravity)."
+    },
+    {
+      "id": "antigravity_tools",
+      "name": "Antigravity Tools (lbjlaq/Antigravity-Manager)",
+      "category": "gelistirici_bulut",
+      "desktop_label": "Antigravity Tools",
+      "method": "github_pinned",
+      "version": "5.0.5",
+      "urls": [
+        "https://github.com/lbjlaq/Antigravity-Manager/releases/download/v5.0.5/Antigravity.Tools_5.0.5_x64_en-US.msi"
+      ],
+      "sha256": "f5223217a3743db6a99df35e06d616e37512d5519a0f1cf0f1d267ca8f5ce697",
+      "allow_unsigned_if_sha256": true,
+      "silent_args": [
+        "/qn",
+        "/norestart"
+      ],
+      "precache": true,
+      "detect_paths": [
+        "%ProgramFiles%\\Antigravity Tools",
+        "%LocalAppData%\\Programs\\Antigravity Tools"
+      ],
+      "note": "Google urunu DEGILDIR; acik kaynakli ucuncu parti hesap/kota yoneticisidir. SHA-256 kilidiyle kurulur.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Açık kaynak üçüncü parti Antigravity hesap/kota yöneticisi (Google ürünü değildir)."
+    },
+    {
+      "id": "google_drive",
+      "name": "Google Drive",
+      "category": "gelistirici_bulut",
+      "desktop_label": "Google Drive",
+      "method": "winget",
+      "winget_id": "Google.GoogleDrive",
+      "fallback_urls": [
+        "https://dl.google.com/drive-file-stream/GoogleDriveSetup.exe"
+      ],
+      "expected_signer_contains": "Google",
+      "fallback_silent_args": [
+        "--silent",
+        "--desktop_shortcut",
+        "--skip_launch_new"
+      ],
+      "detect_paths": [
+        "%ProgramFiles%\\Google\\Drive File Stream\\GoogleDriveFS.exe",
+        "%ProgramFiles(x86)%\\Google\\Drive File Stream\\GoogleDriveFS.exe"
+      ],
+      "note": "Docs/Sheets/Slides yerel ofis dosyalarini acmak icin sanal G: surucusu olusturur.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Google Drive dosyalarını bilgisayarında sanal sürücü gibi gösterir."
+    },
+    {
+      "id": "aaf_optimus_audio",
+      "name": "AAF Optimus Audio (Modifiyeli Realtek DCH Sürücü — 739 MB)",
+      "category": "istege_bagli_riskli",
+      "desktop_label": "AAF Optimus Audio",
+      "method": "aaf_opt_in",
+      "default_selected": false,
+      "version": "11.10.10066.1",
+      "urls": [
+        "https://github.com/AAFOptimus/AAFFamilyDCHAudio/releases/download/11.10.10066.1/AAFDCHAudioPack_10066_Plus_GenericHDAudio_Build_November_28th_2026.7z"
+      ],
+      "sha256": "1f2702bc9599f8a66839e3f547aa2064714f02d1e339a9409babf58556d927cf",
+      "note": "RESMI Realtek surucusu DEGILDIR, 3. parti modifiye DCH ses paketidir (~739 MB). Once geri yukleme noktasi + mevcut Realtek INF yedegi alinir; sistemde Realtek HDAudio donanimi yoksa kurulmaz. Sadece acik onayla calisir.",
+      "lisans": "MOD (3. PARTI)",
+      "ne_ise_yarar": "3. parti modifiyeli Realtek ses sürücüsü (isteğe bağlı, riskli — önce sürücü yedeği alınır)."
+    },
+    {
+      "id": "hydra_launcher",
+      "name": "Hydra Launcher",
+      "category": "haric_tutulan",
+      "desktop_label": "Hydra",
+      "method": "excluded",
+      "default_selected": false,
+      "note": "Korsan oyun indirme/Calistirma araci oldugu icin otomatik kurulumdan ve paketten tamamen haric tutuldu; hicbir kaynagi indirilmez veya calistirilmaz.",
+      "lisans": "HARIC TUTULDU",
+      "ne_ise_yarar": "Korsan içerik aracı olduğu için güvenlik ve yasallık gereği asla kurulmaz."
+    },
+    {
+      "id": "winutil_local",
+      "name": "WinUtil — Chris Titus Tech 26.11.13 (Yerel + Geri Yükleme Noktalı Başlatıcı)",
+      "category": "uzman_bakim_gizlilik",
+      "desktop_label": "WinUtil (Guvenli Baslat)",
+      "method": "winutil_local",
+      "version": "26.11.13",
+      "urls": [
+        "https://github.com/ChrisTitusTech/winutil/releases/download/26.11.13/winutil.ps1"
+      ],
+      "sha256": "e9d05a59d564b4fbb61fcfa1a594504a0f81e8d27c787119e72a99b57ddbe66d",
+      "size": 1309739,
+      "detect_paths": [
+        "C:\\Tools\\WinUtil\\WinUtil_Guvenli_Baslat.ps1"
+      ],
+      "note": "USB'deki SHA-256 dogrulanmis yerel kopyadan acilir; her acilista ONCE geri yukleme noktasi + servis durumu CSV yedegi alir. Ghost Superlite'ta 'Standard/Full Debloat' PRESET'INI KORLEMESINE UYGULAMA (Xbox/Store/Spooler zaten kırpık).",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Windows ince ayar, debloat ve program kurulum merkezi (önce otomatik yedek + geri alma)."
+    },
+    {
+      "id": "oo_shutup10",
+      "name": "O&O ShutUp10++ 3.7.1143 (Portable — geri alınabilir gizlilik ayarları)",
+      "category": "uzman_bakim_gizlilik",
+      "desktop_label": "O&O ShutUp10++",
+      "method": "github_pinned",
+      "version": "3.7.1143",
+      "urls": [
+        "https://package.oo-software.com/winget/shutup10/3.7.1143/ooshutup10_3.7.1143_x64.exe"
+      ],
+      "sha256": "ea2790422aa81d62f22ae93e995c205d4d7a6ac9825877cf34ad4e65a8253ece",
+      "expected_signer_contains": "O&O Software",
+      "portable_to": "C:\\Tools\\OOSU10\\OOSU10.exe",
+      "detect_paths": [
+        "C:\\Tools\\OOSU10\\OOSU10.exe"
+      ],
+      "note": "Kurulumsuz tek EXE; acinca once 'Actions > Create a system restore point' sonra 'Apply only recommended settings' sec.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Windows telemetri ve gizlilik ayarlarını tek ekrandan geri alınabilir şekilde kapatır."
+    },
+    {
+      "id": "privacy_sexy",
+      "name": "privacy.sexy 0.13.8 (Açık kaynak, şeffaf & geri alınabilir gizlilik scriptleri)",
+      "category": "uzman_bakim_gizlilik",
+      "desktop_label": "privacy.sexy",
+      "method": "github_pinned",
+      "version": "0.13.8",
+      "urls": [
+        "https://github.com/undergroundwires/privacy.sexy/releases/download/0.13.8/privacy.sexy-Setup-0.13.8.exe"
+      ],
+      "sha256": "0bb77a78565591ca475cf5f70880895653253266bc153034402b33f6be1d601b",
+      "size": 93642506,
+      "allow_unsigned_if_sha256": true,
+      "silent_args": [
+        "/S"
+      ],
+      "detect_paths": [
+        "%LocalAppData%\\Programs\\privacy.sexy\\privacy.sexy.exe",
+        "%LocalAppData%\\Programs\\privacy.sexy\\privacy.sexy Setup.exe"
+      ],
+      "note": "Her ayarin 'Revert' betigini uretir (AGPL-3.0). SHA-256 Microsoft winget CI ile dogrulandi.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Her satırını görebildiğin ve 'Revert' ile geri alabildiğin şeffaf gizlilik betikleri."
+    },
+    {
+      "id": "powertoys",
+      "name": "Microsoft PowerToys 0.102.3290 (FancyZones, PowerRename, OCR, Keyboard Manager)",
+      "category": "uzman_bakim_gizlilik",
+      "desktop_label": "PowerToys",
+      "method": "winget",
+      "winget_id": "Microsoft.PowerToys",
+      "fallback_urls": [
+        "https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysUserSetup-0.102.3290.0-x64.exe"
+      ],
+      "fallback_sha256": "5b65a6711d21b3ad6b44d84fe7944e1b9cd605d95f4c1533049465d31431884f",
+      "fallback_size": 304233344,
+      "expected_signer_contains": "Microsoft",
+      "fallback_silent_args": [
+        "--silent"
+      ],
+      "detect_paths": [
+        "%LocalAppData%\\PowerToys\\PowerToys.exe",
+        "%ProgramFiles%\\PowerToys\\PowerToys.exe"
+      ],
+      "note": "Resmi Microsoft uretkenlik paketi (~304 MB). Kurulumdan sonra ilk acilista istedigin modulleri ac.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "FancyZones pencere dizimi, toplu dosya adlandırma, ekrandan metin kopyalama (OCR), tuş eşleme."
+    },
+    {
+      "id": "fancontrol",
+      "name": "FanControl V287 (.NET 4.8 — MSI Center OLMADAN B550 fan eğrileri)",
+      "category": "uzman_bakim_gizlilik",
+      "desktop_label": "FanControl",
+      "method": "github_portable_zip",
+      "version": "287",
+      "urls": [
+        "https://github.com/Rem0o/FanControl.Releases/releases/download/V287/FanControl_287_net_4_8.zip"
+      ],
+      "sha256": "341ae4a918cbed6ea83b0f0f7de61069226126560d00a05b003af3e0ecba842b",
+      "size": 12218460,
+      "install_dir": "C:\\Tools\\FanControl",
+      "main_exe": "FanControl.exe",
+      "allow_unsigned_if_sha256": true,
+      "detect_paths": [
+        "C:\\Tools\\FanControl\\FanControl.exe"
+      ],
+      "note": "MSI B550 Nuvoton Super I/O fanlarini + GPU fanini tek ekrandan kontrol eder. Linux tarafindaki karsiligi CoolerControl'dur.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "MSI Center olmadan kasa/CPU/GPU fan eğrilerini sıcaklığa göre sessizce ayarlar."
+    },
+    {
+      "id": "openrgb",
+      "name": "OpenRGB 1.1 (5 ayrı marka bloatware’i yerine tek açık kaynak RGB kontrolü)",
+      "category": "uzman_bakim_gizlilik",
+      "desktop_label": "OpenRGB",
+      "method": "github_portable_zip",
+      "version": "1.1",
+      "urls": [
+        "https://github.com/CalcProgrammer1/OpenRGB/releases/download/release_1.1/OpenRGB_1.1_Windows_64_8e16de2.zip"
+      ],
+      "sha256": "63291726c6fc84eb479ef2ee752e97e1187f6ce9c49fd27eee40ded588a8172a",
+      "size": 22019605,
+      "install_dir": "C:\\Tools\\OpenRGB",
+      "main_exe": "OpenRGB.exe",
+      "allow_unsigned_if_sha256": true,
+      "detect_paths": [
+        "C:\\Tools\\OpenRGB\\OpenRGB.exe"
+      ],
+      "note": "Anakart/RAM/GPU RGB. Yonetici calistir; MSI Mystic Light / Armoury / SignalRGB ile AYNI ANDA calistirma (SMBus cakismasi yapar).",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "MSI/ASUS/Corsair/RAM/GPU RGB ışıklarını 5 ayrı bloatware yerine tek programdan yönetir."
+    },
+    {
+      "id": "librehardwaremonitor",
+      "name": "LibreHardwareMonitor 0.9.6 (Açık kaynak sıcaklık/voltaj/fan sensörü)",
+      "category": "uzman_bakim_gizlilik",
+      "desktop_label": "LibreHardwareMonitor",
+      "method": "github_portable_zip",
+      "version": "0.9.6",
+      "urls": [
+        "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/download/v0.9.6/LibreHardwareMonitor.zip"
+      ],
+      "sha256": "086d9f1b5a99e643edc2cfaaac16051685b551e4c5ac0b32a57c58c0e529c001",
+      "size": 6632626,
+      "install_dir": "C:\\Tools\\LibreHardwareMonitor",
+      "main_exe": "LibreHardwareMonitor.exe",
+      "allow_unsigned_if_sha256": true,
+      "detect_paths": [
+        "C:\\Tools\\LibreHardwareMonitor\\LibreHardwareMonitor.exe"
+      ],
+      "note": "Reklamsiz acik kaynak sensor izleme (.NET 4.8 — yeni kurulumda hemen acilir).",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "CPU/GPU/anakart/NVMe sıcaklık, voltaj ve fan hızlarını reklamsız canlı izler."
+    },
+    {
+      "id": "localsend",
+      "name": "LocalSend 1.19.0 (Telefon ↔ PC Wi-Fi dosya aktarımı — Pixeldrain kotası YOK!)",
+      "category": "uzman_bakim_gizlilik",
+      "desktop_label": "LocalSend",
+      "method": "winget",
+      "winget_id": "LocalSend.LocalSend",
+      "fallback_urls": [
+        "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-windows-x86-64.exe"
+      ],
+      "fallback_sha256": "0df76352124634c8d998867b813cb5ae96613f4a3b6e52d8d3e497dba63c01e0",
+      "fallback_size": 19907936,
+      "allow_unsigned_if_sha256": true,
+      "fallback_silent_args": [
+        "/S"
+      ],
+      "detect_paths": [
+        "%LocalAppData%\\Programs\\LocalSend\\localsend_app.exe",
+        "%ProgramFiles%\\LocalSend\\localsend_app.exe"
+      ],
+      "note": "Telefonuna da Programlar\\Telefon_Android\\LocalSend-...apk (veya Play Store/F-Droid) kur; 5.4 GB Ghost dosyasini bile yerel Wi-Fi'den kotasiz atarsin!",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Telefon, Windows ve Linux arasında internet kotası yemeden Wi-Fi ile dosya aktarır."
+    },
+    {
+      "id": "bcuninstaller",
+      "name": "Bulk Crap Uninstaller (BCUninstaller) 6.3 (Artık dosya/registry temizliği)",
+      "category": "uzman_bakim_gizlilik",
+      "desktop_label": "BCUninstaller",
+      "method": "winget",
+      "winget_id": "Klocman.BulkCrapUninstaller",
+      "fallback_urls": [
+        "https://github.com/BCUninstaller/Bulk-Crap-Uninstaller/releases/download/v6.3/BCUninstaller_6.3.0_setup.exe"
+      ],
+      "fallback_sha256": "d89c81f4dd029b4862fc6261262a4a9851a6948827af3e55d54e9a8c53b13d88",
+      "fallback_size": 9430340,
+      "allow_unsigned_if_sha256": true,
+      "fallback_silent_args": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/SP-"
+      ],
+      "ensure_winget_prereqs": [
+        "Microsoft.DotNet.DesktopRuntime.10",
+        "Microsoft.DotNet.DesktopRuntime.8"
+      ],
+      "detect_paths": [
+        "%ProgramFiles%\\BCUninstaller\\BCUninstaller.exe",
+        "%LocalAppData%\\Programs\\BCUninstaller\\BCUninstaller.exe"
+      ],
+      "note": "Inatci program kalintilarini acik kaynak ve reklamsiz temizler (Revo'nun ucretsiz/acik kaynak karsiligi). NOT: .NET 8 Desktop Runtime ister (winget varsa otomatik kurulur; Ghost'ta winget yoksa once Subtitle Edit adimi veya resmi .NET 8 kurulumu).",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "İnatçı programları kaldırır, geriye kalan artık dosya ve kayıt defteri girdilerini temizler."
+    },
+    {
+      "id": "unigetui",
+      "name": "UniGetUI 2026.3.6 (winget / Scoop / Chocolatey görsel paket yöneticisi)",
+      "category": "uzman_bakim_gizlilik",
+      "desktop_label": "UniGetUI",
+      "method": "github_pinned",
+      "version": "2026.3.6",
+      "urls": [
+        "https://github.com/Devolutions/UniGetUI/releases/download/v2026.3.6/UniGetUI.Installer.x64.exe"
+      ],
+      "sha256": "1fcc38daf36ea60f71cc7061f4d99f96ca0b35c1ddf2876605eb4b3c4ffccbe7",
+      "size": 39749528,
+      "expected_signer_contains": "Marti|Climent",
+      "allow_unsigned_if_sha256": true,
+      "silent_args": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/SP-",
+        "/ALLUSERS"
+      ],
+      "detect_paths": [
+        "%ProgramFiles%\\UniGetUI\\UniGetUI.exe",
+        "%LocalAppData%\\Programs\\UniGetUI\\UniGetUI.exe"
+      ],
+      "note": "Eski WingetUI. Tum programlarini tek ekrandan gunceller; Ghost'ta winget yoksa Scoop ile de calisabilir.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Bilgisayardaki tüm programları tek ekrandan tek tıkla günceller (winget/Scoop/Choco arayüzü)."
+    },
+    {
+      "id": "hasleo_backup",
+      "name": "Hasleo Backup Suite Free 6.0.2 (Windows içinden sistem imajı + klonlama + WinPE)",
+      "category": "uzman_bakim_gizlilik",
+      "desktop_label": "Hasleo Backup Suite Free",
+      "method": "winget",
+      "winget_id": "Hasleo.BackupSuiteFree",
+      "fallback_urls": [
+        "https://www.easyuefi.com/backup-software/downloads/Hasleo_Backup_Suite_Free.exe"
+      ],
+      "fallback_sha256": "4414f4a183dc232b793f25780139CA0490DDF34CDA8903828B561124D0EE0649",
+      "expected_signer_contains": "Hasleo",
+      "fallback_silent_args": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/SP-"
+      ],
+      "detect_paths": [
+        "%ProgramFiles%\\Hasleo\\Hasleo Backup Suite\\bin\\BackupMainUI.exe",
+        "%ProgramFiles(x86)%\\Hasleo\\Hasleo Backup Suite\\bin\\BackupMainUI.exe"
+      ],
+      "note": "Macrium Reflect Free emekli olduktan sonra en iyi ucretsiz alternatif: Windows acikken sistem yedegi, disk klonlama, delta/artan yedek, UEFI boot onarimi ve kendi WinPE kurtarma medyasi.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Windows açıkken tüm sistemin imaj yedeğini alır, disk klonlar ve kurtarma USB'si yapar."
+    },
+    {
+      "id": "wiztree",
+      "name": "WizTree 4.34 (Saniyeler içinde diskte ne yer kaplıyor haritası)",
+      "category": "uzman_bakim_gizlilik",
+      "desktop_label": "WizTree",
+      "method": "winget",
+      "winget_id": "AntibodySoftware.WizTree",
+      "fallback_urls": [
+        "https://diskanalyzer.com/files/wiztree_4_34_setup.exe"
+      ],
+      "fallback_sha256": "77e75b83b59673a49dc88ba60471776df3646baee30a82453db01ff6ad83ef2c",
+      "expected_signer_contains": "Antibody",
+      "fallback_silent_args": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/SP-"
+      ],
+      "detect_paths": [
+        "%ProgramFiles%\\WizTree\\WizTree64.exe",
+        "%ProgramFiles(x86)%\\WizTree\\WizTree.exe"
+      ],
+      "note": "NTFS MFT'yi dogrudan okur; WinDirStat'tan kat kat hizlidir (kisiel kullanim ucretsiz).",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Diskte hangi klasörün kaç GB yer kapladığını saniyeler içinde renkli haritayla gösterir."
+    },
+    {
+      "id": "bleachbit",
+      "name": "BleachBit 6.0.6 (Açık kaynak sistem/ön bellek temizleyici)",
+      "category": "uzman_bakim_gizlilik",
+      "desktop_label": "BleachBit",
+      "method": "winget",
+      "winget_id": "BleachBit.BleachBit",
+      "fallback_urls": [
+        "https://github.com/bleachbit/bleachbit/releases/download/v6.0.6/BleachBit-6.0.6-setup.exe"
+      ],
+      "fallback_sha256": "a8d27535cdc53e89c21090eabca6026d32c4d385863f8dfc6fc8814bda7881c4",
+      "fallback_size": 15140856,
+      "allow_unsigned_if_sha256": true,
+      "fallback_silent_args": [
+        "/S"
+      ],
+      "detect_paths": [
+        "%ProgramFiles(x86)%\\BleachBit\\bleachbit.exe",
+        "%ProgramFiles%\\BleachBit\\bleachbit.exe"
+      ],
+      "note": "CCleaner yerine acik kaynak/reklamsiz tercih. Usb'de ayrica tasinabilir surumu de var.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "CCleaner yerine açık kaynak geçici dosya, önbellek ve çöp temizleyici."
+    },
+    {
+      "id": "sharex",
+      "name": "ShareX 22.5.0 (Ekran görüntüsü, kayan yakalama, OCR, renk seçici, kayıt)",
+      "category": "uzman_bakim_gizlilik",
+      "desktop_label": "ShareX",
+      "method": "github_pinned",
+      "version": "22.5.0",
+      "urls": [
+        "https://github.com/ShareX/ShareX/releases/download/v22.5.0/ShareX-22.5.0-setup-x64.exe"
+      ],
+      "sha256": "0ac699fde6d29c53ec135864509a7b802fa2e9004484f34165095e5a744d4c0f",
+      "size": 168213936,
+      "allow_unsigned_if_sha256": true,
+      "silent_args": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/SP-"
+      ],
+      "detect_paths": [
+        "%ProgramFiles%\\ShareX\\ShareX.exe"
+      ],
+      "note": "Acik kaynak ekran yakalama is istasyonu (OBS'nin yanina ekran goruntusu/OCR icin).",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Ekran görüntüsü, kayan uzun sayfa yakalama, GIF kaydı, OCR ve renk seçici."
+    },
+    {
+      "id": "gpuz",
+      "name": "TechPowerUp GPU-Z 2.72.0 (Ekran kartı BIOS/PCIe/sensör doğrulama)",
+      "category": "uzman_bakim_gizlilik",
+      "desktop_label": "GPU-Z",
+      "method": "official_direct",
+      "version": "2.72.0",
+      "urls": [
+        "https://us1-dl.techpowerup.com/files/GPU-Z.2.72.0.exe"
+      ],
+      "sha256": "3b15545f3edf7f2c714a32c7ee2bedd9823fee7d23a20e15f2e29cd2fee25323",
+      "expected_signer_contains": "TechPowerUp",
+      "portable_to": "C:\\Tools\\GPU-Z\\GPU-Z.exe",
+      "detect_paths": [
+        "C:\\Tools\\GPU-Z\\GPU-Z.exe"
+      ],
+      "note": "Kurulumsuz: PCIe x16 link hizinin yukte x16 olup olmadigini (Render Test yanindaki '?' butonu) ve Resizable BAR durumunu gosterir.",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "Ekran kartı BIOS/bellek markası doğrulama ve yük altında PCIe x16 hız testi."
+    },
+    {
+      "id": "nvcleanstall",
+      "name": "NVCleanstall 1.19.0 (NVIDIA sürücüsünü telemetri/bloat olmadan temiz kurma)",
+      "category": "uzman_bakim_gizlilik",
+      "desktop_label": "NVCleanstall",
+      "method": "winget",
+      "winget_id": "TechPowerUp.NVCleanstall",
+      "fallback_urls": [
+        "https://closest-dl.techpowerup.com/files/NVCleanstall_1.19.0.exe"
+      ],
+      "fallback_sha256": "9dd36ef956af927cf41fa441f91b329a7973e13965e4e7d70e6fa9c1df1cade6",
+      "expected_signer_contains": "TechPowerUp",
+      "fallback_silent_args": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/SP-"
+      ],
+      "requires_nvidia_gpu": true,
+      "detect_paths": [
+        "%ProgramFiles(x86)%\\NVCleanstall\\NVCleanstall.exe",
+        "%ProgramFiles%\\NVCleanstall\\NVCleanstall.exe"
+      ],
+      "note": "NVIDIA App istemezsen sadece Display Driver + PhysX secerek tertemiz kurulum yapar. (DDU resmi sitesi: wagnardsoft.com — Guvenli Mod'da derin surucu sifirlama gerekirse.)",
+      "lisans": "UCRETSIZ",
+      "ne_ise_yarar": "NVIDIA sürücüsünü NVIDIA App ve telemetri olmadan sadece saf sürücü + PhysX olarak kurar."
+    },
+    {
+      "id": "qbittorrent",
+      "name": "qBittorrent 5.3.1 (Reklamsız, açık kaynak torrent istemcisi)",
+      "category": "uzman_bakim_gizlilik",
+      "desktop_label": "qBittorrent",
+      "method": "winget",
+      "winget_id": "qBittorrent.qBittorrent",
+      "fallback_urls": [
+        "https://github.com/qbittorrent/qBittorrent/releases/download/release-5.3.1/qbittorrent_5.3.1_x64_setup.exe"
+      ],
+      "fallback_sha256": "836d0f415fdf195cb861a3bc88ac603d2bf4480f78a334d512ad0e458e7c8db5",
+      "fallback_size": 50567475,
+      "expected_signer_contains": "qBittorrent|Arvid|Norberg",
+      "allow_unsigned_if_sha256": true,
+      "fallback_silent_args": [
+        "/S"
+      ],
+      "detect_paths": [
+        "%ProgramFiles%\\qBittorrent\\qbittorrent.exe",
+        "%LocalAppData%\\Programs\\qBittorrent\\qbittorrent.exe"
+      ],
+      "note": "uTorrent/BitTorrent reklam/teklif paketleri yerine temiz acik kaynak istemci. Yalnizca yasal icerikler icin kullan.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Reklamsız, eklentisiz açık kaynak torrent istemcisi (yalnızca yasal içerikler için)."
+    },
+    {
+      "id": "windhawk",
+      "name": "Windhawk 1.7.3 (Modüler, güvenli Windows/görev çubuğu modları)",
+      "category": "arayuz_oyun_modlari",
+      "desktop_label": "Windhawk",
+      "method": "github_pinned",
+      "default_selected": false,
+      "version": "1.7.3",
+      "urls": [
+        "https://github.com/ramensoftware/windhawk/releases/download/v1.7.3/windhawk_setup.exe"
+      ],
+      "sha256": "5116cc1703384aac88b8d7a3b57f172aea5da32b6df7355fb2f8247d23813c8f",
+      "size": 11570480,
+      "expected_signer_contains": "Ramen|Michael|Maltsev",
+      "allow_unsigned_if_sha256": true,
+      "silent_args": [
+        "/S"
+      ],
+      "detect_paths": [
+        "%ProgramFiles%\\Windhawk\\windhawk.exe"
+      ],
+      "note": "Kaynak kodu gorunen mod marketi (gorev cubugu saat/saniye, orta tik kapatma, klasik detay vb.). ExplorerPatcher'dan daha guvenli ve modulerdir.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Görev çubuğu saat/saniye, orta tıkla kapatma gibi güvenli modüler Windows modları."
+    },
+    {
+      "id": "explorer_patcher",
+      "name": "ExplorerPatcher (Win11’de Win10 görev çubuğu — ÇAKIŞMA UYARILI)",
+      "category": "arayuz_oyun_modlari",
+      "desktop_label": "ExplorerPatcher",
+      "method": "github_pinned",
+      "default_selected": false,
+      "version": "26100.9711.71.3",
+      "urls": [
+        "https://github.com/valinet/ExplorerPatcher/releases/download/26100.9711.71.3/ep_setup.exe"
+      ],
+      "sha256": "25de01dfb87fb98f7b41ed64e079db9d5e827f57032a307375182bbc5c6e03cc",
+      "size": 12328448,
+      "allow_unsigned_if_sha256": true,
+      "silent_args": [],
+      "only_windows11": true,
+      "ui_shell_conflict_check": true,
+      "detect_paths": [
+        "%ProgramFiles%\\ExplorerPatcher\\ep_setup.exe",
+        "C:\\Windows\\dxgi.dll"
+      ],
+      "note": "UYARI: Sadece Win11! Ghost SE'nin kendi Start menu'su veya Open-Shell/StartAllBack kuruluysa explorer.exe cokme dongusu yapabilir. Kaldirma: ep_setup.exe /uninstall (Guvenli Mod / Ctrl+Shift+Esc > Run).",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Windows 11'de Windows 10 görev çubuğu ve klasik özellikleri geri getirir (kabuk çakışma kontrollü)."
+    },
+    {
+      "id": "open_shell",
+      "name": "Open-Shell 4.4.198 (Klasik Windows 7 tarzı Başlat menüsü)",
+      "category": "arayuz_oyun_modlari",
+      "desktop_label": "Open-Shell",
+      "method": "github_pinned",
+      "default_selected": false,
+      "version": "4.4.198",
+      "urls": [
+        "https://github.com/Open-Shell/Open-Shell-Menu/releases/download/v4.4.198/OpenShellSetup_4_4_198.exe"
+      ],
+      "sha256": "a4d2d4459de55b5e962ba2a14f7bb794170511649138173dfa72949837b48c3f",
+      "size": 9924608,
+      "allow_unsigned_if_sha256": true,
+      "silent_args": [
+        "/qn",
+        "/norestart",
+        "ADDLOCAL=StartMenu"
+      ],
+      "msi_style_exe": true,
+      "ui_shell_conflict_check": true,
+      "detect_paths": [
+        "%ProgramFiles%\\Open-Shell\\StartMenu.exe",
+        "%ProgramFiles(x86)%\\Open-Shell\\StartMenu.exe"
+      ],
+      "note": "UYARI: Ghost SE surumunde zaten gomulu Start menu (OpenShell/StartIsBack turevi) varsa uzerine KURMA — once var olani kontrol et.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Windows 7 tarzı klasik Başlat menüsü (Ghost SE'de zaten gömülüyse kurmaz)."
+    },
+    {
+      "id": "reshade",
+      "name": "ReShade 6.8.0 (Oyun renk/keskinlik/HDR post-processing — sertifika parmak izi kilitli)",
+      "category": "arayuz_oyun_modlari",
+      "desktop_label": "ReShade 6.8.0",
+      "method": "official_direct",
+      "default_selected": false,
+      "version": "6.8.0",
+      "urls": [
+        "https://reshade.me/downloads/ReShade_Setup_6.8.0.exe"
+      ],
+      "expected_signer_contains": "crosire",
+      "expected_thumbprint": "589690208A5E52FB96980C4A6698F50ACD47C49F",
+      "do_not_precache_license": true,
+      "portable_to": "C:\\Tools\\ReShade\\ReShade_Setup_6.8.0.exe",
+      "detect_paths": [
+        "C:\\Tools\\ReShade\\ReShade_Setup_6.8.0.exe"
+      ],
+      "note": "YAZAR LISANSI geregi USB'ye gomulmez, reshade.me'den indirilip X.509 parmak izi dogrulanir. ANTI-CHEAT UYARISI: Valorant / LoL / Faceit / EAC-BattlEye rekabetci oyunlara KURMA! Tek oyunculu oyunlarda (RTX HDR tarzi renk/keskinlik) kullan.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Tek oyunculu oyunlarda renk, keskinlik ve HDR görüntü iyileştirme (anti-cheat oyunlarda YASAK)."
+    },
+    {
+      "id": "dlss_swapper",
+      "name": "DLSS Swapper 1.2.7.0 (Oyunların DLSS/DLAA DLL’lerini güncelleme)",
+      "category": "arayuz_oyun_modlari",
+      "desktop_label": "DLSS Swapper",
+      "method": "github_pinned",
+      "default_selected": false,
+      "version": "1.2.7.0",
+      "urls": [
+        "https://github.com/beeradmoore/dlss-swapper/releases/download/v1.2.7.0/DLSS.Swapper-1.2.7.0-installer.exe"
+      ],
+      "sha256": "6dcbaa9cef870c85528e903671dc5d966811568672265ba3e2cee1145e82cb24",
+      "size": 115159320,
+      "allow_unsigned_if_sha256": true,
+      "silent_args": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/SP-"
+      ],
+      "requires_nvidia_gpu": true,
+      "detect_paths": [
+        "%LocalAppData%\\DLSS Swapper\\DLSS Swapper.exe",
+        "%ProgramFiles%\\DLSS Swapper\\DLSS Swapper.exe"
+      ],
+      "note": "Desteklenen oyunlarda DLSS DLL surumunu yedekleyerek degistirir; anti-cheat'li cevrimici oyunlarda kullanma.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "Desteklenen oyunların DLSS/DLAA DLL dosyalarını yedekleyerek günceller."
+    },
+    {
+      "id": "capframex",
+      "name": "CapFrameX 1.9.2 + Intel PresentMon 2.6.0 (1% low / frametime / gecikme analizi)",
+      "category": "arayuz_oyun_modlari",
+      "desktop_label": "CapFrameX",
+      "method": "capframex_bundle",
+      "default_selected": false,
+      "version": "1.9.2",
+      "urls": [
+        "https://github.com/CXWorld/CapFrameX/releases/download/v1.9.2/release_1.9.2_portable.zip"
+      ],
+      "sha256": "0c3374d382abb359439f8898bdaaa1c4e6a7cc0fdd936022c0ead0ca213bda08",
+      "size": 76407945,
+      "presentmon_url": "https://github.com/GameTechDev/PresentMon/releases/download/v2.6.0/PresentMon-2.6.0.msi",
+      "presentmon_sha256": "0cb43d2622356c1e277a77f840887f9000cea4e2d4236c0850922fc204c6f820",
+      "detect_paths": [
+        "C:\\Tools\\CapFrameX\\CapFrameX.exe"
+      ],
+      "note": "MSI Afterburner/RTSS OSD + CapFrameX kaydiyla takilma (stutter) ve 1% low analizi.",
+      "lisans": "ACIK KAYNAK",
+      "ne_ise_yarar": "FPS'in yanında takılma (stutter) ve 1% low frametime performans analizi."
+    }
+  ],
+  "schema_note": "v5.1: Her uygulamada lisans (ACIK KAYNAK / UCRETSIZ / MOD / HARIC) ve Turkce ne_ise_yarar alani zorunludur."
+}

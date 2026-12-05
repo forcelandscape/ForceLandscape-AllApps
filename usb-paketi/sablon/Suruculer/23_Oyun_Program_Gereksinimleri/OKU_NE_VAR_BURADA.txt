@@ -1,0 +1,52 @@
+﻿Oyun ve Program Gereksinimleri (Runtime)  (23_Oyun_Program_Gereksinimleri)
+===========================================================================
+
+Surucu degil ama oyunlarin/programlarin olmazsa olmazi: DirectX, VC++, .NET, Vulkan, OpenAL, PhysX, Java, WebView2, XNA, Media Feature Pack.
+
+NOTLAR:
+ - format sonrasi 'oyun acilmiyor / dll eksik' hatalarinin %90'i buradandir
+ - hepsi Microsoft/vendor imzali resmi paketlerdir; hepsi kumulatif (yenisi eskisini kapsar)
+ - once VC++ 2015-2022 x64+x86, sonra DirectX June 2010, sonra .NET 8/9
+
+KESIF (bu kategori hangi aygitlar icin): Her Windows masaustunde: DirectX June 2010 + VC++ 2015-2022 (x86+x64) zorunlu; .NET 3.5 kapaliysa acilir; Windows N ise Media Feature Pack; oyun/launcher 'dll eksik' diyorsa bu kategori
+KAPSAM: Her Windows masaustunde: DirectX June 2010 + VC++ 2015-2022 (x86+x64) zorunlu; .NET 3.5 kapaliysa acilir; Windows N ise Media Feature Pack; oyun/launcher 'dll eksik' diyorsa bu kategori
+
+KAYITLAR (16 adet):
+ - [INDIR] DirectX End-User Runtime (June 2010, 9.29.1974.1)  [Microsoft]
+        https://download.microsoft.com/download/8/4/a/84a35bf1-dafe-4ae8-82af-ad2ae20b6b14/directx_Jun2010_redist.exe
+ - [SAYFA] Visual C++ Redistributable 2015-2022 (x64 + x86)  [Microsoft]
+        https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
+ - [SAYFA] Visual C++ 2005 / 2008 / 2010 / 2012 / 2013 Redistributable  [Microsoft]
+        https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
+ - [SAYFA] .NET Desktop Runtime 8 + 9 (x64 + x86)  [Microsoft]
+        https://dotnet.microsoft.com/en-us/download/dotnet
+ - [SAYFA] .NET Framework 4.8.1 (Windows 7/8.1 icin)  [Microsoft]
+        https://dotnet.microsoft.com/en-us/download/dotnet-framework/net481
+ - [SAYFA] Vulkan Runtime (LunarG)  [LunarG / Khronos]
+        https://vulkan.lunarg.com/sdk/home#windows
+ - [SAYFA] OpenAL 1.1 (Creative)  [Creative Technology]
+        https://www.openal.org/downloads/
+ - [SAYFA] NVIDIA PhysX System Software  [NVIDIA]
+        https://www.nvidia.com/en-us/drivers/physx/physx-9-21-0713-driver/
+ - [SAYFA] Java Runtime (Eclipse Temurin JRE 21)  [Eclipse Adoptium]
+        https://adoptium.net/tr/temurin/releases/?version=21&os=windows&arch=x64&package=jre
+ - [SAYFA] Microsoft Edge WebView2 Runtime  [Microsoft]
+        https://developer.microsoft.com/en-us/microsoft-edge/webview2/
+ - [SAYFA] XNA Framework Redistributable 4.0  [Microsoft]
+        https://www.microsoft.com/en-us/download/details.aspx?id=20914
+ - [SAYFA] Media Feature Pack (Windows N surumleri)  [Microsoft]
+        https://support.microsoft.com/en-us/topic/media-feature-pack-list-for-windows-n-editions-c1c6ff34-d74b-4b7a-850c-cbd6b8e9e0a2
+ - [ARAC] Xbox / Gaming Services (Microsoft Store)  [Microsoft]
+ - [SAYFA] Steam / Steamworks ortak bilesenleri  [Valve]
+        https://store.steampowered.com/about/
+ - [SAYFA] Easy Anti-Cheat / BattlEye servisleri  [Epic / BattlEye]
+        https://www.easy.ac/en-us/support/
+ - [ARAC] .NET Framework 3.5 (Windows Ozellikleri)  [Microsoft]
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

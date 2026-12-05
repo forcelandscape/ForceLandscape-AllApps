@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=PeaZip — Arşiv Aç ve Sıkıştır
+Name[tr]=PeaZip — Arşiv Aç ve Sıkıştır
+Comment=7z/RAR/ZIP/TAR arşivlerini kurulum yapmadan açar ve oluşturur.
+Comment[tr]=7z/RAR/ZIP/TAR arşivlerini kurulum yapmadan açar ve oluşturur.
+Exec=bash -c 'p="$(echo "$1" | sed "s|^file://||")"; exec bash "$(dirname "$p")/04_Arsiv_Ac_ve_Sikistir_PeaZip_ACIK_KAYNAK.sh"' _ %k
+Icon=package-x-generic
+Terminal=false
+Categories=Utility;
+Keywords=yedek;usb;arac;portable;

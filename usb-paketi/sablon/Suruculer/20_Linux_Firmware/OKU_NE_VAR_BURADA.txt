@@ -1,0 +1,47 @@
+﻿Linux Firmware / Suruculer  (20_Linux_Firmware)
+================================================
+
+linux-firmware, fwupd/LVFS, NVIDIA/AMD, yazici, kol, tablet.
+
+NOTLAR:
+ - Linux'ta firmware genelde paket yoneticisinden gelir (linux-firmware)
+ - Secure Boot acikken NVIDIA icin MOK kaydi sart
+ - Linux'ta Valorant/LoL calismaz (Vanguard) - bu bir surucu sorunu degildir
+
+KESIF (bu kategori hangi aygitlar icin): Linux: lspci / dmesg | grep -i firmware / fwupdmgr get-updates
+KAPSAM: linux-firmware, fwupd/LVFS, NVIDIA/AMD/Intel, yazici, kol, tablet, Steam/Proton, Secure Boot MOK.
+
+KAYITLAR (13 adet):
+ - [SAYFA] linux-firmware (kernel.org resmi)  [Linux Kernel Ekibi]
+        https://gitlab.com/kernel-firmware/linux-firmware
+ - [SAYFA] fwupd + LVFS (donanim firmware guncelleme)  [fwupd projesi / Linux Vendor Firmware Service]
+        https://fwupd.org/
+ - [SAYFA] NVIDIA Linux suruculeri (proprietary)  [NVIDIA]
+        https://www.nvidia.com/en-us/drivers/unix/
+ - [SAYFA] AMD Linux (amdgpu + AMDGPU-PRO)  [AMD]
+        https://www.amd.com/en/support/linux-drivers
+ - [SAYFA] Intel Linux grafik + Wi-Fi  [Intel]
+        https://www.intel.com/content/www/us/en/support/articles/000005520/graphics.html
+ - [ARAC] Linux firmware yukleme (yerel betik)  [Paket]
+ - [SAYFA] Linux yazici suruculeri (CUPS, HPLIP, Gutenprint)  [Topluluk]
+        https://developers.hp.com/hp-linux-imaging-and-printing
+ - [GITHUB] Linux oyun kolu (xpadneo, xone, ds4/ds5)  [Topluluk]
+        https://github.com/atar-axis/xpadneo
+ - [SAYFA] Linux tablet surucusu (OpenTabletDriver)  [OpenTabletDriver]
+        https://opentabletdriver.net/
+ - [SAYFA] Steam / Proton / MangoHud / gamemode (oyun katmani)  [Valve / topluluk]
+        https://github.com/ValveSoftware/Proton
+ - [SAYFA] Linux NAS/ag istemcisi (SMB/NFS)  [Topluluk]
+        https://wiki.archlinux.org/title/Samba
+ - [SAYFA] Secure Boot MOK kaydi (NVIDIA/akmod)  [Topluluk]
+        https://wiki.ubuntu.com/UEFI/SecureBoot
+ - [SAYFA] Linux'ta Windows surucusu calistirma (Wine/VM/USB passthrough)  [Topluluk]
+        https://www.winehq.org/
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

@@ -1,0 +1,84 @@
+﻿HAZIR COK YONLU KURULUM & KURTARMA USB PAKETI — v5.1 (Cift Tikla & Komutsuz Surum)
+Dogrulama tarihi: 04.12.2026
+======================================================================
+
+★ ANA FIKIR: HIC KOMUT YAZMAYACAKSIN!
+  Her sey cift tiklanabilir Turkce menuler ve baslaticilar uzerinden calisir.
+  Her aracin yaninda NE ISE YARADIGI ve lisans etiketi yazar:
+    [ACIK KAYNAK] = kaynak kodu acik, denetlenebilir, reklamsiz (onceligimiz)
+    [UCRETSIZ]    = ucretsiz ama kapali kaynak (durustluk icin ayri etiketlendi)
+
+======================================================================
+ADIM 1 — BU PAKETI MEVCUT G: USB'NE SILMEDEN KUR (Yalnizca 1 kez, 5-15 dk)
+======================================================================
+  1) ZIP'i masaustunde bir klasore cikar.
+  2) Indirdigin `G-W11.P.24H2.U20.WPE64` arsivini Masaustu / Indirilenler klasorune
+     VEYA dogrudan `G:\` kokune koy (Pixeldrain 6 GB/gun kotani tekrar harcatma!).
+  3) Su dosyaya CIFT TIKLA (UAC ekraninda "Evet" de):
+        AG_EKSIKSIZ_TAMAMLA_YONETICI.bat
+     - Parametre yazmana gerek yok: takili 'Ventoy' USB'ni kendisi bulur;
+       birden fazla USB takiliysa listeyi gosterip harf ister (ornek: G).
+     - Mevcut 5 ISO'nu, 67 INF surucunu ve Yedekler\ klasorunu ASLA SILMEZ!
+     - netboot.xyz + 24 SHA-256 kilitli tasinabilir paketi (Windows + Linux + Android APK)
+       ve tum Turkce menuleri USB'ye kopyalar.
+  4) Istersen alternatif olarak `4_ISO_ve_Programlari_Otomatik_Indir.bat` > [11] veya [9]
+     secenegiyle de ayni hazirligi yapabilirsin.
+
+======================================================================
+ADIM 2 — BUNDAN SONRA TEK GIRECEGIN YER: USB KOKUNDEKI ANA MENU!
+======================================================================
+  Windows'ta (format oncesi VEYA sifirdan kurulum sonrasi fark etmez):
+    Bu Bilgisayar > Ventoy (G:) > 0_BASLA_USB_ANA_MENU_YONETICI.bat  <-- CIFT TIKLA!
+
+  Menude neler var?
+   A) FORMAT ONCESI:
+      [1] Dijital Hayat Yedegi (Wi-Fi sifreleri, BitLocker 48 hane, lisans, BCD, ayarlar)
+      [2] Oyun Save Yedegi — Ludusavi [ACIK KAYNAK]
+      [3] Bu PC'nin suruculerini USB'ye yedekle
+      [4] Cift Boot Sihirbazi ([6]: Hizli Baslat kapat + BitLocker askiya al; [1]: alan ac)
+   B) FORMAT SONRASI (sifirdan Windows kurunca sirayla):
+      [5] ADIM 1: Suruculer + Cevrimdisi B550 LAN + 7-Zip + VC++ + Geri Yukleme Noktasi
+      [6] ADIM 2: ISTEDIGIN PROGRAMI SEC & TEK TIKLA KUR (62 adim)
+          - Kategori ekraninda [U] -> TEK TEK her uygulamayi numarayla ac/kapat!
+          - Her uygulamanin altinda Turkce "ne ise yarar" aciklamasi + [AK]/[U] etiketi var.
+          - [AK] yazarsan sadece ACIK KAYNAK uygulamalari secili birakir!
+          - Hata veren adim olursa sonunda [E] ile sadece onlari otomatik tekrar dener.
+      [7] ADIM 3: WinUtil + Ince Ayar Merkezi (once otomatik yedek, 1 tikla geri alma)
+      [8] ADIM 4: Sistem Saglik Kontrolu + Yeni Geri Yukleme Noktasi
+      [9] Oyun Save'lerini Geri Yukle — Ludusavi
+   C) KURMADAN USB'DEN CALISTIR & KURTARMA:
+      [10] Tasinabilir Araclar Menusu — 18 arac (kurmadan cift tikla ac; USB'de yoksa [E] ile indirir!)
+      [11] Cift Boot / Acilis Onarimi / Vanguard-Store-Yazici uyumluluk onarimi
+      [12] WinPE / Siyah Ekran Kurtarma Sihirbazi (PowerShell gerekmez: RevertPendingActions,
+           ExplorerPatcher dxgi.dll yedekleme/geri alma, bcdboot UEFI onarimi, cevrimdisi SFC/CHKDSK)
+      [13] Dosya SHA-256/MD5 dogrulama
+  [S]  SURUCU EKOSISTEMI v6.0 — 24 kategori / 254 resmi surucu kaydi
+       (USB kokunde S_SURUCU_EKOSISTEMI.bat veya Suruculer\0_SURUCU_MERKEZI.bat)
+       [A] akilli kurulum · [E] eksik aygitlar · [M] kapsam matrisi · [L] Linux
+   D) LINUX + TELEFON + REHBERLER: [14]..[18]
+
+======================================================================
+LINUX TARAFI — YINE KOMUT YOK, CIFT TIKLA!
+======================================================================
+  1) Linux'ta (canli oturumda veya kurduktan sonra) USB > Linux_Kurulum_Sonrasi ac.
+  2) `00_BASLA_LINUX_ANA_MENU.sh` dosyasina CIFT TIKLA:
+     - Mint (Nemo): "Terminalde Calistir / Calistir" de.
+     - Ubuntu (Dosyalar): Metin editortu acarsa sag tikla -> "Program Olarak Calistir"
+       (veya `00_BASLA_LINUX_ANA_MENU.desktop` uzerinde "Allow Launching / Baslatmaya Izin Ver").
+     - KDE / XFCE: "Calistir (Execute)" de.
+  3) Grafik Turkce menuden 8 acik kaynak tasinabilir araci (LocalSend, KeePassXC, Ludusavi,
+     PeaZip, Krokiet, RustDesk, OpenRGB, ProtonUp-Qt) veya [9] Sistem Kurulum Sonrasi
+     Sihirbazini (Timeshift -> NVIDIA/MOK -> CoolerControl -> Steam -> GRUB) sec.
+  4) AppImage'lar libfuse2 olmasa bile FUSE'suz acilir (~/.cache altina dogrulanip acilir);
+     sonraki acilislar anindadir.
+
+ONEMLI GUVENLIK NOTLARI:
+- `-ConfirmUsbWipe` SADECE sifirdan bos USB kurulumunda kullanilir; mevcut G:'de ASLA KULLANMA!
+- WinUtil'i asla `irm ... | iex` ile degil, Ana Menu [7] Guvenli Merkez uzerinden calistir.
+- ReShade pakete gomulmez (lisans); reshade.me'den indirilip parmak izi dogrulanir. Anti-cheat oyunlarda KURMA!
+- Valorant/LoL Linux'ta (Vanguard yuzunden) CALISMAZ; bu oyunlar icin Windows cift boot sart.
+- BIOS sadece anakartin gercekten MSI B550 GAMING GEN3 (MS-7B86) ise M-FLASH ile guncellenir.
+- Hydra (korsan) ve crack/KMS kurulmaz; AAF modifiyeli ses surucusu sadece acik onayla kurulur.
+- SURUCU EKOSISTEMI ayrintili rehber: `SURUCU_EKOSISTEMI.md` (kapsam matrisi + durust sinirlar)
+- Detayli 20 senaryo/sinir: `OKU_V5_YENI_SENARYOLAR_VE_WINUTIL.txt`
+- AG / Antigravity'ye devretmek icin: `AG_PROMPT_KOPYALA.txt`

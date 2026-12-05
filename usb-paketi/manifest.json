@@ -1,0 +1,281 @@
+{
+  "schema": "hazir-usb-manifest/v4",
+  "verified_date": "2026-12-04",
+  "recommended_usb_min_gb": 64,
+  "downloads": {
+    "ventoy": {
+      "name": "Ventoy 1.1.19 Windows",
+      "kind": "zip",
+      "dest_usb": null,
+      "urls": [
+        "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-windows.zip",
+        "https://sourceforge.net/projects/ventoy/files/v1.1.19/ventoy-1.1.19-windows.zip/download"
+      ],
+      "sha256": "08c5b2ffabcb81da89eb24fc3607842cb58ada3ee67579f16682208aef685b00",
+      "required": true
+    },
+    "linux_mint": {
+      "name": "Linux Mint 22.3 Cinnamon x64",
+      "kind": "iso",
+      "dest_usb": "ISO/LinuxMint_22.3.iso",
+      "urls": [
+        "https://mirror.alastyr.com/linuxmint/iso/stable/22.3/linuxmint-22.3-cinnamon-64bit.iso",
+        "https://pub.linuxmint.io/stable/22.3/linuxmint-22.3-cinnamon-64bit.iso",
+        "https://mirrors.kernel.org/linuxmint/stable/22.3/linuxmint-22.3-cinnamon-64bit.iso"
+      ],
+      "sha256": "a081ab202cfda17f6924128dbd2de8b63518ac0531bcfe3f1a1b88097c459bd4",
+      "required": true
+    },
+    "hirens_pe": {
+      "name": "Hiren's BootCD PE v1.0.8 x64",
+      "kind": "iso",
+      "dest_usb": "ISO/HBCD_PE_x64.iso",
+      "urls": [
+        "https://www.hirensbootcd.org/files/HBCD_PE_x64.iso"
+      ],
+      "sha256": "8c4c670c9c84d6c4b5a9c32e0aa5a55d8c23de851d259207d54679ea774c2498",
+      "required": true
+    },
+    "rescuezilla": {
+      "name": "Rescuezilla 2.6.2 (Ubuntu 26.04 / resolute)",
+      "kind": "iso",
+      "dest_usb": "ISO/rescuezilla-2.6.2-64bit.resolute.iso",
+      "urls": [
+        "https://github.com/rescuezilla/rescuezilla/releases/download/2.6.2/rescuezilla-2.6.2-64bit.resolute.iso"
+      ],
+      "sha256": "20dfdad31d3da56b8dd3978159721f19071916f65e123003a850fdecec85ae3f",
+      "required": true
+    },
+    "gparted": {
+      "name": "GParted Live 1.8.1-6 amd64",
+      "kind": "iso",
+      "dest_usb": "ISO/gparted-live-1.8.1-6-amd64.iso",
+      "urls": [
+        "https://downloads.sourceforge.net/project/gparted/gparted-live-stable/1.8.1-6/gparted-live-1.8.1-6-amd64.iso"
+      ],
+      "sha256": "d789c38779f0d6f7026c12f44c2c52a04f66e28a1aea7d51f3045ad1bbf28411",
+      "required": false
+    },
+    "ubuntu": {
+      "name": "Ubuntu 26.04.1 LTS Desktop amd64 (opsiyonel)",
+      "kind": "iso",
+      "dest_usb": "ISO/ubuntu-26.04.1-desktop-amd64.iso",
+      "urls": [
+        "https://releases.ubuntu.com/26.04.1/ubuntu-26.04.1-desktop-amd64.iso"
+      ],
+      "sha256": "601e30fbf5d97759367c632e2c33630665039b7e2158fd068403da3ccf1bda1f",
+      "required": false
+    },
+    "seven_zip_installer": {
+      "name": "7-Zip 26.06 x64 kurulum",
+      "kind": "file",
+      "dest_usb": "Programlar/Kurulumlar/7z2606-x64.exe",
+      "urls": [
+        "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe"
+      ],
+      "sha256": "9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec",
+      "required": true
+    },
+    "vc_redist_x64": {
+      "name": "Microsoft Visual C++ 2015-2022+ Redist x64 (evergreen)",
+      "kind": "ms_signed_exe",
+      "dest_usb": "Programlar/Kurulumlar/vc_redist.x64.exe",
+      "urls": [
+        "https://aka.ms/vs/17/release/vc_redist.x64.exe"
+      ],
+      "sha256": null,
+      "verify_authenticode_microsoft": true,
+      "required": true
+    },
+    "vc_redist_x86": {
+      "name": "Microsoft Visual C++ 2015-2022+ Redist x86 (evergreen)",
+      "kind": "ms_signed_exe",
+      "dest_usb": "Programlar/Kurulumlar/vc_redist.x86.exe",
+      "urls": [
+        "https://aka.ms/vs/17/release/vc_redist.x86.exe"
+      ],
+      "sha256": null,
+      "verify_authenticode_microsoft": true,
+      "required": true
+    },
+    "sdio": {
+      "name": "Snappy Driver Installer Origin 2.0.8.891 (portable)",
+      "kind": "unzip_to",
+      "dest_usb": "Suruculer/06_SDIO_Offline",
+      "urls": [
+        "https://www.glenn.delahoy.com/downloads/sdio/SDIO_2.0.8.891.zip"
+      ],
+      "sha256": null,
+      "verify_zip_open": true,
+      "note": "Ilk calistirmada tum paketleri (~77 GB) degil SADECE Network/LAN-Wi-Fi paketlerini indir.",
+      "required": false
+    }
+  },
+  "tools": {
+    "seven_zr": {
+      "urls": [
+        "https://github.com/ip7z/7zip/releases/download/26.06/7zr.exe"
+      ],
+      "sha256": "e80db2dad715a6c5adabe292d31ed54e11f4e9b99ca349827b50573b175891bc"
+    },
+    "seven_extra": {
+      "urls": [
+        "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-extra.7z"
+      ],
+      "sha256": "396c180f12d2247c24b0b1fcd482c6fc2a2700f61211ffede1061dd971f5e104",
+      "portable_dest_usb": "Programlar/7-Zip_Portable"
+    },
+    "fido": {
+      "bundled_path": "araclar/Fido.ps1",
+      "urls": [
+        "https://raw.githubusercontent.com/pbatard/Fido/v1.72/Fido.ps1",
+        "https://raw.githubusercontent.com/pbatard/Fido/master/Fido.ps1"
+      ],
+      "sha256": "89a26b4a8be2721e610ba3f563ec44024e6cf7975938ee5b61d624d2bfbf4643",
+      "win10_tr_retail_sha256": "F66AD547FB42F9D37DC8E86214E1E326E515AA20843F734C7F8F947E967BEE53"
+    }
+  },
+  "ghost_spectre_win10": {
+    "official_hub": "https://ghostclouds.win/wp/g-w10-aio-x64/",
+    "fetch_mode": "landing_page_or_user_supplied",
+    "why_not_plain_curl": "En guncel U44/U43 resmi aynalari (UsersDrive / DataVaults) geri sayim + form POST kullanir; duz curl HTML dondurur. U32-2 icin Pixeldrain API (/api/file/<id>) geri sayimsiz dogrudan indirmeyi destekler (gunluk 6 GB/IP ucretsiz limit; dosya 4.70 GB).",
+    "secure_boot_note": "Resmi dokumana gore Ghost WPE+ USB kurulumu oncesi BIOS'ta Secure Boot kapatilmalidir.",
+    "dest_usb": "ISO/Ghost_Win10.iso",
+    "accepted_releases": [
+      {
+        "release": "U44 (2026-12-03) PRO U44 / HOME U13 - Build 19045.7850",
+        "google_doc": "https://docs.google.com/document/d/159NoAn8C3D9P_Vz8qxEZyyVoUD9EylmP5Zt3vHB8OCs/edit",
+        "google_doc_txt": "https://docs.google.com/document/d/159NoAn8C3D9P_Vz8qxEZyyVoUD9EylmP5Zt3vHB8OCs/export?format=txt",
+        "mirrors": [
+          "https://usersdrive.com/afn9oad9q3d1.html",
+          "https://datavaults.co/gfb6a788gh4p/WIN10.PRO.AIO.U44.X64.(WPE).7z"
+        ],
+        "archive_filename": "WIN10.PRO.AIO.U44.X64.(WPE).7z",
+        "archive_7z_md5": "9b51f6ca29cee3b0eb6cbc97e9533d9c",
+        "iso_md5": "f19df96cda27b973558bb3f924c7f481"
+      },
+      {
+        "release": "U43 (2026-10-30) PRO U43 / HOME U12 - Build 19045.7811",
+        "google_doc": "https://docs.google.com/document/d/1g8t1v1otsbWl6F_Lltdmtk1ep6G5gCHXXF46VTLD_PY/edit",
+        "google_doc_txt": "https://docs.google.com/document/d/1g8t1v1otsbWl6F_Lltdmtk1ep6G5gCHXXF46VTLD_PY/export?format=txt",
+        "mirrors": [
+          "https://usersdrive.com/gmqbw87005g4.html",
+          "https://datavaults.co/tedoum4thbh1/W10.P.AIO.U43.X64.WPE64"
+        ],
+        "archive_filename": "W10.P.AIO.U43.X64.WPE64",
+        "archive_7z_md5": "41828fcf26af0f58c13fec5d969ab20c",
+        "iso_md5": "59c1d03f6adb93380dbcf2a97b6a47c9"
+      },
+      {
+        "release": "U32-2 (2025-10-26) PRO / HOME - Build 19045.6456",
+        "google_doc": "https://docs.google.com/document/d/1w9yCR_xmRtbFwgWjmWcpH8_QvVlkKmsXDWwWZJjmLBM/edit",
+        "google_doc_txt": "https://docs.google.com/document/d/1w9yCR_xmRtbFwgWjmWcpH8_QvVlkKmsXDWwWZJjmLBM/export?format=txt",
+        "mirrors": [
+          "https://pixeldrain.com/api/file/wpz6y8xG",
+          "https://usersdrive.com/wc1lzsisiz0x.html"
+        ],
+        "archive_filename": "G-W10.P.AIO.U32-2.WPE64",
+        "archive_7z_md5": "7af481d0e3a06fa027058e61884c3192",
+        "iso_md5": "b513142ed62d77fe4817160c4c9672e8",
+        "iso_md5_home": "190dd85f2054bcfe7369d363d5a47ddc",
+        "extract_password_candidates": [
+          "",
+          "aiou32",
+          "aiou32-2"
+        ],
+        "pixeldrain_mirror": {
+          "page": "https://pixeldrain.com/u/wpz6y8xG",
+          "info_api": "https://pixeldrain.com/api/file/wpz6y8xG/info",
+          "direct_api": "https://pixeldrain.com/api/file/wpz6y8xG",
+          "expected_size": 4701873347,
+          "expected_sha256": "22eac1940f1af814103c9c296fc9da2c292ee7169b691a932e73137258fa839c",
+          "accept_rule": "7z MD5 resmi degerse kabul; farkli paketlenmisse 7za ile acilip icindeki ISO MD5'i resmi PRO/HOME U32-2 degeriyle eslesmeli.",
+          "note": "Pixeldrain ucretsiz IP basina gunluk 6 GB transfer limiti uygular; kota dolarsa ertesi gun veya baska IP gerekir."
+        }
+      }
+    ],
+    "security_rules": [
+      "GoShare / Swift reklam indiricilerini ve SETUP.EXE iceren kucuk ZIP'leri KESINLIKLE calistirma.",
+      "7z veya ISO dosyasinin MD5'i yukaridaki resmi degerlerden biriyle birebir eslesmiyorsa USB'ye koyma.",
+      "Yasal etkinlestirme icin gecerli Windows lisans/dijital lisans gerekir; crack/KMS araci indirme ve calistirma."
+    ],
+    "pixeldrain_direct_api_supported": true
+  },
+  "usb_size_note": "Hem Ghost Win10 (~4.4 GB) + Ghost Win11 (~4.9 GB) + Resmi Win10 TR (~6.2 GB) + Resmi Win11 TR (~6.5 GB) + HBCD PE (~3.2 GB) + Linux Mint (~2.9 GB) + Rescuezilla/GParted/Memtest/SG2D/ShredOS (~3 GB) birlikte tutulacaksa en az 64 GB USB onerilir. 32 GB USB'de resmi ISO'lardan biri atlanmalidir.",
+  "ghost_spectre_win11": {
+    "official_hub": "https://ghostclouds.win/wp/g-w11-p-24h2-x64-2/",
+    "fetch_mode": "local_downloads_first_then_optional_pixeldrain_api",
+    "why_local_first": "Kullanici G-W11.P.24H2.U20.WPE64 dosyasini zaten indirdi; Pixeldrain ucretsiz IP basina gunluk 6 GB limiti uygular. Betik once Downloads/Masaustu/Paket kokundeki .WPE64/.7z/.iso dosyalarini tarar; otomatik indirme sadece acikca -IncludeGhostWin11U33 veya -GhostWin11Url verilirse yapilir.",
+    "dest_usb": "ISO/Ghost_Win11.iso",
+    "extract_password_candidates": [
+      "",
+      "24h2"
+    ],
+    "notes": {
+      "secure_boot": "USB'den kurulum takilirsa BIOS'ta Secure Boot gecici kapatilabilir (veya Custom Mode). ANCAK Valorant/Vanguard ve Windows 11 tam uyumlulugu icin KURULUM BITTIKTEN SONRA fTPM 2.0 + Secure Boot ACILMALIDIR.",
+      "uwp_xbox_store": "Superlite/SE surumlerinde Microsoft Store / Xbox / UWP uygulamalari icin Ghost Toolbox'tan Admin Filter (OP1/6 veya 42/16) + WebView2 Runtime (51/1/5) acik olmali; Xbox app kurulmalidir.",
+      "printer": "Yazici icin Print Spooler servisini ac (Ghost Toolbox OP1/5 veya Cift_Boot/Ghost uyumluluk betigi).",
+      "windows_old": "Ghost WPE menusunde 'NEW INSTALLATION' Windows.old klasorunu silmez/birakir; 'Old Windows Setup' ve 'Upgrade' seceneklerinin farkini OKU_GHOST_WIN11_VE_CIFT_BOOT.txt dosyasindan oku.",
+      "language": "Ghost Spectre Win11 kalibi en-US tabanlidir; kurulumdan sonra Ayarlar -> Time & Language -> Language uzerinden Turkce dil paketi eklenebilir (Superlite'ta bazen FOD/Language Pack servisleri Toolbox'tan acilmalidir). Tam Turkce istenirse ISO/Win11_TR.iso kullan."
+    },
+    "accepted_releases": [
+      {
+        "release": "W11 PRO 24H2 U20 (2025-10-20) - Build 26100.6899 (Kullanicinin indirdigi surum)",
+        "archive_filename": "G-W11.P.24H2.U20.WPE64",
+        "archive_7z_md5": "4c14f28018912feb1b5105f890d64503",
+        "extra_archive_7z_md5": [
+          "f726bed41eea273fc233bf62e705b589"
+        ],
+        "iso_md5": "4da53ee2e986534fd3a68c0129f6d539",
+        "extract_password_candidates": [
+          "",
+          "24h2"
+        ],
+        "official_hub": "https://ghostclouds.win/wp/g-w11-p-24h2-x64-2/",
+        "pixeldrain_mirror": {
+          "page": "https://pixeldrain.com/u/gqtVTFvh",
+          "info_api": "https://pixeldrain.com/api/file/gqtVTFvh/info",
+          "direct_api": "https://pixeldrain.com/api/file/gqtVTFvh",
+          "expected_size": 5397850244,
+          "expected_sha256": "42396bd1ace7f6cd942f51893b69472e34b1db3b8cc7bd59fe19de79759976b0"
+        }
+      },
+      {
+        "release": "W11 PRO 24H2 U21 (2025-11) - Build 26100.6899+",
+        "archive_filename": "W11.P.24H2.U21.WPE64",
+        "archive_7z_md5": "47300a46add44a9edc1181b071b29b10",
+        "iso_md5": "c1e29c020cc2151a318c253d058596b0",
+        "extract_password_candidates": [
+          "",
+          "24h2"
+        ],
+        "google_doc": "https://docs.google.com/document/d/1NrvFWxLnxRR6_W8YWSwJ387wiCpML4Jsu783hOmOkzc/edit"
+      },
+      {
+        "release": "W11 PRO 24H2 U33 (2026-11-22) - Build 26100.9974 (En guncel 24H2)",
+        "archive_filename": "W11.P.24H2.U33.WPE64",
+        "archive_7z_md5": "39db2b1405700930684090de26405766",
+        "iso_md5": "81e1b4d67316b3415aee32133f83f946",
+        "extract_password_candidates": [
+          "",
+          "24h2"
+        ],
+        "google_doc": "https://docs.google.com/document/d/1MPbhnEAkGYWwBoLIYjEk2j91Zn1qFvGrXK48f3RcwQQ/edit",
+        "pixeldrain_mirror": {
+          "page": "https://pixeldrain.com/u/j3vasENc",
+          "info_api": "https://pixeldrain.com/api/file/j3vasENc/info",
+          "direct_api": "https://pixeldrain.com/api/file/j3vasENc",
+          "expected_size": 5849254802,
+          "expected_sha256": "328fede7a7e134854e9e7c2579c1a9c91e29fb9814a41dd2e1a465d8f58b75f2"
+        }
+      }
+    ],
+    "security_rules": [
+      "Once indirilen arsivin Pixeldrain SHA-256 veya resmi 7z MD5 degeri dogrulanir.",
+      "24h2 sifresiyle 7za ile acilan ic ISO'nun MD5'i de resmi ISO MD5 ile birebir eslesmelidir; cift katmanli kontrol gecilmeden ISO/Ghost_Win11.iso yazilmaz.",
+      "GoShare / Swift / SETUP.EXE reklam paketleri kesinlikle calistirilmaz."
+    ]
+  },
+  "package_release": "v5.1",
+  "v5_manifest": "v5_manifest.json"
+}

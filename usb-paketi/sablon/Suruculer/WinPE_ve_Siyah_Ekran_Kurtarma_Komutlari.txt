@@ -1,0 +1,50 @@
+﻿WINPE / HIREN'S BOOTCD / KURTAMA ORTAMI — ACIL KOMUTLAR (v5)
+=============================================================
+Windows hic acilmiyorsa USB'den [1] Mini Windows PE (HBCD) veya Windows Kurulum ISO'su >
+'Bilgisayarini onar' > Sorun Gider > Komut Istemi (WinRE) ac. Once dogru Windows harfini bul:
+
+  diskpart
+  list vol
+  exit
+  dir C:\Windows        (bazen kurtarmada Windows D: gorunur! 'dir D:\Windows' ile kontrol et)
+
+1) 'Guncelleştirmeler tamamlanamadi, degisiklikler geri aliniyor' / kurulum dongusunde kaldiysan:
+   (Asagida D: yerine Windows'un bulundugu harfi yaz)
+     dism /Image:D:\ /Cleanup-Image /RevertPendingActions
+   Sonra yeniden baslat. Bu komut yarim kalan update islemini geri alir; cogu 'format sart'
+   denilen donguyu format atmadan cozer!
+
+2) ExplorerPatcher / WinUtil arayuz ayari sonrasi SIYAH EKRAN / explorer.exe cokme dongusu:
+   - Masaustunde Ctrl+Shift+Esc calisiyorsa: File > Run new task > cmd >
+       "C:\Program Files\ExplorerPatcher\ep_setup.exe" /uninstall
+       "C:\Program Files\Open-Shell\StartMenu.exe" -exit   (veya Denetim Masasi'ndan kaldir)
+   - Hic acilmiyorsa HBCD PE / WinRE Komut Istemi'nde (Windows surucusu D: varsayimiyla):
+       ren D:\Windows\dxgi.dll dxgi.dll.yedek
+     (ExplorerPatcher'in dll dosyasini devre disi birakir; sonra sistemden temiz kaldir.)
+   - WinUtil servis yedegini geri yuklemek icin HBCD PE > Registry Workshop / regedit >
+     HKEY_LOCAL_MACHINE sec > File > Load Hive > D:\Windows\System32\config\SYSTEM (ad: OFFSYS)
+     ya da Windows RE'de rstrui.exe /offline:D:\windows=active ile 'WinUtil_Oncesi_...' noktasina don!
+
+3) EFI / Acilis bozulduysa ('Boot device not found', Windows guncellemesi GRUB'u ezdi, cift boot kayboldu):
+   diskpart ile EFI bolumunu (FAT32, ~100-500 MB, System) bul ve S: harfini ver:
+     diskpart
+     list vol
+     select vol <EFI numarasi>
+     assign letter=S
+     exit
+   Once mevcut BCD yedegi:
+     bcdboot D:\Windows /s S: /f UEFI /addlast
+   Sifirdan EFI olusturma (son care — once Windows'un harfinin dogru oldugundan emin ol!):
+     bcdboot D:\Windows /s S: /f UEFI /l tr-TR
+   NOT: Linux cift boot varsa bcdboot Windows'u one alabilir; BIOS'tan (F11/DEL) tekrar 'ubuntu'/'Mint'
+   sec veya Super Grub2 Disk [10] ile Linux'a girip 'sudo update-grub' calistir.
+
+4) Sistem dosyasi bozulmasi (cevrimdisi SFC / DISM):
+     sfc /scannow /offbootdir=D:\ /offwindir=D:\Windows
+     dism /Image:D:\ /Cleanup-Image /RestoreHealth   (internet/WinSxS kaynagi gerekebilir)
+     chkdsk D: /f     (kapatmadan once bitmesini bekle!)
+
+5) Kayit defteri (Registry) geri yukleme — sifre/cookie gelmedigi icin sadece sistem kovanlari:
+   D:\Windows\System32\config\RegBack icindeki SYSTEM ve SOFTWARE boyutlari > 0 ise
+   once mevcut kovanlari Yedekler\'e kopyala, sonra RegBack kopyalarini deneyebilirsin.
+   (Windows 10 1803+ sonrasi RegBack bazen 0 bayttir; bu yuzden bizim Yedekler\ betigimiz kendi .reg/.hive yedegini alir.)

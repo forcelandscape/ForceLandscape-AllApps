@@ -1,0 +1,80 @@
+﻿Cevre Birimi ve Oyun Kolu  (13_CevreBirimi_Oyun)
+=================================================
+
+Kol, direksiyon, HOTAS, tablet, klavye/mouse, RGB, fan kontrolu.
+
+NOTLAR:
+ - ViGEmBus sanal kol veriyoludur; DS4Windows/x360ce onsuz calismaz
+ - HidHide ile fiziksel kol gizlenir (cift girdi sorunu cozumu)
+ - RGB/fan araclari surucu degil uygulamadir; Kernel surucusu kuranlar var
+
+KESIF (bu kategori hangi aygitlar icin): HID sinif 0x03; VID_054C (Sony) 045E (Xbox) 046D (Logitech) 1532 (Razer) 056A (Wacom) 04F3 (ELAN)
+KAPSAM: Kol/direksiyon/HOTAS/tablet/klavye/mouse/RGB/fan izleme. En genis kategori (29 kayit).
+
+KAYITLAR (29 adet):
+ - [GITHUB] ViGEmBus (sanal oyun kolu veriyolu) 1.22.0  [Nefarius]
+        https://github.com/ViGEm/ViGEmBus/releases
+ - [GITHUB] HidHide (fiziksel kolu gizle) 1.5.230  [Nefarius]
+        https://github.com/ViGEm/HidHide/releases
+ - [GITHUB] DS4Windows 3.5 (DualShock/DualSense -> Xbox kolu)  [DS4Windows ekibi]
+        https://github.com/ds4windowsapp/DS4Windows/releases
+ - [GITHUB] X360CE 4.32 (eski/ucuz kollari Xbox kolu yap)  [x360ce ekibi]
+        https://github.com/x360ce/x360ce/releases
+ - [GITHUB] DualSenseX (PS5 kolu gelismis ozellikler)  [Paliverse]
+        https://github.com/Paliverse/DualSenseX/releases
+ - [GITHUB] BthPS3 (PS3 kolu Bluetooth surucusu) 3.2.1  [Nefarius]
+        https://github.com/nefarius/BthPS3/releases
+ - [SAYFA] vJoy (sanal joystick)  [Shaul Eizikovich / topluluk]
+        https://sourceforge.net/projects/vjoystick/
+ - [SAYFA] Joystick Gremlin  [WhiteMagic]
+        https://whitemagic.github.io/JoystickGremlin/download/
+ - [GITHUB] Interception (klavye/mouse filtre surucusu) 1.0.1  [Francisco Lopes]
+        https://github.com/oblitum/Interception/releases
+ - [GITHUB] OpenTabletDriver 0.6.8.1  [OpenTabletDriver]
+        https://github.com/OpenTabletDriver/OpenTabletDriver/releases
+ - [SAYFA] Logitech G HUB / SetPoint  [Logitech]
+        https://www.logitechg.com/en-us/innovation/g-hub.html
+ - [SAYFA] Razer Synapse  [Razer]
+        https://www.razer.com/synapse-4
+ - [SAYFA] SteelSeries GG (Engine)  [SteelSeries]
+        https://steelseries.com/gg
+ - [SAYFA] Corsair iCUE  [Corsair]
+        https://www.corsair.com/us/en/icue
+ - [SAYFA] OpenRGB 1.1 (tum markalar RGB)  [CalcProgrammer1]
+        https://openrgb.org/
+ - [SAYFA] FanControl V287  [Rem0o]
+        https://github.com/Rem0o/FanControl.Releases
+ - [SAYFA] LibreHardwareMonitor 0.9.6  [LibreHardwareMonitor]
+        https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases
+ - [SAYFA] CPUID HWMonitor  [CPUID]
+        https://www.cpuid.com/softwares/hwmonitor.html
+ - [SAYFA] HWiNFO (detayli donanim/sensor raporu)  [Martin Malik]
+        https://www.hwinfo.com/download/
+ - [SAYFA] Core Temp  [ALCPU]
+        https://www.alcpu.com/CoreTemp/
+ - [SAYFA] MSI Afterburner + RTSS  [MSI / Guru3D]
+        https://www.msi.com/Landing/afterburner/graphics-cards
+ - [SAYFA] RivaTuner Statistics Server  [Guru3D]
+        https://www.guru3d.com/download/rtss-rivatuner-statistics-server-download/
+ - [SAYFA] TechPowerUp GPU-Z 2.72  [TechPowerUp]
+        https://www.techpowerup.com/gpuz/
+ - [SAYFA] CPU-Z / HWiNFO ile islemci dogrulama  [CPUID]
+        https://www.cpuid.com/softwares/cpu-z.html
+ - [SAYFA] ThrottleStop  [Kevin Glynn (unclewebb)]
+        https://www.techpowerup.com/download/techpowerup-throttlestop/
+ - [SAYFA] AMD Software: Adrenalin Edition (oyun/ayar)  [AMD]
+        https://www.amd.com/en/products/software/adrenalin.html
+ - [SAYFA] ASUS Armoury Crate + Aura  [ASUS]
+        https://www.asus.com/campaign/aura/global/
+ - [SAYFA] MSI Dragon Center / MSI Center  [MSI]
+        https://www.msi.com/Landing/MSI-Center
+ - [SAYFA] Logitech Gaming Software (eski cihazlar)  [Logitech]
+        https://support.logi.com/
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

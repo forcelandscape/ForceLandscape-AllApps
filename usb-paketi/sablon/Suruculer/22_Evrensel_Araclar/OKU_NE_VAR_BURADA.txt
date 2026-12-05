@@ -1,0 +1,30 @@
+﻿Evrensel / Otomatik Surucu Araclari  (22_Evrensel_Araclar)
+===========================================================
+
+Uretici asistanlari, Windows Update Catalog, SDIO, DSE.
+
+NOTLAR:
+ - tek tikla 'hepsini guncelle' araclari bazen yanlis surucu kurar
+ - buradakiler resmi uretici araclaridir; yine de geri yukleme noktasi al
+
+KESIF (bu kategori hangi aygitlar icin): Her durum: Windows Update istege bagli + OEM asistani + SDIO
+KAPSAM: Windows Update (istege bagli), OEM asistanlari, SDIO, depo temizligi, geri yukleme noktasi, ag teshisi, bekleyen islemler.
+
+KAYITLAR (8 adet):
+ - [ARAC] Windows Update - Istege Bagli Suruculer  [Microsoft]
+ - [ARAC] Windows Update surucu aramasini zorla (yerel)  [Paket]
+ - [ARAC] Uretici asistanlari (Dell/Lenovo/HP/ASUS/MSI)  [OEM]
+ - [SAYFA] SDIO (tum Windows surucu evreni)  [Glenn Delahoy]
+        https://www.glenn.delahoy.com/snappy-driver-installer-origin/
+ - [ARAC] Surucu deposu temizligi (yerel betik)  [Paket]
+ - [ARAC] Surucu kurulumu oncesi geri yukleme noktasi (yerel)  [Paket]
+ - [ARAC] Ag/internet hizli teshis (yerel)  [Paket]
+ - [ARAC] Bekleyen yeniden baslatma denetimi (yerel)  [Paket]
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

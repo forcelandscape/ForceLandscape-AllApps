@@ -1,0 +1,59 @@
+# GhostRescue GRUB2 / Ventoy Theme (based on official Ventoy theme layout)
+desktop-image: "background.png"
+title-text: " "
+title-color: "#ffffff"
+message-color: "#e8edf5"
+terminal-box: "terminal_box_*.png"
+
++ boot_menu {
+  left = 11.5%
+  width = 77%
+  top = 23%
+  height = 59%
+  menu_pixmap_style = "menu_*.png"
+  item_color = "#e9eef7"
+  item_height = 40
+  icon_width = 30
+  icon_height = 30
+  item_icon_space = 14
+  item_spacing = 4
+  item_padding = 4
+  selected_item_color = "#ffffff"
+  selected_item_pixmap_style = "select_*.png"
+  scrollbar = true
+  scrollbar_width = 12
+  scrollbar_thumb = "slider_*.png"
+}
+
++ progress_bar {
+  id = "__timeout__"
+  text = "@TIMEOUT_NOTIFICATION_SHORT@"
+  left = 86%
+  width = 12%
+  top = 90%
+  text_color = "#ff8a80"
+  bar_style = "*"
+  highlight_style = "*"
+}
+
++ hbox {
+  left = 2%
+  top = 96%
+  width = 40%
+  height = 25
+  + label {text = "@VTOY_HOTKEY_TIP@" color = "#8fa3c0" align = "left"}
+}
++ hbox {
+  left = 30%
+  top = 20%
+  width = 30%
+  height = 25
+  + label {text = "@VTOY_MEM_DISK@ @VTOY_ISO_RAW@ @VTOY_GRUB2_MODE@ @VTOY_WIMBOOT_MODE@" color = "#ff8a80" align = "left"}
+}
++ hbox {
+  left = 88%
+  top = 4%
+  width = 10%
+  height = 25
+  + label {text = "@VTOY_ISO_UEFI_DRV@" color = "#ff8a80" align = "left"}
+}

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Krokiet (Czkawka) — Çift Dosya & Büyük Klasör Bulucu
+Name[tr]=Krokiet (Czkawka) — Çift Dosya & Büyük Klasör Bulucu
+Comment=Kopya fotoğraf/video/dosyaları, en büyük klasörleri ve boş klasörleri bulup temizler.
+Comment[tr]=Kopya fotoğraf/video/dosyaları, en büyük klasörleri ve boş klasörleri bulup temizler.
+Exec=bash -c 'p="$(echo "$1" | sed "s|^file://||")"; exec bash "$(dirname "$p")/05_Cift_Dosya_ve_Buyuk_Klasor_Bulucu_Krokiet_ACIK_KAYNAK.sh"' _ %k
+Icon=edit-find
+Terminal=false
+Categories=Utility;
+Keywords=yedek;usb;arac;portable;

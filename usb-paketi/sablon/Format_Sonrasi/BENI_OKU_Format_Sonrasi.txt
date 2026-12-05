@@ -1,0 +1,49 @@
+﻿★ KOLAY YOL (v5.1): USB kokundeki `0_BASLA_USB_ANA_MENU_YONETICI.bat` dosyasina cift tikla!
+  [5] ADIM 1 -> [6] ADIM 2 (program secimi; [U] ile tek tek, [AK] sadece acik kaynak) -> [7] ADIM 3 WinUtil.
+  Kurmadan USB'den calisan 18 arac icin: Ana Menu [10] Tasinabilir Araclar Menusu.
+
+FORMAT SONRASI TEK TIK KURULUM — v5
+===================================
+FORMAT ATMADIYSAN once buraya bakma:
+  Format oncesi yedek icin -> ..\Yedekler\0_FORMAT_ONCESI_TAM_HAZIRLIK_YONETICI.bat
+
+YENI WINDOWS KURDUKAN SONRA ALTIN SIRA:
+  [1] 1_Surucu_ve_Temel_Kurulum_YONETICI.bat
+      Yedek INF suruculer + (gerekirse cevrimdisi Realtek LAN) + 7-Zip + VC++ +
+      (varsa imzali) AMD B550 Chipset + Sistem Geri Yukleme noktasi.
+      -> Bitince PC'yi YENIDEN BASLAT!
+
+  [4] 4_Kisisel_55_Program_Tek_Tik_Kurulum_YONETICI.bat  (v5'te 62+ katalog adimi / 80+ kisayol)
+      Kategorileri numara ile ac/kapat, Enter ile baslat:
+        1) Surucu & Donanim (AMD B550 Chipset, NVIDIA App/Broadcast, Afterburner, HidHide+DS4Windows, Twinkle Tray, TURZX...)
+        2) Tarayici & PWA (Brave, Chrome, Opera GX + Keep/Docs/Sheets/Slides/YouTube/Instagram/TikTok uygulama kisayollari)
+        3) Ag & Uzak (Tailscale, Parsec)
+        4) Iletisim & P2P (Discord, AyuGram, Nicotine+)
+        5) Medya & Indirme (mpv.net, foobar2000, Subtitle Edit, Pear YT Music, FDM, yt-dlp YouTube_Indirici)
+        6) Oyun & Yayin (Steam, Epic, Riot, Playnite, OBS, Insights Capture, LDPlayer 9/14)
+        7) Gelistirici & Bulut (Google Antigravity IDE, Antigravity Tools, Google Drive)
+        8) UZMAN BAKIM & GIZLILIK (v5): WinUtil yerel, O&O ShutUp10++, privacy.sexy, PowerToys, FanControl,
+           OpenRGB, LibreHardwareMonitor, LocalSend, BCUninstaller, UniGetUI, Hasleo Backup Free,
+           WizTree, BleachBit, ShareX, GPU-Z, NVCleanstall, qBittorrent
+        9) ARAYUZ & OYUN MODLARI (v5 — varsayilan KAPALI): Windhawk, ExplorerPatcher, Open-Shell,
+           ReShade (parmak izi kilitli, USB'ye gomulmez), DLSS Swapper, CapFrameX + PresentMon
+       10) Istegi Bagli (varsayilan KAPALI): AAF Optimus Audio (modifiye Realtek — sadece acik onayla)
+       11) Haric Tutulan: Hydra Launcher (korsan arac — hicbir zaman kurulmaz)
+
+  [6] 6_WinUtil_ve_Ince_Ayar_Merkezi_YONETICI.bat  (YENI v5)
+      WinUtil'i SHA-256 dogrulanmis yerel kopyadan acar; ONCE geri yukleme noktasi + servis .reg
+      yedegi alir, KAPANINCA degisen servis fark raporunu gosterir.
+      Ayrica O&O ShutUp10++, privacy.sexy, Sophia Script ve Ghost Superlite 'nelere basmamaliyim' rehberi.
+
+  [5] 5_Oyun_Kayitlari_Ludusavi_Yedekle_Geri_Yukle.bat
+      Format oncesi aldigin Ludusavi oyun save yedegini geri yukler.
+
+  [2] 2_Winget_Programlarini_Kur_YONETICI.bat
+      Ek temel araclar (winget_temel.json: VLC, Notepad++, HWiNFO vb.) — winget varsa calisir.
+
+  [3] 3_Ghost_Saglik_Kontrol_ve_Geri_Yukleme_Noktasi_YONETICI.bat
+      Yazici/Update/Defender/UAC/Hizli Baslat/BitLocker durum raporu + yeni geri yukleme noktasi.
+
+SON ADIM (Valorant / Vanguard):
+  BIOS'ta fTPM (AMD CPU fTPM) + Secure Boot ACIK olmali. Denetim Masasi > BitLocker'i istiyorsan
+  KENDIN ac (kurulumda otomatik acilmasi kapali geldi). Cift_Boot_Sihirbazi [4] ile uyumluluk kontrolu yap.

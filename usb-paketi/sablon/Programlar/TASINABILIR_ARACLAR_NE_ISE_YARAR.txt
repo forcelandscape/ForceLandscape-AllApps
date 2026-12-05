@@ -1,0 +1,87 @@
+﻿======================================================================
+ USB'DEN KURULUMSUZ CALISAN TASINABILIR ARACLAR — NE ISE YARARLAR?
+ Kullanim: Programlar\Tasinabilir_Araclar_Menu_YONETICI.bat'a cift tikla
+           veya Programlar\Tasinabilir\ altindaki Turkce isimli .bat'e tikla.
+ [AK] = Acik Kaynak (kaynak kodu herkese acik, denetlenebilir)
+ [U]  = Ucretsiz ama kapali kaynak (durustluk geregi ayri etiketlendi)
+ [Y]  = Donanim/sensor okumak veya disk yazmak icin Yonetici onayi ister
+ * Arac USB'de yoksa cift tikladiginda [E] dersen resmi kaynaktan iner,
+   SHA-256 veya dijital imza dogrulanmadan ASLA calistirilmaz.
+======================================================================
+
+[01] [AK][ ] LocalSend 1.19.0
+     Ne ise yarar: Telefon (Android/iPhone), Windows ve Linux arasinda internet kotasi/bulut olmadan Wi-Fi uzerinden dosya ve foto aktarir. Telefona kuracagin APK: Programlar\Telefon_Android\
+     Cift tikla  : Programlar/Tasinabilir/01_Telefonla_Kablosuz_Dosya_Aktarimi_LocalSend_ACIK_KAYNAK.bat
+
+[02] [AK][ ] KeePassXC 2.8.0
+     Ne ise yarar: Tum parolalarini ve 2FA (TOTP) dogrulama kodlarini tek ana sifreyle sifreli .kdbx kasasinda saklar. Buluta mahkum degilsin; .kdbx dosyani format oncesi yedekle!
+     Cift tikla  : Programlar/Tasinabilir/02_Sifre_ve_2FA_Kasasi_KeePassXC_ACIK_KAYNAK.bat
+
+[03] [AK][ ] Ludusavi 0.31.0
+     Ne ise yarar: Steam/Epic/GOG/emulator oyun kayitlarini (save) format oncesi yedekler, oyunlari kurduktan sonra geri yukler. Windows'taki yedeklerini Linux'ta da acabilirsin!
+     Cift tikla  : Programlar/Tasinabilir/03_Oyun_Save_Yedekle_Geri_Yukle_Ludusavi_ACIK_KAYNAK.bat
+
+[04] [AK][ ] PeaZip 11.4.0
+     Ne ise yarar: Sifirdan kurulmus Windows'ta hicbir sey kurmadan 7z/RAR/ZIP/TAR ve 200+ arsiv formatini acar, sifreli 7z olusturur.
+     Cift tikla  : Programlar/Tasinabilir/04_Arsiv_Ac_ve_Sikistir_PeaZip_ACIK_KAYNAK.bat
+
+[05] [AK][ ] Krokiet (Czkawka) 12.0.2
+     Ne ise yarar: Ayni fotograf/video/dosyanin kopyalarini, en buyuk klasorleri ve bos klasorleri cok hizli bulur; diski guvenle temizlersin (WizTree/dupeGuru'nun acik kaynak alternatifi).
+     Cift tikla  : Programlar/Tasinabilir/05_Cift_Dosya_ve_Buyuk_Klasor_Bulucu_Krokiet_ACIK_KAYNAK.bat
+
+[06] [AK][ ] RustDesk 1.5.3
+     Ne ise yarar: Bir arkadasin veya teknisyen uzaktan ekranini gorup fare/klavyeyle yardim etsin (AnyDesk/TeamViewer'in acik kaynak alternatifi). ID ve tek kullanimlik sifreyi SADECE guvendigin kisiye ver!
+     Cift tikla  : Programlar/Tasinabilir/06_Uzaktan_Masaustu_Yardim_RustDesk_ACIK_KAYNAK.bat
+
+[07] [AK][Y] FanControl V287
+     Ne ise yarar: MSI Center kurmadan MSI B550 anakart fanlarini ve GPU fanini sicakliga gore sessiz/serin egrilerle yonetir. Ilk acilista 'Assisted Setup' ile fanlari tanimlat.
+     Cift tikla  : Programlar/Tasinabilir/07_Kasa_ve_CPU_Fan_Hizi_Ayari_FanControl_ACIK_KAYNAK.bat
+
+[08] [AK][Y] LibreHardwareMonitor 0.9.6
+     Ne ise yarar: Islemci, ekran karti, anakart ve NVMe sicaklik/voltaj/fan degerlerini reklamsiz ve kurulumsuz canli izler. Yeni Windows'ta .NET 4.8 ile hemen acilir.
+     Cift tikla  : Programlar/Tasinabilir/08_Sicaklik_Voltaj_Fan_Izleme_LibreHardwareMonitor_ACIK_KAYNAK.bat
+
+[09] [AK][Y] OpenRGB 1.1
+     Ne ise yarar: MSI Mystic Light, ASUS Aura, SignalRGB gibi ayri programlar yerine anakart/RAM/GPU RGB'yi tek ekrandan kapatir veya renklendirir. Ayni anda baska RGB yazilimi acik olmasin!
+     Cift tikla  : Programlar/Tasinabilir/09_RGB_Isik_Kontrol_Tum_Markalar_OpenRGB_ACIK_KAYNAK.bat
+
+[10] [AK][Y] CrystalDiskInfo 9.9.5
+     Ne ise yarar: SSD/NVMe/HDD'nin SMART saglik yuzdesini, kalan omrunu, sicakligini ve toplam yazilan verisini gosterir; disk bozulmadan haber verir.
+     Cift tikla  : Programlar/Tasinabilir/10_SSD_NVMe_Disk_Sagligi_CrystalDiskInfo_ACIK_KAYNAK.bat
+
+[11] [AK][ ] Notepad++ 8.9.9.1
+     Ne ise yarar: Windows Not Defteri yerine sekmeli, kod renklendirmeli, buyuk log/ini/json dosyalarini hizli acan editor.
+     Cift tikla  : Programlar/Tasinabilir/11_Gelismis_Metin_Kod_Editoru_NotepadPP_ACIK_KAYNAK.bat
+
+[12] [AK][ ] BleachBit 6.0.6
+     Ne ise yarar: CCleaner'in acik kaynak alternatifi; tarayici onbellegi, gecici dosyalar ve cop kutusunu temizler. Oturumlarin kapanmasini istemiyorsan 'Parolalar/Cerezler' kutusunu isaretleme!
+     Cift tikla  : Programlar/Tasinabilir/12_Gecici_Dosya_ve_Onbellek_Temizleyici_BleachBit_ACIK_KAYNAK.bat
+
+[13] [AK][Y] Rufus 4.16 Portable
+     Ne ise yarar: Baska bir flash diske tek ISO yazman gerekirse kullanilir. DIKKAT: Sectigin hedef USB'yi TAMAMEN SILer! Kendi Ventoy diskini asla hedef secme!
+     Cift tikla  : Programlar/Tasinabilir/13_Baska_USBye_ISO_Yazdirma_Rufus_ACIK_KAYNAK.bat
+
+[14] [U ][ ] Everything 1.4.1
+     Ne ise yarar: Yazdigin anda tum disklerdeki dosya ve klasor adlarini bulur; Windows aramasindan yuzlerce kat hizlidir. (Acik kaynak degildir; kisisel kullanim ucretsizdir.)
+     Cift tikla  : Programlar/Tasinabilir/14_Aninda_Dosya_Arama_Everything_UCRETSIZ.bat
+
+[15] [U ][Y] HWiNFO 8.60 Portable
+     Ne ise yarar: Anakart VRM, RAM, GPU hotspot gibi en derin sensor ve donanim raporunu verir ('Sensors-only' ile ac). (Acik kaynak degildir; kisisel kullanim ucretsizdir.)
+     Cift tikla  : Programlar/Tasinabilir/15_Detayli_Donanim_ve_Sensor_Raporu_HWiNFO_UCRETSIZ.bat
+
+[16] [U ][ ] TechPowerUp GPU-Z 2.72.0
+     Ne ise yarar: Ekran kartinin gercek GPU/BIOS/bellek markasini dogrular; '?' Render Test butonuyla PCIe x16 hattinin yukte x16 calistigini kontrol eder.
+     Cift tikla  : Programlar/Tasinabilir/16_Ekran_Karti_Dogrulama_ve_PCIe_Test_GPU_Z_UCRETSIZ.bat
+
+[17] [U ][Y] O&O ShutUp10++ 3.7.1143
+     Ne ise yarar: Windows telemetri/reklam izleyici ayarlarini geri alinabilir onerilerle kapatir. Once 'Actions > Create a system restore point' de!
+     Cift tikla  : Programlar/Tasinabilir/17_Windows_Gizlilik_Telemetri_OO_ShutUp10_UCRETSIZ.bat
+
+[18] [AK][Y] WinUtil 26.11.13 Guvenli Merkez
+     Ne ise yarar: Chris Titus Tech WinUtil'i USB'deki SHA-256 dogrulanmis kopyadan acar; ONCE geri yukleme noktasi + servis/registry yedegi alir, tek tikla geri alma sunar.
+     Cift tikla  : Programlar/Tasinabilir/18_WinUtil_Guvenli_Ince_Ayar_Merkezi_Yedekli_ACIK_KAYNAK.bat
+
+TELEFON (Android):
+  Programlar\Telefon_Android\LocalSend-1.19.0-android-arm64v8.apk
+  -> Telefonuna USB kablosuyla kopyalayip kur; PC ve Linux'la kablosuz dosya aktar.
+  -> Guvenlik: APK SHA-256'si v5_manifest.json'da sabittir; bilinmeyen APK kurma.

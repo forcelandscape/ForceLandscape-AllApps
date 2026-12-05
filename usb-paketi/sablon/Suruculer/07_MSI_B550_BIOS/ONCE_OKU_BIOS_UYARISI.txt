@@ -1,0 +1,10 @@
+﻿MSI B550 GAMING GEN3 (MS-7B86) RESMI BIOS PAKETI — COK DIKKATLI OKU!
+Dosya : 7B86vPB4.zip (2026-08-21 kararli surum, PS/2 S3 uyanma duzeltmesi)
+SHA-256: a8e755911b631d4956ed000b676bc0f6f494f2d739a2b172c19c9d1c0a819f19 (MSI resmi sitesinden alinmistir)
+
+KURALLAR:
+1) SADECE anakartin gercekten 'B550 GAMING GEN3 (MS-7B86)' ise kullan. B550-A PRO / B550M / PRO B550-P GEN3 vb. DEGILDIR!
+2) Sistem sorunsuz calisiyorsa BIOS guncellemek ZORUNLU degildir.
+3) Guncellemeden ONCE mutlaka Yedekler\Acilis_BitLocker_Registry_Yedekle_YONETICI.bat calistir (BitLocker anahtari!).
+4) ZIP'i FAT32 USB'ye cikar, BIOS'a girip M-FLASH ile yap. Windows veya WinPE icinden ASLA flash etme.
+5) Guncelleme sirasinda elektrik kesilmemeli; BitLocker aciksa once duraklat.

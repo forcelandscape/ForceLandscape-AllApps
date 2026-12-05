@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Ventoy Kalıcı Bellek (Persistence) Oluşturucu
+Name[tr]=Ventoy Kalıcı Bellek (Persistence) Oluşturucu
+Comment=Canlı Linux oturumundaki değişikliklerini USB'de kalıcı saklar (autosel=0 güvenli)
+Comment[tr]=Canlı Linux oturumundaki değişikliklerini USB'de kalıcı saklar (autosel=0 güvenli)
+Exec=bash -c 'p="$(echo "$1" | sed "s|^file://||")"; exec bash "$(dirname "$p")/Ventoy_Kalici_Bellek_Olustur.sh"' _ %k
+Icon=media-flash
+Terminal=true
+Categories=System;Utility;

@@ -1,0 +1,28 @@
+﻿Snappy Driver Installer Origin (SDIO)  (06_SDIO_Offline)
+=========================================================
+
+Cevrimdisi/dev surucu eslestirme motoru ve yedekleme araci.
+
+NOTLAR:
+ - SDIO uygulamasi tek basina surucu ICERMEZ; paketleri kendi indirir
+ - tum paketler ~77 GB: sadece Network (LAN/Wi-Fi) ile basla
+ - isletim sistemi XP'den 11'e kadar desteklenir
+
+KESIF (bu kategori hangi aygitlar icin): Kalan '!' aygitin HWID'sini SDIO'ya ver (son care)
+KAPSAM: Uygulama + resmi torrent + changelog. SDIO'nun kendi paket havuzu (~77 GB) bu katalogun disindadir; 06 klasorunde calisir.
+
+KAYITLAR (3 adet):
+ - [SAYFA] Snappy Driver Installer Origin (SDIO) v2.0.8  [Glenn Delahoy]
+        https://www.glenn.delahoy.com/snappy-driver-installer-origin/
+ - [SAYFA] SDIO tum surucu paketleri (torrent/magnet, ~77 GB)  [Glenn Delahoy]
+        https://www.glenn.delahoy.com/downloads/sdio/SDIO_Update.torrent
+ - [SAYFA] SDIO surucu paketleri resmi webseed/changelog  [Glenn Delahoy]
+        https://www.glenn.delahoy.com/downloads/sdio/changelog.txt
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

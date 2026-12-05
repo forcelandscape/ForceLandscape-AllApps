@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=KeePassXC — Şifre ve 2FA Kasası
+Name[tr]=KeePassXC — Şifre ve 2FA Kasası
+Comment=Tüm parolalarını ve 2FA kodlarını şifreli .kdbx kasasında çevrimdışı saklar; Windows'taki kasanı doğrudan açar.
+Comment[tr]=Tüm parolalarını ve 2FA kodlarını şifreli .kdbx kasasında çevrimdışı saklar; Windows'taki kasanı doğrudan açar.
+Exec=bash -c 'p="$(echo "$1" | sed "s|^file://||")"; exec bash "$(dirname "$p")/02_Sifre_ve_2FA_Kasasi_KeePassXC_ACIK_KAYNAK.sh"' _ %k
+Icon=dialog-password
+Terminal=false
+Categories=Utility;
+Keywords=yedek;usb;arac;portable;

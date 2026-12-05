@@ -1,0 +1,70 @@
+﻿HAZIR USB PAKETI v5.1 -> v6.0 SURUCU EKOSISTEMI - NE DEGISTI (05.12.2026)
+=======================================================================
+
+EN ONEMLI: Surucu isi 23-24 kategoriye yayildi, ama en onemlisi "yalan soylememe"
+kurali motorun icine gomuldu. Asagidaki her madde bir HATA duzeltmesidir.
+
+1) SURUCU KATALOGU: 23 -> 24 kategori, 238 -> 254 kayit, 29 -> 30 kapsam sinifi
+   - YENI: 23_Oyun_Program_Gereksinimleri (16 kayit)
+     DirectX June 2010, VC++ 2005-2022 (x86+x64), .NET 3.5/4.8/8/9, Vulkan,
+     OpenAL, PhysX, Java (Temurin), WebView2, XNA, Media Feature Pack,
+     Gaming Services, Steam, EasyAntiCheat, NetFx3.
+     Sebep: "oyun acilmiyor / dll eksik" hatalarinin %90'i surucu degil RUNTIME.
+   - Her kategoriye "kesif" (bu kategori hangi aygit icin) alani eklendi.
+
+2) CRITICAL FIX - SAYFA KAYITLARI ARTIK DOSYA INDIRMIYOR
+   Eski motor 210 "page" kaydinda ureticinin HTML sayfasini "surucu" diye
+   indirip kaydediyordu. Artik:
+     page   -> tarayici acilir, surumu sen secersin
+     [7]    -> indirdigin dosyayi secip SHA-256 + Authenticode ile kaydeder
+     HTML avi -> dosya .REDDEDILDI_HTML olarak ayrilir, calistirilmaz
+     Klasor listesi (ornek: download.virtualbox.org) -> indirilmez, sayfa acilir
+
+3) CRITICAL FIX - MENU HER KAYIT ACILISINDA COKUYORDU
+   `return [pscustomobject]@{ $x = ... }` kalibi PowerShell'de DERLENMEZ.
+   Duzeltildi. Bu hata pslex'in (tirnak denetleyici) gordugu bir sey degildi;
+   bu yuzden araclar/pslint.py (semantik denetleyici) yazildi.
+
+4) CRITICAL FIX - 9 "yerel" kaydin hicbiri calismiyordu
+   Artik her biri gercek bir is yapiyor:
+     hwid-kopyala, tpm-durum, wu-surucu-tara, ag-teshis, netfx3-ac,
+     gaming-services-onar, surucu-depo-temizle, geri-yukleme-noktasi,
+     bekleyen-islemler, linux-firmware-yukle, oem-asistan, msi-b550-indirici
+
+5) CRITICAL FIX - KAPSAM DOGRULAYICI USB'de katalog bulamiyordu
+   Artik hem <paket>\sablon\Suruculer\suruculer.json hem <USB>\Suruculer\
+   suruculer.json yolunu deniyor. SURUCU_KAPSAM_TESTI.bat USB'de calisir.
+
+6) AKILLI KURULUM gercekten akilli
+   Once 11 sabit id vardi. Artik 30 kapsam matrisine ve Test-KategoriGerekli'ye
+   dayaniyor: MSI B550 BIOS / el konsolu / Boot Camp / ARM / sanal makine
+   kategorileri bu makinede yoksa plana GIRMIYOR. Sonunda yapilan/atlanan/
+   basarisiz sayisi + kalan "!" aygit sayisi yaziliyor.
+
+7) MENU: her kategori icin GERCEK durum
+   [HAZIR] / [KISMI] / [BOS] / [SAYFA] / [-] (bu makinede gerekmiyor)
+   Kayit listesinde tip sutunu: indir / github / sayfa / yerel
+   Yalan ipucu kaldirildi: "I=indir K=kur D=durum" yaziyordu ama kodda yoktu.
+
+8) DENETIM HATTI (yeni): bash araclar/denetle.sh
+   1) pslex   : tirnak/here-string/parantez
+   2) pslint  : P1 hashtable atamasi, P2 bos kosul, P3 $Matches, P7 -not -op,
+                P9 katalog yerel eyleminin motorda karsiligi, P10 menu tusu
+   3) katalog : sema, 24 kategori, 30 sinif, tekrar id, https, bos alan
+   4) kodlama : ps1 BOM, bat CRLF, sh LF+0755
+   Hepsi temiz olmadan zip uretilmedi.
+
+9) 2_Klasor_Kur.ps1 artik 24 kategori klasorunu de aciyor (once 00-06).
+   Her kategoriye OKU_NE_VAR_BURADA.txt: kesif kurali + kapsam notu + kayit listesi.
+
+10) Ana menuye [S] SURUCU EKOSISTEMI girisi eklendi (yedek alinarak).
+    AG_SURUCU_EKOSISTEMI_EKLE.bat -UsbDrive G  : mevcut USB'ye SILMEDEN ekler.
+
+DURUST SINIRLAR (degismedi, simdi daha net yazili):
+ - 254 kaydin 226'si ureticinin SURUM SECME SAYFASIDIR; otomatik indirilemez.
+   Otomatik indirilebilen: 15 (3 dogrudan + 12 GitHub). 13'u yerel arac.
+ - Kapali OEM suruculeri (dokunmatik/parmak izi/guc) marka sayfasindan gelir.
+ - Surucu dosyalari telif+boyut nedeniyle pakete gomulmez; katalog adres+dogrulama.
+ - Windows'ta PowerShell calistirilamadigi icin bu paket RUNTIME'da test edilmedi.
+   Sozdizimi/semantik/katalog denetimleri temiz; ilk calistirmada hata olursa
+   Suruculer\_Loglar\ altindaki log ile bildir.

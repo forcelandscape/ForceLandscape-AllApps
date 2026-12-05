@@ -1,0 +1,44 @@
+﻿Tasinabilir El Konsollari  (09_Tasinabilir_El_Konsollari)
+==========================================================
+
+Steam Deck, ROG Ally, Legion Go, MSI Claw, Ayaneo, GPD, OneXPlayer.
+
+NOTLAR:
+ - bu cihazlar Windows'ta bazi aygitlari tanimaz; uretici ozel paket sart
+ - Steam Deck'te Wi-Fi/BT/SD okuyucu/ses ayri ayri kurulur
+ - ROG Ally ve Legion Go'da Armoury Crate / Legion Space suruculeri de gerekir
+
+KESIF (bu kategori hangi aygitlar icin): Win32_ComputerSystem.Model icinde Steam Deck / ROG Ally / Legion Go / Claw / AYANEO / GPD / ONEXPLAYER
+KAPSAM: Steam Deck (LCD+OLED+Steam Machine), ROG Ally/Xbox Ally, Legion Go/Go S, Claw, Ayaneo, GPD, OneXPlayer + Handheld Companion.
+
+KAYITLAR (11 adet):
+ - [SAYFA] Steam Deck / Steam Machine - Windows Suruculeri (Valve resmi)  [Valve]
+        https://help.steampowered.com/en/faqs/view/6121-ECCD-D643-BAA8
+ - [SAYFA] Steam Deck surucu deposu (dogrudan dosyalar)  [Valve]
+        https://steamdeck-packages.steamos.cloud/misc/windows/drivers/
+ - [SAYFA] ASUS ROG Ally / Ally X - Suruculer ve Armoury Crate  [ASUS]
+        https://www.asus.com/us/supportonly/rog%20ally%20(2023)/helpdesk_download/
+ - [SAYFA] ASUS ROG Xbox Ally / Xbox Ally X (2025)  [ASUS]
+        https://www.asus.com/us/supportonly/rog%20xbox%20ally%20(2025)/helpdesk_download/
+ - [SAYFA] Lenovo Legion Go / Go S - Suruculer  [Lenovo]
+        https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/legion-series/legion-go-8apu1/downloads
+ - [SAYFA] Lenovo Legion Go S / SteamOS surumlu modeller  [Lenovo]
+        https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/legion-series/legion-go-s/downloads
+ - [SAYFA] MSI Claw / Claw 8 AI+ Suruculeri  [MSI]
+        https://www.msi.com/Handheld/Claw-A1M/support
+ - [SAYFA] Ayaneo el konsollari (Air/Next/2/Kun) suruculeri  [Ayaneo]
+        https://www.ayaneo.com/support
+ - [SAYFA] GPD (Win Max/Win 4/Win Mini/Pocket) suruculeri  [GPD]
+        https://www.gpd.hk/download
+ - [SAYFA] OneXPlayer (OneXFly/X1/F1) suruculeri  [One-Netbook]
+        https://www.onexplayer.com/pages/download
+ - [SAYFA] El konsolu ortak araclar (Handheld Companion)  [Handheld Companion]
+        https://github.com/Valkirie/HandheldCompanion
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

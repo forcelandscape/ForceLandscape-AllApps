@@ -1,0 +1,4 @@
+Windows tarafinda AG_Eksiksiz_Tamamla veya Linux'ta cift tiklayinca onay verdiginde
+SHA-256 dogrulamali AppImage/tar.gz/zip paketleri bu klasore iner.
+Dosyalar dogrudan exFAT uzerinden degil, ilk calistirmada SHA-256 kontrolunden sonra
+~/.cache/usb-tasinabilir altina acilip oradan calistirilir (libfuse2 ve noexec sorunu olmaz!).

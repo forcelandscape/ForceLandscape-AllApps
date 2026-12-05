@@ -1,0 +1,60 @@
+﻿Yazici / Tarayici  (14_Yazici_Tarayici)
+========================================
+
+Ev ve ofis yazicilari, barkod/etiket, fis yazicilari, 3D yazicilar.
+
+NOTLAR:
+ - Windows yazici sinif surucusu cogu zaman yeterlidir
+ - ag yazicisinda once IP sabitle, sonra surucu kur
+ - etiket/fis yazicilarinda uretici araci (Zebra Setup Utilities vb.) gerekir
+
+KESIF (bu kategori hangi aygitlar icin): USB sinif 0x07 veya TCP 9100/631; WIA servisi
+KAPSAM: 16 marka + POS/etiket + 3D yazici (CH340/CP210x/FTDI/Prolific).
+
+KAYITLAR (19 adet):
+ - [SAYFA] HP yazici/tarayici suruculeri (HP Smart)  [HP]
+        https://support.hp.com/us-en/drivers/printers
+ - [SAYFA] Canon yazici suruculeri (PIXMA/Maxify/i-SENSYS)  [Canon]
+        https://www.canon.com.tr/support/
+ - [SAYFA] Epson yazici suruculeri (EcoTank/WorkForce/L series)  [Epson]
+        https://epson.com.tr/Support
+ - [SAYFA] Brother yazici suruculeri (HL/DCP/MFC)  [Brother]
+        https://support.brother.com/
+ - [SAYFA] Samsung yazici suruculeri (HP'ye devredildi)  [HP (Samsung)]
+        https://support.hp.com/us-en/drivers/printers
+ - [SAYFA] Lexmark yazici suruculeri  [Lexmark]
+        https://support.lexmark.com/
+ - [SAYFA] Xerox yazici suruculeri  [Xerox]
+        https://www.support.xerox.com/
+ - [SAYFA] Kyocera yazici suruculeri  [Kyocera]
+        https://www.kyoceradocumentsolutions.com/support/
+ - [SAYFA] Ricoh yazici/tarayici suruculeri  [Ricoh]
+        https://www.ricoh.com.tr/support
+ - [SAYFA] Zebra barkod/etiket yazicilari (Setup Utilities)  [Zebra]
+        https://www.zebra.com/us/en/support-downloads/printer-software/printer-utilities.html
+ - [SAYFA] Godex etiket yazicilari  [Godex]
+        https://www.godexprinters.com/download/
+ - [SAYFA] Bixolon fis/etiket yazicilari  [Bixolon]
+        https://www.bixolon.com/
+ - [SAYFA] Epson TM (POS fis) yazicilari  [Epson]
+        https://epson.com.tr/Support
+ - [SAYFA] DYMO LabelWriter etiket yazicilari  [DYMO]
+        https://www.dymo.com/support
+ - [SAYFA] Brother P-touch etiket yazicilari  [Brother]
+        https://support.brother.com/
+ - [SAYFA] 3D yazici (Marlin/Klipper) USB suruculeri  [Topluluk]
+        https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers
+ - [SAYFA] WCH CH340/CH341 USB-Serial surucusu  [WCH]
+        https://www.wch-ic.com/downloads/CH341SER_EXE.html
+ - [SAYFA] FTDI USB-Serial (FT232/VCP) surucusu  [FTDI]
+        https://ftdichip.com/drivers/vcp-drivers/
+ - [SAYFA] Prolific PL2303 USB-Serial surucusu  [Prolific]
+        https://www.prolific.com.tw/US/ShowProduct.aspx?p_id=225&pcid=41
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

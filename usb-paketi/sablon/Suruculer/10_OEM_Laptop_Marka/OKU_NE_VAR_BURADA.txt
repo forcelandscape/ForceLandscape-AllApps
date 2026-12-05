@@ -1,0 +1,64 @@
+﻿Marka Laptop / Hazir Sistem  (10_OEM_Laptop_Marka)
+===================================================
+
+Lenovo, HP, Dell, ASUS, Acer, MSI, Samsung, LG, Monster, Casper, Surface...
+
+NOTLAR:
+ - en dogru surucu HER ZAMAN model sayfasindadir
+ - model numarasini bilmiyorsan 6_Donanim_Envanteri.bat ciktisina bak
+ - marka araclari (Vantage, Support Assistant, Command Update) toplu gunceller
+
+KESIF (bu kategori hangi aygitlar icin): Win32_ComputerSystem.Manufacturer (Lenovo/HP/Dell/ASUSTeK/Acer/MSI/Samsung/LG/HUAWEI/Monster/Casper)
+KAPSAM: 21 marka/hub + Clevo/Surface/System76. Model bazli eslesme ZORUNLU; 19_ (HWID) ile desteklenir.
+
+KAYITLAR (21 adet):
+ - [SAYFA] Lenovo (ThinkPad/IdeaPad/Legion/Yoga) suruculeri  [Lenovo]
+        https://pcsupport.lenovo.com/tr/tr/
+ - [SAYFA] HP (EliteBook/ProBook/Pavilion/Omen) suruculeri  [HP]
+        https://support.hp.com/tr-tr/drivers
+ - [SAYFA] Dell (Latitude/XPS/Inspiron/Alienware) suruculeri  [Dell]
+        https://www.dell.com/support/home/tr-tr?app=drivers
+ - [SAYFA] ASUS (Vivobook/ZenBook/ROG/TUF) suruculeri  [ASUS]
+        https://www.asus.com/tr/support/download-center/
+ - [SAYFA] Acer (Aspire/Swift/Nitro/Predator) suruculeri  [Acer]
+        https://www.acer.com/tr-tr/support/drivers-and-manuals
+ - [SAYFA] MSI (Katana/GF/GS/Raider/Prestige) suruculeri  [MSI]
+        https://www.msi.com/support/download
+ - [SAYFA] Gigabyte / AORUS anakart ve laptop suruculeri  [Gigabyte]
+        https://www.gigabyte.com/tr/Support
+ - [SAYFA] ASRock anakart suruculeri  [ASRock]
+        https://www.asrock.com/support/index.tr.asp
+ - [SAYFA] Biostar anakart suruculeri  [Biostar]
+        https://www.biostar.com.tw/app/en/support/index.php
+ - [SAYFA] Samsung (Galaxy Book/Odyssey/Notebook) suruculeri  [Samsung]
+        https://www.samsung.com/tr/support/
+ - [SAYFA] LG (Gram/Ultra) suruculeri  [LG]
+        https://www.lg.com/tr/destek/
+ - [SAYFA] Huawei MateBook suruculeri  [Huawei]
+        https://consumer.huawei.com/tr/support/
+ - [SAYFA] Xiaomi Mi Notebook / RedmiBook suruculeri  [Xiaomi]
+        https://www.mi.com/global/service/support/
+ - [SAYFA] Monster Notebook (Turkiye) suruculeri  [Monster]
+        https://www.monsternotebook.com.tr/destek/
+ - [SAYFA] Casper (Excalibur/Nirvana) suruculeri  [Casper]
+        https://www.casper.com.tr/destek
+ - [SAYFA] Fujitsu LifeBook suruculeri  [Fujitsu]
+        https://support.ts.fujitsu.com/IndexDownload.asp
+ - [SAYFA] Toshiba / Dynabook laptop suruculeri  [Dynabook]
+        https://www.dynabook.com/support/
+ - [SAYFA] Sony VAIO (eski) suruculeri  [Sony]
+        https://www.sony.com/electronics/support
+ - [SAYFA] Clevo / Tongfang (beyaz etiket) laptop suruculeri  [Clevo]
+        https://www.clevo.com.tw/clevo_down.asp
+ - [SAYFA] Microsoft Surface suruculeri ve firmware  [Microsoft]
+        https://support.microsoft.com/en-us/surface/download-drivers-and-firmware-for-surface-1892bb50-2f4d-4b4b-8e8a-59c5b2c3e5e3
+ - [SAYFA] System76 laptop suruculeri  [System76]
+        https://support.system76.com/
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

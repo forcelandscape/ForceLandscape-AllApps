@@ -1,0 +1,45 @@
+﻿ÇİFT BOOT (DUAL-BOOT) SIFIR SORUN REHBERİ — v4
+============================================================
+Tek komut: Cift_Boot_Sihirbazi_YONETICI.bat  (Yönetici olarak otomatik açılır)
+
+ALTIN KURALLAR
+1) AYNI KİP: Windows 10, Windows 11 ve Linux'un tamamı UEFI + GPT olmalı.
+   Biri Legacy/MBR, diğeri UEFI/GPT olursa açılış menüsü ikisini birlikte gösteremez.
+2) SIRA (Win10 + Win11): Önce Windows 10'u, sonra Windows 11'i kur.
+   Windows 11'in boot dosyaları daha yeni olduğu için Windows 10'u sorunsuz tanır.
+   Tersini yaparsan da sihirbazdaki [3] seçeneği bcdboot /addlast ile eksik girişi bozmadan ekler.
+3) SIRA (Windows + Linux): Önce Windows, sonra Linux. Linux (GRUB/shim) EFI bölümüne kendi girişini ekler.
+4) HİÇBİR ZAMAN Windows kurulum ekranında mevcut EFI (Sistem, 100-260 MB FAT32) bölümünü silme/biçimlendirme!
+   Sadece sihirbazın açtığı "Ayrılmamış Alan" satırını seçip İleri de.
+
+ADIM ADIM
+A) KURULMADAN ÖNCE (mevcut Windows içinden):
+   - Sihirbaz [2]: Önce salt-okunur rapor al (UEFI/GPT, BitLocker, TPM, kucultme sınırı).
+   - Tercihen Ventoy -> [7] Rescuezilla ile mevcut C: bölümünün imajını USB'ye al.
+   - Sihirbaz [1]: Hangi bölümden (C: veya D:) kaç GB kesileceğini seç.
+       * Linux Mint / Ubuntu için: 100 GB önerilir (en az 60 GB).
+       * İkinci Windows için: 150 GB önerilir (NVIDIA + Riot + Steam + LDPlayer yer kaplar).
+     Betik: NTFS taraması (chkdsk /scan) yapar, BitLocker açıksa kurtarma anahtarını USB\Yedekler'e kaydedip
+     korumayı geçici askıya alır, Hızlı Başlat'ı kapatır, BCD'yi yedekler ve alanı AYRILMAMIS bırakır.
+     Bölüm silmez, formatlamaz, Linux bölümü oluşturmaz.
+
+B) KURULUM SIRASINDA:
+   - İkinci Windows: Ventoy -> [2] Ghost Win11 veya [4] Resmi Win11 -> Özel Kurulum -> "Ayrılmamış Alan" -> İleri.
+   - Linux: Ventoy -> [6] Linux Mint -> Manuel (Something else) -> Boş alanı seç -> Ext4, bağlama noktası "/" oluştur.
+     EFI bölümünü biçimlendirme. Mint 22 takas için otomatik swapfile kullanır (ayrı swap bölümü şart değil).
+
+C) KURULUMDAN SONRA (yeni veya ana Windows içinden):
+   - Sihirbaz [3]:
+       * Linux varsa: RealTimeIsUniversal=1 (saat 3 saat kaymaz) — iki Windows'ta da birer kez çalıştır.
+       * Hızlı Başlat kapatılır (HiberbootEnabled=0).
+       * bcdedit displaybootmenu yes + timeout 15 sn (her açılışta hangi sistemi istediğini seçersin).
+       * Diğer Windows bölümü menüde yoksa bcdboot /addlast ile güvenle eklenir.
+   - GRUB menüsünde Windows görünmüyorsa (Mint 22 / Ubuntu 24.04+ os-prober kapalı gelir):
+       echo 'GRUB_DISABLE_OS_PROBER=false' | sudo tee -a /etc/default/grub && sudo update-grub
+   - Linux hiç görünmüyorsa: MSI BIOS F11 -> 'ubuntu' seç veya Ventoy -> [10] Super Grub2 Disk.
+
+D) GHOST WIN11 + VALORANT / XBOX / YAZICI (Sihirbaz [4]):
+   - Valorant (Vanguard) Win11'de TPM 2.0 (AMD fTPM) + Secure Boot AÇIK ister!
+     USB'den kurarken takılırsa Secure Boot'u geçici kapatabilirsin; kurulum bitince BIOS'tan geri aç.
+   - Ghost Superlite'ta UAC (EnableLUA=1) açık kalmalı; Xbox/Store için Admin Filter + WebView2 gerekir.
+   - LDPlayer 9/14 için BIOS'ta SVM Mode = Enabled olmalı.

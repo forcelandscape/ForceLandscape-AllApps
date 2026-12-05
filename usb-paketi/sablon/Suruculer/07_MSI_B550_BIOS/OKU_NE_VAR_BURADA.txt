@@ -1,0 +1,27 @@
+﻿MSI B550 BIOS (bu kasa icin)  (07_MSI_B550_BIOS)
+=================================================
+
+MS-7B86 BIOS, M-FLASH kilavuzu, yonga seti notlari.
+
+NOTLAR:
+ - SADECE anakart gercekten MS-7B86 ise kullan
+ - once BitLocker kurtarma anahtarini yedekle
+
+KESIF (bu kategori hangi aygitlar icin): Win32_BaseBoard.Product = 'B550 GAMING GEN3' veya 'MS-7B86'
+KAPSAM: Bu kasa icin BIOS + M-FLASH + MSI genel merkez. Baska anakart icin 21_ kullanilir.
+
+KAYITLAR (3 adet):
+ - [SAYFA] MSI B550 GAMING GEN3 (MS-7B86) BIOS + suruculer  [MSI]
+        https://www.msi.com/Motherboard/B550-GAMING-GEN3/support
+ - [SAYFA] MSI M-FLASH BIOS guncelleme kilavuzu (PDF)  [MSI]
+        https://storage-asset.msi.com/files/pdf/How_to_flash_the_BIOS.pdf
+ - [SAYFA] MSI tum anakart/laptop surucu merkezi  [MSI]
+        https://www.msi.com/support/download
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

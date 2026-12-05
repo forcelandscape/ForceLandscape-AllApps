@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=LocalSend — Telefon ↔ Bilgisayar Dosya Aktarımı
+Name[tr]=LocalSend — Telefon ↔ Bilgisayar Dosya Aktarımı
+Comment=Aynı Wi-Fi'da telefon, Windows ve Linux arasında internetsiz/kotasız dosya aktarır.
+Comment[tr]=Aynı Wi-Fi'da telefon, Windows ve Linux arasında internetsiz/kotasız dosya aktarır.
+Exec=bash -c 'p="$(echo "$1" | sed "s|^file://||")"; exec bash "$(dirname "$p")/01_Telefonla_Kablosuz_Dosya_Aktarimi_LocalSend_ACIK_KAYNAK.sh"' _ %k
+Icon=network-bluetooth
+Terminal=false
+Categories=Utility;
+Keywords=yedek;usb;arac;portable;

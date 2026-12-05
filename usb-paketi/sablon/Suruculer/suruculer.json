@@ -1,0 +1,6032 @@
+{
+  "schema": "surucu-ekosistemi/v1",
+  "surum": "6.0",
+  "dogrulama_tarihi": "2026-12-05",
+  "kapsam": {
+    "isletim_sistemleri": [
+      "Windows 7",
+      "Windows 8.1",
+      "Windows 10",
+      "Windows 11",
+      "Windows Server 2016+",
+      "Linux",
+      "Windows on ARM"
+    ],
+    "uretim_yillari": "2006-2026 (17_Eski_Donanim bolumune bakin)",
+    "mimariler": [
+      "x86",
+      "x64",
+      "arm64"
+    ],
+    "kanallar": [
+      "kablo/PCIe",
+      "USB",
+      "Bluetooth",
+      "Thunderbolt/USB4",
+      "Ag (NAS/VM)"
+    ]
+  },
+  "kurallar": [
+    "Her surucu kurulumundan ONCE geri yukleme noktasi alinir (22_/geri-yukleme-noktasi).",
+    "Dosya indirilir, SHA-256 verildiyse dogrulanir; EXE/MSI ise Authenticode imzasi kontrol edilir.",
+    "Imza gecersizse KURULMAZ; '.REDDEDILDI' olarak saklanir.",
+    "Suruculer pnputil /add-driver ... /install ile kurulur; INF olmayan kurucular kendi sessiz parametreleriyle calisir.",
+    "Kurulumdan sonra Aygit Yoneticisi'nde kalan '!' aygitlar raporlanir; 'basarili' yalnizca aygit gercekten calisiyorsa yazilir.",
+    "Kaynaklar YALNIZCA uretici resmi siteleri / resmi GitHub depolaridir; ayna siteler listelenmez."
+  ],
+  "kategoriler": [
+    {
+      "id": "00_Bu_PC_Yedek",
+      "ad": "Bu PC'nin Kendi Yedegi",
+      "aciklama": "Format atmadan ONCE bu bilgisayardan cikarilmis INF/CAT/SYS paketleri.",
+      "notlar": [
+        "once 3_Bu_PC_Suruculerini_Yedekle_YONETICI.bat calistir",
+        "buradaki her sey ayni makineyi geri kurmak icin en guvenli kaynaktir",
+        "baska bir PC'ye kurmayi deneME: imzali olsa da donanima ait olmayan INF zararsizdir ama ise yaramaz"
+      ],
+      "kapsam_notu": "Bu klasor kayit degil cikti tutar: pnputil /export-driver sonucu INF/CAT/SYS. Ayni makineyi geri kurmak icin en guvenli kaynaktir.",
+      "kesif": "Her makine: format oncesi pnputil /export-driver ile bu PC'nin kendi 3. parti surucu yedegi (en guvenli kaynak)"
+    },
+    {
+      "id": "01_Chipset",
+      "ad": "Yonga Seti (Chipset)",
+      "aciklama": "Anakart yonga seti, Management Engine, Serial IO, PSP, termal cerceve.",
+      "notlar": [
+        "chipset suruculeri ekran karti/ag surucusu DEGILDIR; once bunlar kurulur",
+        "Intel: INF paketi + ME + Serial IO + DSA sirasi",
+        "AMD: yonga seti paketi (B450/B550/A520/X570 ve AM5 B650/X670/A620)"
+      ],
+      "kapsam_notu": "Intel (INF+ME+SerialIO) ve AMD (AM4/AM5/TRX) eksiksiz. OEM'e ozel chipset bilesenleri 10_ kategorisindedir.",
+      "kesif": "PCI VEN_1022/8086 sinif 0x0600 (ISA koprusu) veya ACPI PNP0A08; Intel ME: PCI VEN_8086 sinif 0x0780; SerialIO: PCI VEN_8086 sinif 0x0C80"
+    },
+    {
+      "id": "02_LAN_WiFi",
+      "ad": "Kablolu/Kablosuz Ag (LAN / Wi-Fi / Bluetooth)",
+      "aciklama": "Ethernet, Wi-Fi, Bluetooth, USB modem/4G-5G modulleri.",
+      "notlar": [
+        "cevrimdisi kurulumda EN KRITIK kategori: interneti bu actirir",
+        "Realtek/Intel/MediaTek en yaygin uc ureticidir",
+        "Broadcom ve bazi Qualcomm kartlar icin surucu OEM'e ozeldir (Windows Update Catalog'a bak)"
+      ],
+      "kapsam_notu": "Yaygin 5 uretici + modem/tethering acil planlari var. Broadcom/Qualcomm eski kartlar icin surucu OEM'de; 19_ (Catalog) ile kapanir.",
+      "kesif": "PCI sinif 0x0200 (Ethernet) / 0x0280 (Wi-Fi); USB VID_0BDA/8087/0CF3/148F/0E8D sinif 0xE0/0xFF; SDIO"
+    },
+    {
+      "id": "03_Ekran_Karti",
+      "ad": "Ekran Karti (GPU)",
+      "aciklama": "NVIDIA GeForce/Quadro, AMD Radeon, Intel Arc/Iris/UHD.",
+      "notlar": [
+        "mumkunse once chipset, sonra GPU",
+        "eski kartlarda guncel surucu desteklemiyorsa 'legacy' bolumune bak",
+        "DDU/NVCleanstall temiz kurulum araclaridir, surucu degildir"
+      ],
+      "kapsam_notu": "NVIDIA/AMD/Intel'in guncel + eski + is istasyonu + APU surumleri var; DDU/NVCleanstall temiz kurulum araclari da listelendi.",
+      "kesif": "PCI sinif 0x0300 (VGA) / 0x0302 (3D) / 0x0380 (Display)"
+    },
+    {
+      "id": "04_Ses_Bluetooth",
+      "ad": "Ses ve Bluetooth",
+      "aciklama": "Realtek/Intel/VIA ses, HDMI/DP ses, USB ses kartlari, sanal ses aygitlari.",
+      "notlar": [
+        "'High Definition Audio Denetleyicisi' genelde Windows'un kendi surucusudur",
+        "Realtek HD Audio icin OEM paketi her zaman daha dogru calisir",
+        "Bluetooth: once Wi-Fi/BT kartinin surucusu, sonra ses profili"
+      ],
+      "kapsam_notu": "Realtek/Intel/VIA/C-Media/ASMedia + sanal ses (VB-Audio, EqualizerAPO). HDMI ses GPU surucusuyle gelir (03_).",
+      "kesif": "PCI sinif 0x0403 (HD Audio) veya USB sinif 0x01; BT: USB VID_8087/0A12/0BDA sinif 0xE0"
+    },
+    {
+      "id": "05_RST_VMD",
+      "ad": "Depolama Denetleyicisi (RST / VMD / RAID)",
+      "aciklama": "Intel RST/VMD, AMD RAIDXpert2, ASMedia/JMicron/Marvell SATA.",
+      "notlar": [
+        "kurulum ekrani disk gormuyorsa 'Surucu yukle' ile buradaki INF'ler verilir",
+        "Intel VMD aciksa Windows kurulumu diski gormez; RST VMD INF gerekir",
+        "AMD'de SATA modu AHCI olmali; RAID'den AHCI'ye gecis mavi ekran riski tasir"
+      ],
+      "kapsam_notu": "Intel RST/VMD, AMD RAIDXpert2, 3. parti SATA (ASMedia/JMicron/Marvell) ve SSD araclari var. NVMe icin ek surucu gerekmez (stornvme).",
+      "kesif": "PCI sinif 0x0104 (RAID) / 0x0106 (SATA) / 0x0108 (NVMe); VEN_8086 DEV_9A0B/467F"
+    },
+    {
+      "id": "06_SDIO_Offline",
+      "ad": "Snappy Driver Installer Origin (SDIO)",
+      "aciklama": "Cevrimdisi/dev surucu eslestirme motoru ve yedekleme araci.",
+      "notlar": [
+        "SDIO uygulamasi tek basina surucu ICERMEZ; paketleri kendi indirir",
+        "tum paketler ~77 GB: sadece Network (LAN/Wi-Fi) ile basla",
+        "isletim sistemi XP'den 11'e kadar desteklenir"
+      ],
+      "kapsam_notu": "Uygulama + resmi torrent + changelog. SDIO'nun kendi paket havuzu (~77 GB) bu katalogun disindadir; 06 klasorunde calisir.",
+      "kesif": "Kalan '!' aygitin HWID'sini SDIO'ya ver (son care)"
+    },
+    {
+      "id": "07_MSI_B550_BIOS",
+      "ad": "MSI B550 BIOS (bu kasa icin)",
+      "aciklama": "MS-7B86 BIOS, M-FLASH kilavuzu, yonga seti notlari.",
+      "notlar": [
+        "SADECE anakart gercekten MS-7B86 ise kullan",
+        "once BitLocker kurtarma anahtarini yedekle"
+      ],
+      "kapsam_notu": "Bu kasa icin BIOS + M-FLASH + MSI genel merkez. Baska anakart icin 21_ kullanilir.",
+      "kesif": "Win32_BaseBoard.Product = 'B550 GAMING GEN3' veya 'MS-7B86'"
+    },
+    {
+      "id": "08_MSI_B550_Cevrimdisi_Suruculer",
+      "ad": "MSI B550 Cevrimdisi Paket",
+      "aciklama": "Bu kasa icin onceden indirilmis LAN/Audio/Chipset paketleri.",
+      "notlar": [
+        "internet hic yoksa ilk denenecek yer",
+        "indirici betik yalnizca download.msi.com ve drivers.amd.com kullanir"
+      ],
+      "kapsam_notu": "Cevrimdisi LAN/ses/chipset + indirici betik. Kendi kendine yeterlidir (internet yokken kurulur).",
+      "kesif": "Ayni taban + internet yok"
+    },
+    {
+      "id": "09_Tasinabilir_El_Konsollari",
+      "ad": "Tasinabilir El Konsollari",
+      "aciklama": "Steam Deck, ROG Ally, Legion Go, MSI Claw, Ayaneo, GPD, OneXPlayer.",
+      "notlar": [
+        "bu cihazlar Windows'ta bazi aygitlari tanimaz; uretici ozel paket sart",
+        "Steam Deck'te Wi-Fi/BT/SD okuyucu/ses ayri ayri kurulur",
+        "ROG Ally ve Legion Go'da Armoury Crate / Legion Space suruculeri de gerekir"
+      ],
+      "kapsam_notu": "Steam Deck (LCD+OLED+Steam Machine), ROG Ally/Xbox Ally, Legion Go/Go S, Claw, Ayaneo, GPD, OneXPlayer + Handheld Companion.",
+      "kesif": "Win32_ComputerSystem.Model icinde Steam Deck / ROG Ally / Legion Go / Claw / AYANEO / GPD / ONEXPLAYER"
+    },
+    {
+      "id": "10_OEM_Laptop_Marka",
+      "ad": "Marka Laptop / Hazir Sistem",
+      "aciklama": "Lenovo, HP, Dell, ASUS, Acer, MSI, Samsung, LG, Monster, Casper, Surface...",
+      "notlar": [
+        "en dogru surucu HER ZAMAN model sayfasindadir",
+        "model numarasini bilmiyorsan 6_Donanim_Envanteri.bat ciktisina bak",
+        "marka araclari (Vantage, Support Assistant, Command Update) toplu gunceller"
+      ],
+      "kapsam_notu": "21 marka/hub + Clevo/Surface/System76. Model bazli eslesme ZORUNLU; 19_ (HWID) ile desteklenir.",
+      "kesif": "Win32_ComputerSystem.Manufacturer (Lenovo/HP/Dell/ASUSTeK/Acer/MSI/Samsung/LG/HUAWEI/Monster/Casper)"
+    },
+    {
+      "id": "11_Apple_BootCamp",
+      "ad": "Apple / Boot Camp",
+      "aciklama": "Intel Mac'lerde Windows icin Apple Windows Support Software.",
+      "notlar": [
+        "Apple Silicon (M1/M2/M3/M4) Boot Camp DESTEKLEMEZ",
+        "dogru paket macOS'ta Boot Camp Assistant > Action > Download Windows Support Software ile iner",
+        "buradaki baglantilar yedek/kolaylik icindir"
+      ],
+      "kapsam_notu": "Intel Mac icin resmi yol anlatildi; Apple Silicon icin Boot Camp YOKTUR (18_ ARM bolumune bakilir).",
+      "kesif": "Win32_ComputerSystem.Manufacturer = 'Apple Inc.' ve Intel islemci"
+    },
+    {
+      "id": "12_Sanal_Makine",
+      "ad": "Sanal Makine (VM)",
+      "aciklama": "virtio-win, VirtualBox Guest Additions, VMware Tools, Hyper-V.",
+      "notlar": [
+        "virtio suruculeri ISO icinden 'Surucu yukle' ile secilir",
+        "VM icinde GPU yoksa oyun/3D uygulamalari yazilimsal calisir"
+      ],
+      "kapsam_notu": "virtio-win (ISO + guest tools), VMware Tools, VirtualBox GA, Hyper-V, QEMU agent, Parallels. Hypervisor'a ozel paketler tam.",
+      "kesif": "Model VirtualBox / VMware / Virtual Machine veya BIOS Hyper-V / QEMU"
+    },
+    {
+      "id": "13_CevreBirimi_Oyun",
+      "ad": "Cevre Birimi ve Oyun Kolu",
+      "aciklama": "Kol, direksiyon, HOTAS, tablet, klavye/mouse, RGB, fan kontrolu.",
+      "notlar": [
+        "ViGEmBus sanal kol veriyoludur; DS4Windows/x360ce onsuz calismaz",
+        "HidHide ile fiziksel kol gizlenir (cift girdi sorunu cozumu)",
+        "RGB/fan araclari surucu degil uygulamadir; Kernel surucusu kuranlar var"
+      ],
+      "kapsam_notu": "Kol/direksiyon/HOTAS/tablet/klavye/mouse/RGB/fan izleme. En genis kategori (29 kayit).",
+      "kesif": "HID sinif 0x03; VID_054C (Sony) 045E (Xbox) 046D (Logitech) 1532 (Razer) 056A (Wacom) 04F3 (ELAN)"
+    },
+    {
+      "id": "14_Yazici_Tarayici",
+      "ad": "Yazici / Tarayici",
+      "aciklama": "Ev ve ofis yazicilari, barkod/etiket, fis yazicilari, 3D yazicilar.",
+      "notlar": [
+        "Windows yazici sinif surucusu cogu zaman yeterlidir",
+        "ag yazicisinda once IP sabitle, sonra surucu kur",
+        "etiket/fis yazicilarinda uretici araci (Zebra Setup Utilities vb.) gerekir"
+      ],
+      "kapsam_notu": "16 marka + POS/etiket + 3D yazici (CH340/CP210x/FTDI/Prolific).",
+      "kesif": "USB sinif 0x07 veya TCP 9100/631; WIA servisi"
+    },
+    {
+      "id": "15_Ag_Depolama_NAS",
+      "ad": "Ag, Depolama, NAS, RAID Karti",
+      "aciklama": "10G/25G NIC, HBA/RAID kartlari, NVMe/SSD araclari, NAS.",
+      "notlar": [
+        "kurumsal NIC/HBA suruculeri Windows Server icin de ayni pakettedir",
+        "NAS'in kendisi Windows surucusu istemez; istemci tarafi SMB'dir"
+      ],
+      "kapsam_notu": "Kurumsal NIC + HBA/RAID + NAS isletim sistemleri + istemci araclari.",
+      "kesif": "PCI sinif 0x0200 (10G/25G: VEN_15B3/14E4/8086); HBA sinif 0x0107; UNC NAS paylasimi"
+    },
+    {
+      "id": "16_USB_Thunderbolt_Kart_Okuyucu",
+      "ad": "USB / Thunderbolt / Kart Okuyucu",
+      "aciklama": "USB denetleyicileri, Thunderbolt/USB4, DisplayLink dock, SD/microSD.",
+      "notlar": [
+        "DisplayLink dock'ta goruntu ancak DisplayLink surucusu ile gelir",
+        "Thunderbolt icin BIOS'ta Security Level ve surucu birlikte gerekir"
+      ],
+      "kapsam_notu": "Thunderbolt/USB4, DisplayLink, ASMedia/VIA/Renesas, kart okuyucular, usbipd-win.",
+      "kesif": "PCI sinif 0x0C03 (USB) / 0x0880 (Thunderbolt); DisplayLink VID_17E9; sinif 0x08 (kart okuyucu)"
+    },
+    {
+      "id": "17_Eski_Donanim",
+      "ad": "Eski Donanim (Windows 7/8/XP cagi)",
+      "aciklama": "2015 oncesi GPU, ses, ag ve yonga setleri.",
+      "notlar": [
+        "uretici destegi bitmis olabilir; en son resmi surum en iyisidir",
+        "Windows 10/11'de uyumluluk modu ve imza zorlamasi sorun cikarabilir",
+        "Snappy (06) bu donanim icin en genis kapsamdir"
+      ],
+      "kapsam_notu": "Windows 7/8.1/XP cagi donanim + WinPE surucu gomme. Destek bitmis olsa da resmi son surumler listelendi.",
+      "kesif": "2015 oncesi BIOS/PCI revizyon veya Windows 7/8.1"
+    },
+    {
+      "id": "18_Arm_Windows",
+      "ad": "ARM Windows (Snapdragon X, Surface ARM)",
+      "aciklama": "Qualcomm Snapdragon X/X2, Adreno, ARM64 laptoplar.",
+      "notlar": [
+        "x64 suruculer ARM'de CALISMAZ; mutlaka ARM64 paket gerekir",
+        "surucu kaynagi OEM'dir (Lenovo/HP/Dell/Samsung/Surface)",
+        "Windows 11 ARM ISO Microsoft'un kendi sayfasindan iner"
+      ],
+      "kapsam_notu": "Snapdragon X/X2, Surface ARM, Raspberry Pi topluluk, ARM ISO. x64 surucu ARM'de CALISMAZ kurali vurgulanir.",
+      "kesif": "PROCESSOR_ARCHITECTURE = ARM64"
+    },
+    {
+      "id": "19_Surucu_Araclari",
+      "ad": "Surucu Araclari (teshis / temizlik)",
+      "aciklama": "pnputil, DISM, DSE, WDK, USB Tree Viewer, Update Catalog.",
+      "notlar": [
+        "'bilinmeyen aygit' icin Donanim Kimligi (HWID) al ve Catalog'da ara",
+        "surucu kaldirmadan once DSE ile depoyu incele"
+      ],
+      "kapsam_notu": "HWID -> Catalog, DSE, pnputil/DISM/drvload, USB Tree, Autoruns/ProcMon/Sigcheck, ADK.",
+      "kesif": "Her '!' aygit: HWID -> catalog.update.microsoft.com"
+    },
+    {
+      "id": "20_Linux_Firmware",
+      "ad": "Linux Firmware / Suruculer",
+      "aciklama": "linux-firmware, fwupd/LVFS, NVIDIA/AMD, yazici, kol, tablet.",
+      "notlar": [
+        "Linux'ta firmware genelde paket yoneticisinden gelir (linux-firmware)",
+        "Secure Boot acikken NVIDIA icin MOK kaydi sart",
+        "Linux'ta Valorant/LoL calismaz (Vanguard) - bu bir surucu sorunu degildir"
+      ],
+      "kapsam_notu": "linux-firmware, fwupd/LVFS, NVIDIA/AMD/Intel, yazici, kol, tablet, Steam/Proton, Secure Boot MOK.",
+      "kesif": "Linux: lspci / dmesg | grep -i firmware / fwupdmgr get-updates"
+    },
+    {
+      "id": "21_BIOS_UEFI_Firmware",
+      "ad": "BIOS / UEFI / Mikrokod",
+      "aciklama": "Anakart BIOS'lari, Intel/AMD mikrokod, Secure Boot anahtarlari, TPM.",
+      "notlar": [
+        "BIOS guncellemesi sirasinda elektrik kesilirse anakart brick olabilir",
+        "once mevcut BIOS surumunu ve anakart modelini dogrula",
+        "BitLocker aciksa once askiya al"
+      ],
+      "kapsam_notu": "MSI/ASUS/Gigabyte/ASRock + Lenovo/HP/Dell/Apple + Intel/AMD mikrokod + TPM kontrolu + fwupd.",
+      "kesif": "Win32_BIOS.SMBIOSBIOSVersion + Win32_BaseBoard.Product + Get-Tpm"
+    },
+    {
+      "id": "22_Evrensel_Araclar",
+      "ad": "Evrensel / Otomatik Surucu Araclari",
+      "aciklama": "Uretici asistanlari, Windows Update Catalog, SDIO, DSE.",
+      "notlar": [
+        "tek tikla 'hepsini guncelle' araclari bazen yanlis surucu kurar",
+        "buradakiler resmi uretici araclaridir; yine de geri yukleme noktasi al"
+      ],
+      "kapsam_notu": "Windows Update (istege bagli), OEM asistanlari, SDIO, depo temizligi, geri yukleme noktasi, ag teshisi, bekleyen islemler.",
+      "kesif": "Her durum: Windows Update istege bagli + OEM asistani + SDIO"
+    },
+    {
+      "id": "23_Oyun_Program_Gereksinimleri",
+      "ad": "Oyun ve Program Gereksinimleri (Runtime)",
+      "aciklama": "Surucu degil ama oyunlarin/programlarin olmazsa olmazi: DirectX, VC++, .NET, Vulkan, OpenAL, PhysX, Java, WebView2, XNA, Media Feature Pack.",
+      "notlar": [
+        "format sonrasi 'oyun acilmiyor / dll eksik' hatalarinin %90'i buradandir",
+        "hepsi Microsoft/vendor imzali resmi paketlerdir; hepsi kumulatif (yenisi eskisini kapsar)",
+        "once VC++ 2015-2022 x64+x86, sonra DirectX June 2010, sonra .NET 8/9"
+      ],
+      "kapsam_notu": "Her Windows masaustunde: DirectX June 2010 + VC++ 2015-2022 (x86+x64) zorunlu; .NET 3.5 kapaliysa acilir; Windows N ise Media Feature Pack; oyun/launcher 'dll eksik' diyorsa bu kategori",
+      "kesif": "Her Windows masaustunde: DirectX June 2010 + VC++ 2015-2022 (x86+x64) zorunlu; .NET 3.5 kapaliysa acilir; Windows N ise Media Feature Pack; oyun/launcher 'dll eksik' diyorsa bu kategori"
+    }
+  ],
+  "kapsam_matrisi": [
+    {
+      "donanim_sinifi": "Ekran karti (PCI 0x03)",
+      "ornek_hwid": "PCI\\VEN_10DE&DEV_...",
+      "kategoriler": [
+        "03_Ekran_Karti",
+        "17_Eski_Donanim",
+        "09_Tasinabilir_El_Konsollari",
+        "18_Arm_Windows"
+      ],
+      "nasil_kapaniyor": "NVIDIA/AMD/Intel + eski kart + el konsolu APU + ARM Adreno"
+    },
+    {
+      "donanim_sinifi": "Ses (PCI/USB 0x04)",
+      "ornek_hwid": "PCI\\VEN_10EC&DEV_0B00",
+      "kategoriler": [
+        "04_Ses_Bluetooth",
+        "01_Chipset",
+        "20_Linux_Firmware"
+      ],
+      "nasil_kapaniyor": "Realtek/Intel/VIA/C-Media + HDMI ses + Linux"
+    },
+    {
+      "donanim_sinifi": "Ag (PCI 0x02, USB VID/PID)",
+      "ornek_hwid": "PCI\\VEN_10EC&DEV_8168",
+      "kategoriler": [
+        "02_LAN_WiFi",
+        "15_Ag_Depolama_NAS",
+        "09_Tasinabilir_El_Konsollari",
+        "18_Arm_Windows",
+        "20_Linux_Firmware"
+      ],
+      "nasil_kapaniyor": "Realtek/Intel/MediaTek/Qualcomm + 10G/25G + el konsolu + ARM + Linux"
+    },
+    {
+      "donanim_sinifi": "Kablosuz + Bluetooth (USB/SDIO)",
+      "ornek_hwid": "USB\\VID_8087&PID_0026",
+      "kategoriler": [
+        "02_LAN_WiFi",
+        "04_Ses_Bluetooth",
+        "13_CevreBirimi_Oyun"
+      ],
+      "nasil_kapaniyor": "Intel/Realtek/MediaTek/Qualcomm + BT ses profili + BT kol"
+    },
+    {
+      "donanim_sinifi": "Depolama denetleyici (SATA/NVMe/RAID)",
+      "ornek_hwid": "PCI\\VEN_8086&DEV_9A0B",
+      "kategoriler": [
+        "05_RST_VMD",
+        "01_Chipset",
+        "15_Ag_Depolama_NAS",
+        "17_Eski_Donanim"
+      ],
+      "nasil_kapaniyor": "Intel RST/VMD, AMD RAID, ASMedia/JMicron/Marvell, HBA"
+    },
+    {
+      "donanim_sinifi": "Yonga seti / ME / Serial IO",
+      "ornek_hwid": "PCI\\VEN_8086&DEV_...",
+      "kategoriler": [
+        "01_Chipset",
+        "07_MSI_B550_BIOS",
+        "10_OEM_Laptop_Marka"
+      ],
+      "nasil_kapaniyor": "Intel INF/ME/SerialIO + AMD chipset + OEM"
+    },
+    {
+      "donanim_sinifi": "USB denetleyici (xHCI)",
+      "ornek_hwid": "PCI\\VEN_1B21&DEV_2142",
+      "kategoriler": [
+        "16_USB_Thunderbolt_Kart_Okuyucu",
+        "01_Chipset",
+        "17_Eski_Donanim"
+      ],
+      "nasil_kapaniyor": "ASMedia/VIA/Renesas + yerlesik xHCI + eski kartlar"
+    },
+    {
+      "donanim_sinifi": "Thunderbolt / USB4",
+      "ornek_hwid": "PCI\\VEN_8086&DEV_1137",
+      "kategoriler": [
+        "16_USB_Thunderbolt_Kart_Okuyucu",
+        "21_BIOS_UEFI_Firmware"
+      ],
+      "nasil_kapaniyor": "Intel TB DCH + BIOS Security Level + DisplayLink"
+    },
+    {
+      "donanim_sinifi": "Kart okuyucu (SD/microSD)",
+      "ornek_hwid": "PCI\\VEN_10EC&DEV_5250",
+      "kategoriler": [
+        "16_USB_Thunderbolt_Kart_Okuyucu",
+        "09_Tasinabilir_El_Konsollari"
+      ],
+      "nasil_kapaniyor": "Realtek/Genesys + Steam Deck BayHub"
+    },
+    {
+      "donanim_sinifi": "Yazici (USB/IPP/WSD)",
+      "ornek_hwid": "USB\\CLASS_07",
+      "kategoriler": [
+        "14_Yazici_Tarayici",
+        "02_LAN_WiFi"
+      ],
+      "nasil_kapaniyor": "Marka yazicilar + ag yazicisi + POS + 3D"
+    },
+    {
+      "donanim_sinifi": "Tarayici (WIA eSCL)",
+      "ornek_hwid": "USB\\VID_04A9&PID_...",
+      "kategoriler": [
+        "14_Yazici_Tarayici"
+      ],
+      "nasil_kapaniyor": "Canon/Epson/HP/Brother tarama bilesenleri"
+    },
+    {
+      "donanim_sinifi": "Klavye/fare (HID)",
+      "ornek_hwid": "USB\\CLASS_03",
+      "kategoriler": [
+        "13_CevreBirimi_Oyun",
+        "16_USB_Thunderbolt_Kart_Okuyucu"
+      ],
+      "nasil_kapaniyor": "Yerlesik HID + marka araclari + USB filtreleme"
+    },
+    {
+      "donanim_sinifi": "Oyun kolu / direksiyon (HID)",
+      "ornek_hwid": "USB\\VID_054C&PID_0CE6",
+      "kategoriler": [
+        "13_CevreBirimi_Oyun",
+        "20_Linux_Firmware"
+      ],
+      "nasil_kapaniyor": "DS4/DualSense/Xbox/PS3 + ViGEm/HidHide + Linux xpadneo/xone"
+    },
+    {
+      "donanim_sinifi": "Tablet (Wacom/Huion/XP-Pen)",
+      "ornek_hwid": "USB\\VID_056A&PID_...",
+      "kategoriler": [
+        "13_CevreBirimi_Oyun",
+        "20_Linux_Firmware"
+      ],
+      "nasil_kapaniyor": "OpenTabletDriver (Windows + Linux) veya uretici surucusu"
+    },
+    {
+      "donanim_sinifi": "Ses aygitlari (kulaklik/USB DAC)",
+      "ornek_hwid": "USB\\CLASS_01",
+      "kategoriler": [
+        "04_Ses_Bluetooth",
+        "13_CevreBirimi_Oyun"
+      ],
+      "nasil_kapaniyor": "USB Audio Class + marka araclari (iCUE/G HUB) + VB-Audio"
+    },
+    {
+      "donanim_sinifi": "Kamera / webcam (UVC)",
+      "ornek_hwid": "USB\\CLASS_0E",
+      "kategoriler": [
+        "16_USB_Thunderbolt_Kart_Okuyucu",
+        "10_OEM_Laptop_Marka"
+      ],
+      "nasil_kapaniyor": "UVC surucusuz calisir; ozel modlar icin OEM yazilimi"
+    },
+    {
+      "donanim_sinifi": "Parmak izi / IR kamera (biyometri)",
+      "ornek_hwid": "USB\\VID_06CB&PID_...",
+      "kategoriler": [
+        "10_OEM_Laptop_Marka",
+        "19_Surucu_Araclari"
+      ],
+      "nasil_kapaniyor": "OEM'e ozel (Synaptics/Goodix/ELAN) - marka sayfasi"
+    },
+    {
+      "donanim_sinifi": "Dokunmatik panel / dokunmatik ekran",
+      "ornek_hwid": "HID\\VEN_04F3",
+      "kategoriler": [
+        "10_OEM_Laptop_Marka",
+        "01_Chipset",
+        "09_Tasinabilir_El_Konsollari"
+      ],
+      "nasil_kapaniyor": "ELAN/Synaptics/Goodix - OEM + Intel Serial IO"
+    },
+    {
+      "donanim_sinifi": "Pil / guc yonetimi (ACPI)",
+      "ornek_hwid": "ACPI\\PNP0C0A",
+      "kategoriler": [
+        "10_OEM_Laptop_Marka",
+        "01_Chipset"
+      ],
+      "nasil_kapaniyor": "Microsoft ACPI + OEM guc surucusu"
+    },
+    {
+      "donanim_sinifi": "Fan / termal / RGB",
+      "ornek_hwid": "ACPI\\PNP0C0B",
+      "kategoriler": [
+        "13_CevreBirimi_Oyun",
+        "20_Linux_Firmware"
+      ],
+      "nasil_kapaniyor": "FanControl, OpenRGB, LibreHardwareMonitor, CoolerControl"
+    },
+    {
+      "donanim_sinifi": "Sanal makine aygitlari",
+      "ornek_hwid": "PCI\\VEN_1AF4&DEV_1001",
+      "kategoriler": [
+        "12_Sanal_Makine"
+      ],
+      "nasil_kapaniyor": "virtio-win, VMware Tools, VirtualBox GA, Hyper-V"
+    },
+    {
+      "donanim_sinifi": "El konsolu (Steam Deck/ROG/Legion/Claw)",
+      "ornek_hwid": "ACPI\\VEN_...",
+      "kategoriler": [
+        "09_Tasinabilir_El_Konsollari",
+        "03_Ekran_Karti",
+        "13_CevreBirimi_Oyun"
+      ],
+      "nasil_kapaniyor": "Valve/ASUS/Lenovo/MSI paketleri + Handheld Companion"
+    },
+    {
+      "donanim_sinifi": "Apple Mac (Intel) donanimi",
+      "ornek_hwid": "PCI\\VEN_106B",
+      "kategoriler": [
+        "11_Apple_BootCamp",
+        "10_OEM_Laptop_Marka"
+      ],
+      "nasil_kapaniyor": "Boot Camp Windows Support Software"
+    },
+    {
+      "donanim_sinifi": "ARM64 laptop (Snapdragon X)",
+      "ornek_hwid": "ACPI\\QCOM...",
+      "kategoriler": [
+        "18_Arm_Windows",
+        "10_OEM_Laptop_Marka",
+        "21_BIOS_UEFI_Firmware"
+      ],
+      "nasil_kapaniyor": "Qualcomm UGD + OEM (Lenovo/HP/Dell/Samsung/Surface)"
+    },
+    {
+      "donanim_sinifi": "NAS / ag depolama istemcisi",
+      "ornek_hwid": "SMB/NFS",
+      "kategoriler": [
+        "15_Ag_Depolama_NAS",
+        "20_Linux_Firmware"
+      ],
+      "nasil_kapaniyor": "Synology/QNAP/TrueNAS istemcileri + SMB"
+    },
+    {
+      "donanim_sinifi": "Kurumsal NIC / HBA",
+      "ornek_hwid": "PCI\\VEN_15B3&DEV_1017",
+      "kategoriler": [
+        "15_Ag_Depolama_NAS"
+      ],
+      "nasil_kapaniyor": "Mellanox/Broadcom/Intel/LSI/Adaptec/HighPoint"
+    },
+    {
+      "donanim_sinifi": "BIOS / UEFI / TPM / Secure Boot",
+      "ornek_hwid": "UEFI",
+      "kategoriler": [
+        "21_BIOS_UEFI_Firmware",
+        "07_MSI_B550_BIOS",
+        "22_Evrensel_Araclar"
+      ],
+      "nasil_kapaniyor": "Anakart OEM BIOS + fwupd/LVFS + TPM arac"
+    },
+    {
+      "donanim_sinifi": "Linux firmware/surucu",
+      "ornek_hwid": "her sinif",
+      "kategoriler": [
+        "20_Linux_Firmware",
+        "12_Sanal_Makine"
+      ],
+      "nasil_kapaniyor": "linux-firmware, fwupd, NVIDIA/AMD, xpadneo, CUPS"
+    },
+    {
+      "donanim_sinifi": "Oyun/program runtime (DirectX, VC++, .NET, Vulkan)",
+      "ornek_hwid": "YAZILIM - HWID yok",
+      "kategoriler": [
+        "23_Oyun_Program_Gereksinimleri",
+        "03_Ekran_Karti",
+        "04_Ses_Bluetooth"
+      ],
+      "nasil_kapaniyor": "DirectX June 2010 + tum VC++ yillari + .NET 3.5/4.8/8/9 + Vulkan + OpenAL + PhysX + Java + WebView2 + XNA + Media Feature Pack"
+    },
+    {
+      "donanim_sinifi": "Bilinmeyen / emin olunamayan aygit",
+      "ornek_hwid": "HERHANGI",
+      "kategoriler": [
+        "19_Surucu_Araclari",
+        "22_Evrensel_Araclar",
+        "06_SDIO_Offline"
+      ],
+      "nasil_kapaniyor": "HWID -> Update Catalog, SDIO, OEM asistani, surucu deposu"
+    }
+  ],
+  "suruculer": [
+    {
+      "id": "amd_chipset",
+      "kategori": "01_Chipset",
+      "ad": "AMD Yonga Seti Suruculeri (AM4: A320/B350/X370/B450/X470/A520/B550/X570)",
+      "uretici": "AMD",
+      "ne_ise_yarar": "Ryzen guc plani (CPPC2), PCIe/USB/SMBus denetleyicileri, RAIDXpert2. B550/X570/B450 icin standart paket.",
+      "url": "https://www.amd.com/en/support/downloads/drivers.html/chipsets/am4/b550.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": "Sayfa sectore gore yonlendirir; yonga setini secip Windows 10/11 secilir. Surum ornegi 8.11.26.148 (2026-12-03)."
+    },
+    {
+      "id": "amd_chipset_am5",
+      "kategori": "01_Chipset",
+      "ad": "AMD Yonga Seti Suruculeri (AM5: A620/B650/X670)",
+      "uretici": "AMD",
+      "ne_ise_yarar": "AM5 platformlari icin yonga seti + Ryzen guc plani + RAIDXpert2.",
+      "url": "https://www.amd.com/en/support/downloads/drivers.html/chipsets/am5/b650.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "AM5 'sTR5/TRX50/WRX80' is istasyonu yonga setleri de ayni sayfadan secilir."
+    },
+    {
+      "id": "amd_chipset_trx",
+      "kategori": "01_Chipset",
+      "ad": "AMD Yonga Seti Suruculeri (Is Istasyonu: TRX40/TRX50/WRX80/WRX90)",
+      "uretici": "AMD",
+      "ne_ise_yarar": "Threadripper yonga setleri ve Ryzen guc planlari.",
+      "url": "https://www.amd.com/en/support/downloads/drivers.html/chipsets/socket-strx4/trx40.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "intel_chipset_inf",
+      "kategori": "01_Chipset",
+      "ad": "Intel Chipset Device Software (INF Update Utility)",
+      "uretici": "Intel",
+      "ne_ise_yarar": "Intel yonga seti bilesenlerini Aygit Yoneticisi'nde dogru tanitir (surucu degil, INF/ad bilgisi).",
+      "url": "https://www.intel.com/content/www/us/en/download/19347/chipset-inf-utility.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": "Surum 10.1.20658.8883 (2026-01). AGP/USB surucusu DEGILDIR; bu tur sorunlari cozmez."
+    },
+    {
+      "id": "intel_me",
+      "kategori": "01_Chipset",
+      "ad": "Intel Management Engine (ME) Suruculeri",
+      "uretici": "Intel",
+      "ne_ise_yarar": "MEI/CSME aygitlari, TPM/uzaktan yonetim altyapisi. 7.-15. nesil ve Core Ultra.",
+      "url": "https://www.intel.com/content/www/us/en/download/682431/intel-management-engine-drivers-for-windows-10-and-windows-11.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-sayfa",
+      "not": "Genel (generic) paket 1.2 GB. OEM'ler genelde kendi paketini onerir; once onlara bak."
+    },
+    {
+      "id": "intel_serialio",
+      "kategori": "01_Chipset",
+      "ad": "Intel Serial IO (GPIO / I2C / UART)",
+      "uretici": "Intel",
+      "ne_ise_yarar": "Dokunmatik panel, sensor ve guc yonetimi icin GPIO/I2C denetleyicileri. NUC ve bazi laptoplar.",
+      "url": "https://www.intel.com/content/www/us/en/download/19653/intel-serial-io-driver-for-windows-10-windows-11-for-intel-nuc-9-extreme-laptop-kits.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-sayfa",
+      "not": "Laptop/tabletlerde dokunmatik calismiyorsa bu surucu eksik olabilir. OEM paketi daha gunceldir."
+    },
+    {
+      "id": "intel_dsa",
+      "kategori": "01_Chipset",
+      "ad": "Intel Driver & Support Assistant (DSA)",
+      "uretici": "Intel",
+      "ne_ise_yarar": "Intel donanimini tarar, resmi surucu guncellemelerini kendisi indirir. Bu kasa/PC icin en hizli dogru surucu yolu.",
+      "url": "https://www.intel.com/content/www/us/en/support/detect.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-hub",
+      "not": "Tarayici eklentisi ister; kurulumdan sonra tarayicidan 'Check for updates' calistir."
+    },
+    {
+      "id": "intel_dsa_ara",
+      "kategori": "01_Chipset",
+      "ad": "Intel Download Center (manuel arama)",
+      "uretici": "Intel",
+      "ne_ise_yarar": "DSA calismazsa Intel surucu merkezinden urun/ID ile manuel arama.",
+      "url": "https://www.intel.com/content/www/us/en/download-center/home.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "realtek_lan",
+      "kategori": "02_LAN_WiFi",
+      "ad": "Realtek PCIe FE/GbE/2.5G/5G/10G Ethernet Suruculeri",
+      "uretici": "Realtek",
+      "ne_ise_yarar": "RTL8111/8125/8168 ailesi. Anakartlarin buyuk cogunlugunda kullanilan kablolu ag yongasi.",
+      "url": "https://www.realtek.com/Download/List?cate_id=584",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": "Windows 11 24H2'de bazi RTL8125 surumleri Windows Update tarafindan daha iyi eslesir (19_ araclar)."
+    },
+    {
+      "id": "realtek_lan_usb",
+      "kategori": "02_LAN_WiFi",
+      "ad": "Realtek USB Ethernet Suruculeri",
+      "uretici": "Realtek",
+      "ne_ise_yarar": "USB-LAN dongle'lari (RTL8152/8153/8156). Telefon USB tethering'i bunlardan bagimsiz calisir.",
+      "url": "https://www.realtek.com/Download/List?cate_id=585",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "realtek_wlan",
+      "kategori": "02_LAN_WiFi",
+      "ad": "Realtek PCIe/USB WLAN (Wi-Fi) Suruculeri",
+      "uretici": "Realtek",
+      "ne_ise_yarar": "RTL8821CE/8822BE/8852AE/8852BE gibi Wi-Fi yongalari.",
+      "url": "https://www.realtek.com/Download/List?cate_id=669",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "RTL8852/8852BE icin Windows 11 surumu, RTL8821CE icin 2023 surumu son resmi surumdur."
+    },
+    {
+      "id": "realtek_bt",
+      "kategori": "02_LAN_WiFi",
+      "ad": "Realtek Bluetooth Suruculeri (Wi-Fi combo)",
+      "uretici": "Realtek",
+      "ne_ise_yarar": "Wi-Fi + BT birlesik kartlarda BT tarafi. Wi-Fi surucusuyle ayni surum numarasinda olmali.",
+      "url": "https://www.realtek.com/Download/List?cate_id=676",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "intel_wifi",
+      "kategori": "02_LAN_WiFi",
+      "ad": "Intel Wireless Wi-Fi Suruculeri (AX/BE/9000 serisi)",
+      "uretici": "Intel",
+      "ne_ise_yarar": "Intel Wi-Fi 7/6E/6 ve 9000 serisi adaptorler. Paket 24.80.0 (2026-10-20).",
+      "url": "https://www.intel.com/content/www/us/en/download/19351/intel-wireless-wi-fi-drivers-for-windows-10-and-windows-11.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": "Dosya: WiFi-24.80.0-Driver64-Win10-Win11.exe. 9000 serisi icin ayri 'Intel Wireless 9000' paketi de vardir."
+    },
+    {
+      "id": "intel_bt",
+      "kategori": "02_LAN_WiFi",
+      "ad": "Intel Wireless Bluetooth Suruculeri",
+      "uretici": "Intel",
+      "ne_ise_yarar": "Intel Wi-Fi kartinin Bluetooth tarafi. Paket 24.80.0 (2026-10-20).",
+      "url": "https://www.intel.com/content/www/us/en/download/18649/intel-wireless-bluetooth-drivers-for-windows-10-and-windows-11.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": "Dosya: BT-24.80.0-64UWD-Win10-Win11.exe. Sessiz kurulum: /quiet"
+    },
+    {
+      "id": "intel_lan",
+      "kategori": "02_LAN_WiFi",
+      "ad": "Intel Ethernet Complete Driver Pack (PROSet)",
+      "uretici": "Intel",
+      "ne_ise_yarar": "I210/I219/I225/I226 ve kurumsal Intel NIC'ler. 1.4 GB (v31.3, 2026-10).",
+      "url": "https://www.intel.com/content/www/us/en/download/15084/intel-ethernet-adapter-complete-driver-pack.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-sayfa",
+      "not": "I225/I226 icin Windows 11 23H2+ kendi surucusunu getirir; eski build'lerde bu paket gerekir."
+    },
+    {
+      "id": "intel_lan_i225",
+      "kategori": "02_LAN_WiFi",
+      "ad": "Intel I225/I226 (2.5GbE) surucu sayfasi",
+      "uretici": "Intel",
+      "ne_ise_yarar": "2.5GbE yongalarda 'ag kablosu takili degil' / kopma sorunlari icin resmi surum.",
+      "url": "https://www.intel.com/content/www/us/en/products/sku/210406/intel-ethernet-controller-i226v/downloads.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "killer_lan",
+      "kategori": "02_LAN_WiFi",
+      "ad": "Killer (Intel) E3000/E3100 ag suruculeri",
+      "uretici": "Intel / Rivet",
+      "ne_ise_yarar": "Eski Killer NIC'ler ve Wi-Fi kartlari. Intel'in kendi sitesinde 'Killer' basligiyla bulunur.",
+      "url": "https://www.intel.com/content/www/us/en/download-center/home.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "Eski Rivet 'Killer Control Center' yazilimi kaldirildi; sadece surucu kur."
+    },
+    {
+      "id": "mediatek_wifi",
+      "kategori": "02_LAN_WiFi",
+      "ad": "MediaTek Wi-Fi 6/7 (MT7921/MT7922/MT7925) suruculeri",
+      "uretici": "MediaTek",
+      "ne_ise_yarar": "AMD laptoplarinda ve bazi anakartlarda yaygin MediaTek Wi-Fi kartlari.",
+      "url": "https://www.mediatek.com/products/broadband-wifi/mediatek-wi-fi-7",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "Surucu dogrudan indirilemez; OEM sayfasi veya Windows Update Catalog kullanilir (19_ araclar)."
+    },
+    {
+      "id": "qualcomm_wifi",
+      "kategori": "02_LAN_WiFi",
+      "ad": "Qualcomm Wi-Fi (Atheros/QCA) suruculeri",
+      "uretici": "Qualcomm",
+      "ne_ise_yarar": "QCA6174/QCA9377/QCNFA765 gibi kartlar. Genelde OEM surucusu gerekir.",
+      "url": "https://www.qualcomm.com/products/technology/wi-fi",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "Surucu kaynagi OEM'dir; Catalog'da VEN_168C ile arayin."
+    },
+    {
+      "id": "broadcom_wifi",
+      "kategori": "02_LAN_WiFi",
+      "ad": "Broadcom Wi-Fi suruculeri",
+      "uretici": "Broadcom",
+      "ne_ise_yarar": "Eski laptop Wi-Fi kartlari (BCM43xx). Windows 10/11 icin resmi surum yoktur.",
+      "url": "https://www.broadcom.com/products/wireless-connectivity",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "usb_tethering",
+      "kategori": "02_LAN_WiFi",
+      "ad": "Android USB Tethering (internet paylasimi)",
+      "uretici": "Google / OEM",
+      "ne_ise_yarar": "Surucu YOK: Android telefonu USB ile baglayip 'USB ile internet paylasimi' acildiginda Windows RNDIS ile internete girer.",
+      "url": "https://support.google.com/android/answer/9059108",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "YERLESIK",
+      "oncelik": "acil-plan",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "iphone_tethering",
+      "kategori": "02_LAN_WiFi",
+      "ad": "iPhone USB Tethering (Apple Mobile Device)",
+      "uretici": "Apple",
+      "ne_ise_yarar": "iPhone ile internet paylasimi icin iTunes/Apple Devices paketindeki USB surucusu gerekir.",
+      "url": "https://support.apple.com/en-us/106372",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "Windows 11 24H2'de Apple Devices uygulamasi Microsoft Store'dan kurulur."
+    },
+    {
+      "id": "huawei_modem",
+      "kategori": "02_LAN_WiFi",
+      "ad": "Huawei 4G/5G USB modem + HiLink suruculeri",
+      "uretici": "Huawei",
+      "ne_ise_yarar": "E3372/E8372 gibi USB modemler. HiLink modunda surucu gerekmez, stick modunda gerekir.",
+      "url": "https://consumer.huawei.com/en/support/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "zyxel_modem",
+      "kategori": "02_LAN_WiFi",
+      "ad": "Zyxel 4G/5G modem ve router destek",
+      "uretici": "Zyxel",
+      "ne_ise_yarar": "LTE/5G modemler, router'lar ve USB adaptorler.",
+      "url": "https://www.zyxel.com/global/en/support/download",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "tplink_usb_lan",
+      "kategori": "02_LAN_WiFi",
+      "ad": "TP-Link USB Wi-Fi/LAN adaptor suruculeri",
+      "uretici": "TP-Link",
+      "ne_ise_yarar": "Archer/TL-WN/TL-WU serisi adaptorler; surucu TP-Link indirme merkezinde model bazli.",
+      "url": "https://www.tp-link.com/tr/support/download/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "dlink_usb",
+      "kategori": "02_LAN_WiFi",
+      "ad": "D-Link USB Wi-Fi/LAN adaptor suruculeri",
+      "uretici": "D-Link",
+      "ne_ise_yarar": "DWA serisi adaptorler.",
+      "url": "https://support.dlink.com/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "asus_usb_lan",
+      "kategori": "02_LAN_WiFi",
+      "ad": "ASUS USB Wi-Fi/LAN adaptor suruculeri",
+      "uretici": "ASUS",
+      "ne_ise_yarar": "USB-AC/USB-AX serisi adaptorler ve ASUS anakart Wi-Fi paketleri.",
+      "url": "https://www.asus.com/tr/support/download-center/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "netgear_usb",
+      "kategori": "02_LAN_WiFi",
+      "ad": "NETGEAR USB Wi-Fi adaptor suruculeri",
+      "uretici": "NETGEAR",
+      "ne_ise_yarar": "A/AC/AX serisi adaptorler (A6210, A7000, AXE3000 vb.).",
+      "url": "https://www.netgear.com/support/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "nvidia_app",
+      "kategori": "03_Ekran_Karti",
+      "ad": "NVIDIA App (surucu + guncelleme merkezi)",
+      "uretici": "NVIDIA",
+      "ne_ise_yarar": "GeForce Game Ready / Studio suruculerini indirir ve kurar. 551.52+ surucu ve GTX 800/900/10/16, RTX 20/30/40/50 kartlari destekler.",
+      "url": "https://www.nvidia.com/en-us/software/nvidia-app/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "nvidia_driver",
+      "kategori": "03_Ekran_Karti",
+      "ad": "NVIDIA GeForce Surucu Indirme (manuel)",
+      "uretici": "NVIDIA",
+      "ne_ise_yarar": "NVIDIA App istemezsen kart/seri ve isletim sistemi secip surucuyu indir.",
+      "url": "https://www.nvidia.com/en-us/drivers/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": "En guncel ornek: GeForce 621.47 WHQL (2026-12)."
+    },
+    {
+      "id": "nvidia_laptop",
+      "kategori": "03_Ekran_Karti",
+      "ad": "NVIDIA Dizustu (Notebook) Suruculeri",
+      "uretici": "NVIDIA",
+      "ne_ise_yarar": "Optimus/Max-Q laptoplar icin notebook surucu secimi.",
+      "url": "https://www.nvidia.com/en-us/geforce/drivers/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "nvidia_quadro",
+      "kategori": "03_Ekran_Karti",
+      "ad": "NVIDIA RTX / Quadro (Is Istasyonu) Suruculeri",
+      "uretici": "NVIDIA",
+      "ne_ise_yarar": "Quadro/RTX A serisi ve NVIDIA RTX profesyonel kartlar.",
+      "url": "https://www.nvidia.com/en-us/drivers/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "nvidia_legacy",
+      "kategori": "03_Ekran_Karti",
+      "ad": "NVIDIA Eski Kart Suruculeri (Fermi/Kepler/700 serisi)",
+      "uretici": "NVIDIA",
+      "ne_ise_yarar": "GTX 600/700, GT 630 ve daha eskiler icin son desteklenen surucu arsivi.",
+      "url": "https://www.nvidia.com/en-us/drivers/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "7",
+        "8",
+        "8.1",
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "Guncel surucu bu kartlari desteklemez; 'Beta and Older Drivers' bolumunu kullan."
+    },
+    {
+      "id": "nvidia_clean",
+      "kategori": "03_Ekran_Karti",
+      "ad": "NVCleanstall (NVIDIA temiz kurulum paketleyici)",
+      "uretici": "TechPowerUp",
+      "ne_ise_yarar": "Gereksiz bilesenleri (telemetri, 3D Vision, USB-C) cikarilmis NVIDIA paketi uretir; cevrimdisi de calisir.",
+      "url": "https://www.techpowerup.com/download/techpowerup-nvcleanstall/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-sayfa",
+      "not": "Surucu degildir; NVIDIA paketini ozellestirir. v1.19.0 (2025-04)."
+    },
+    {
+      "id": "amd_radeon",
+      "kategori": "03_Ekran_Karti",
+      "ad": "AMD Radeon (Adrenalin) Suruculeri",
+      "uretici": "AMD",
+      "ne_ise_yarar": "RX 5000/6000/7000/9000 serisi, Radeon VII ve Ryzen APU'lari (Vega/RDNA iGPU).",
+      "url": "https://www.amd.com/en/support/download/drivers.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": "En guncel ornek: Adrenalin 26.11.2 WHQL (2026-12)."
+    },
+    {
+      "id": "amd_radeon_legacy",
+      "kategori": "03_Ekran_Karti",
+      "ad": "AMD Radeon Eski Kart Suruculeri (HD 5000-7000, R7/R9)",
+      "uretici": "AMD",
+      "ne_ise_yarar": "Guncel Adrenalin'in desteklemedigi eski kartlar icin 'Previous Versions' bolumu.",
+      "url": "https://www.amd.com/en/support/download/drivers.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "7",
+        "8.1",
+        "10"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "Windows 10 icin son surum 22.6.1'dir; Windows 11'de resmi destek yoktur (mod riskli)."
+    },
+    {
+      "id": "amd_apu",
+      "kategori": "03_Ekran_Karti",
+      "ad": "AMD Ryzen APU (Vega/RDNA) suruculeri",
+      "uretici": "AMD",
+      "ne_ise_yarar": "5600G/5700G/8600G gibi APU'larda gomulu grafik birimi; genelde ayni Adrenalin paketi.",
+      "url": "https://www.amd.com/en/support/download/drivers.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "OEM laptop APU'larinda uretici paketi daha dogru calisir."
+    },
+    {
+      "id": "amd_pro",
+      "kategori": "03_Ekran_Karti",
+      "ad": "AMD Radeon PRO (FirePro/W6000) Suruculeri",
+      "uretici": "AMD",
+      "ne_ise_yarar": "Profesyonel Radeon PRO kartlar icin WHQL Edition.",
+      "url": "https://www.amd.com/en/support/download/drivers.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "intel_arc",
+      "kategori": "03_Ekran_Karti",
+      "ad": "Intel Arc / Iris Xe / Core Ultra Grafik Suruculeri",
+      "uretici": "Intel",
+      "ne_ise_yarar": "Arc A/B serisi, Iris Xe, Core Ultra (Meteor/Lunar/Arrow/Panther Lake) iGPU. Surum 32.0.101.9175 WHQL (2026-11-04).",
+      "url": "https://www.intel.com/content/www/us/en/download/785597/intel-arc-graphics-windows.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": "Genel (generic) surucu OEM surumunun uzerine yazar; OEM'e ozel ayarlar kaybolabilir."
+    },
+    {
+      "id": "intel_gfx_legacy",
+      "kategori": "03_Ekran_Karti",
+      "ad": "Intel 6.-10. Nesil Islemci Grafik Suruculeri",
+      "uretici": "Intel",
+      "ne_ise_yarar": "HD/UHD 500-630, Iris Plus, eski nesil iGPU'lar. Intel 7-10. nesil icin son surumler arsivde.",
+      "url": "https://www.intel.com/content/www/us/en/download/776137/intel-7th-10th-gen-processor-graphics-windows.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "2026'da Intel 7-10. nesil icin eski surumleri indirme merkezinden kaldirdi; DSA veya OEM sart."
+    },
+    {
+      "id": "intel_dch",
+      "kategori": "03_Ekran_Karti",
+      "ad": "Intel Grafik - DCH / eski surucu arsivi",
+      "uretici": "Intel",
+      "ne_ise_yarar": "Eski (7-10. nesil) suruculer icin arsiv/alternatif sayfa.",
+      "url": "https://www.intel.com/content/www/us/en/download-center/home.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "ddu",
+      "kategori": "03_Ekran_Karti",
+      "ad": "Display Driver Uninstaller (DDU)",
+      "uretici": "Wagnardsoft",
+      "ne_ise_yarar": "GPU surucusunu kalintisiz kaldirir; siyah ekran/tekrarlayan cokme sonrasi temiz kurulum icin.",
+      "url": "https://www.wagnardsoft.com/display-driver-uninstaller-DDU-",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-sayfa",
+      "not": "",
+      "uyari": "Guvenli modda calistirin; VPN/antivirus kapatip indirin (site bazen 502 doner)."
+    },
+    {
+      "id": "realtek_audio",
+      "kategori": "04_Ses_Bluetooth",
+      "ad": "Realtek High Definition Audio (HD Audio) suruculeri",
+      "uretici": "Realtek",
+      "ne_ise_yarar": "ALC892/ALC1200/ALC1220/ALC4080 kodlayicilar. Anakart/laptop on-arka jak ve mikrofon.",
+      "url": "https://www.realtek.com/Download/List?cate_id=593",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": "Yeni kartlarda 'Realtek Audio Universal Service' (Store) bilesenleri ayri kurulur."
+    },
+    {
+      "id": "realtek_usb_audio",
+      "kategori": "04_Ses_Bluetooth",
+      "ad": "Realtek USB Audio suruculeri",
+      "uretici": "Realtek",
+      "ne_ise_yarar": "USB ses kartlari ve USB kulaklik dock'lari.",
+      "url": "https://www.realtek.com/Download/List?cate_id=593",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "intel_audio",
+      "kategori": "04_Ses_Bluetooth",
+      "ad": "Intel Display Audio (HDMI/DP ses)",
+      "uretici": "Intel",
+      "ne_ise_yarar": "Intel ekran karti uzerinden HDMI/DisplayPort ses cikisi.",
+      "url": "https://www.intel.com/content/www/us/en/download-center/home.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "Genellikle ekran karti surucusuyle birlikte gelir."
+    },
+    {
+      "id": "nvidia_audio",
+      "kategori": "04_Ses_Bluetooth",
+      "ad": "NVIDIA HDMI Audio",
+      "uretici": "NVIDIA",
+      "ne_ise_yarar": "GeForce kartlarindan HDMI/DP ses cikisi (surucu paketiyle gelir).",
+      "url": "https://www.nvidia.com/en-us/drivers/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "amd_audio",
+      "kategori": "04_Ses_Bluetooth",
+      "ad": "AMD HDMI Audio (Radeon)",
+      "uretici": "AMD",
+      "ne_ise_yarar": "Radeon kartlarindan HDMI/DP ses cikisi (Adrenalin paketiyle gelir).",
+      "url": "https://www.amd.com/en/support/download/drivers.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "via_audio",
+      "kategori": "04_Ses_Bluetooth",
+      "ad": "VIA HD Audio (VT1705/VT1828)",
+      "uretici": "VIA",
+      "ne_ise_yarar": "Eski/ucuz anakartlarda VIA ses kodlayicisi.",
+      "url": "https://www.via.com.tw/en/support/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "7",
+        "8.1",
+        "10"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "cmedia_audio",
+      "kategori": "04_Ses_Bluetooth",
+      "ad": "C-Media USB Audio (CM108/CM6533)",
+      "uretici": "C-Media",
+      "ne_ise_yarar": "Ucuz USB ses kartlari, kulaklik/mikrofon dongle'lari.",
+      "url": "https://www.cmedia.com.tw/support/download-center",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "Cogu zaman Windows'un 'USB Audio Class' surucusu ile surucusuz calisir."
+    },
+    {
+      "id": "asmedia_audio",
+      "kategori": "04_Ses_Bluetooth",
+      "ad": "ASMedia USB audio denetleyicileri",
+      "uretici": "ASMedia",
+      "ne_ise_yarar": "Bazi harici ses kartlari ve dock'lar.",
+      "url": "https://www.asmedia.com.tw/support",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "voicemeeter",
+      "kategori": "04_Ses_Bluetooth",
+      "ad": "VB-Audio Virtual Cable / Voicemeeter",
+      "uretici": "VB-Audio",
+      "ne_ise_yarar": "Sanal ses kablosu; OBS, Discord, oyun sesini ayirma/karistirma.",
+      "url": "https://vb-audio.com/Cable/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ (bagis)",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "equalizer_apo",
+      "kategori": "04_Ses_Bluetooth",
+      "ad": "Equalizer APO + Peace",
+      "uretici": "SourceForge",
+      "ne_ise_yarar": "Sistem geneli ses esitleyici (surucu seviyesinde APO).",
+      "url": "https://sourceforge.net/projects/equalizerapo/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "nahimic",
+      "kategori": "04_Ses_Bluetooth",
+      "ad": "Nahimic / Sonic Studio (MSI/ASUS ses efektleri)",
+      "uretici": "A-Volute / ASUS",
+      "ne_ise_yarar": "Laptop/anakart ses efektleri; Realtek surucusunun uzerine kurulur.",
+      "url": "https://www.msi.com/support/download",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "intel_rst",
+      "kategori": "05_RST_VMD",
+      "ad": "Intel Rapid Storage Technology (RST) + VMD",
+      "uretici": "Intel",
+      "ne_ise_yarar": "RAID 0/1/5/10 ve 12.-15. nesil VMD. Kurulum ekrani NVMe gormuyorsa SetupRST.exe -extractdrivers ile INF'ler cikarilir.",
+      "url": "https://www.intel.com/content/www/us/en/download/849936/intel-rapid-storage-technology-driver-installation-software-with-intel-optane-memory-12th-to-15th-gen-platforms.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": "Surum 20.2.6.1025.3 (2026-01). Windows 11 25H2 destekli."
+    },
+    {
+      "id": "intel_rst_legacy",
+      "kategori": "05_RST_VMD",
+      "ad": "Intel RST (11.-15. nesil / eski platformlar)",
+      "uretici": "Intel",
+      "ne_ise_yarar": "VMD oncesi platformlarda RST/IRST eski surumleri.",
+      "url": "https://www.intel.com/content/www/us/en/download-center/home.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "amd_raid",
+      "kategori": "05_RST_VMD",
+      "ad": "AMD RAIDXpert2 / RAID suruculeri",
+      "uretici": "AMD",
+      "ne_ise_yarar": "AM4/AM5 RAID kurulumlari; BIOS RAID modunda Windows diski gormuyorsa gerekir.",
+      "url": "https://www.amd.com/en/support/downloads/drivers.html/chipsets/am4/b550.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "AHCI modunda RAID surucusu GEREKMEZ. RAID -> AHCI gecisi mavi ekran riski tasir (once safeboot minimal)."
+    },
+    {
+      "id": "amd_storemi",
+      "kategori": "05_RST_VMD",
+      "ad": "AMD StoreMI",
+      "uretici": "AMD",
+      "ne_ise_yarar": "SSD+HDD birlestirme/hizlandirma (Ryzen platformlari).",
+      "url": "https://www.amd.com/en/support/download/drivers.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "asmedia_sata",
+      "kategori": "05_RST_VMD",
+      "ad": "ASMedia SATA (ASM1061/1062/1064) suruculeri",
+      "uretici": "ASMedia",
+      "ne_ise_yarar": "Ek SATA denetleyicileri; Windows 10/11'de genelde yerlesik AHCI surucusu yeter.",
+      "url": "https://www.asmedia.com.tw/support",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "jmicron_sata",
+      "kategori": "05_RST_VMD",
+      "ad": "JMicron SATA (JMB36x) suruculeri",
+      "uretici": "JMicron",
+      "ne_ise_yarar": "Eski ek SATA kartlari (JMB363/361).",
+      "url": "https://www.jmicron.com/download.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "7",
+        "8.1",
+        "10"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "marvell_sata",
+      "kategori": "05_RST_VMD",
+      "ad": "Marvell SATA (88SE91xx/92xx) suruculeri",
+      "uretici": "Marvell",
+      "ne_ise_yarar": "Eski Marvell SATA/RAID denetleyicileri.",
+      "url": "https://www.marvell.com/support/downloads.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "7",
+        "8.1",
+        "10"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "nvme_generic",
+      "kategori": "05_RST_VMD",
+      "ad": "NVMe - Windows yerlesik (stornvme) surucusu",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "NVMe SSD'lerin cogu Windows 10/11'in kendi surucusuyle calisir; ek surucu GEREKMEZ.",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/nvme-drivers",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "YERLESIK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "samsung_nvme",
+      "kategori": "05_RST_VMD",
+      "ad": "Samsung NVMe surucusu + Magician",
+      "uretici": "Samsung",
+      "ne_ise_yarar": "Samsung 960/970/980/990 serisi NVMe; saglik ve firmware guncelleme.",
+      "url": "https://semiconductor.samsung.com/consumer-storage/support/tools/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "crucial_ssd",
+      "kategori": "05_RST_VMD",
+      "ad": "Crucial Storage Executive",
+      "uretici": "Micron/Crucial",
+      "ne_ise_yarar": "Crucial SSD firmware/saglik yonetimi.",
+      "url": "https://www.crucial.com/support/storage-executive",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "wd_ssd",
+      "kategori": "05_RST_VMD",
+      "ad": "Western Digital Dashboard",
+      "uretici": "Western Digital",
+      "ne_ise_yarar": "WD/SanDisk SSD firmware ve saglik.",
+      "url": "https://support.wdc.com/downloads.aspx",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "seagate_ssd",
+      "kategori": "05_RST_VMD",
+      "ad": "Seagate SeaTools",
+      "uretici": "Seagate",
+      "ne_ise_yarar": "Seagate disk/SSD testi ve firmware.",
+      "url": "https://www.seagate.com/support/downloads/seatools/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "kingston_ssd",
+      "kategori": "05_RST_VMD",
+      "ad": "Kingston SSD Manager",
+      "uretici": "Kingston",
+      "ne_ise_yarar": "Kingston SSD saglik/firmware.",
+      "url": "https://www.kingston.com/support/ssd-manager",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "sdio",
+      "kategori": "06_SDIO_Offline",
+      "ad": "Snappy Driver Installer Origin (SDIO) v2.0.8",
+      "uretici": "Glenn Delahoy",
+      "ne_ise_yarar": "Cevrimdisi/cevrimici dev surucu eslestirici. USB'den acilir, eksik suruculeri bulur. XP-11 destegi.",
+      "url": "https://www.glenn.delahoy.com/snappy-driver-installer-origin/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": "Uygulama paketi: SDIO_2.0.8.891.zip. Surucu paketleri uygulamaya DAHIL DEGILDIR (ilk acilista indirir/torrent)."
+    },
+    {
+      "id": "sdio_torrent",
+      "kategori": "06_SDIO_Offline",
+      "ad": "SDIO tum surucu paketleri (torrent/magnet, ~77 GB)",
+      "uretici": "Glenn Delahoy",
+      "ne_ise_yarar": "Tek seferde tum SDIO surucu paketlerini indirmek isteyenler icin resmi torrent.",
+      "url": "https://www.glenn.delahoy.com/downloads/sdio/SDIO_Update.torrent",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "",
+      "sessiz": "torrent istemcisi gerekir",
+      "uyari": "77 GB. USB 32/64 GB ise TAMAMEN doldurur; sadece Network paketlerini SDIO icinden secmek daha akillidir."
+    },
+    {
+      "id": "sdio_torrent_resmi",
+      "kategori": "06_SDIO_Offline",
+      "ad": "SDIO surucu paketleri resmi webseed/changelog",
+      "uretici": "Glenn Delahoy",
+      "ne_ise_yarar": "Torrent istemeyenler icin changelog ve webseed adresi.",
+      "url": "https://www.glenn.delahoy.com/downloads/sdio/changelog.txt",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "msi_b550_gen3",
+      "kategori": "07_MSI_B550_BIOS",
+      "ad": "MSI B550 GAMING GEN3 (MS-7B86) BIOS + suruculer",
+      "uretici": "MSI",
+      "ne_ise_yarar": "Bu kasadaki anakartin resmi sayfasi: BIOS, chipset, LAN, ses, RAID.",
+      "url": "https://www.msi.com/Motherboard/B550-GAMING-GEN3/support",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": "En guncel kararli ornek: 7B86vPB4 (2026-08-21). M-FLASH ile yuklenir.",
+      "uyari": "SADECE MS-7B86 ise! BIOS yazarken elektrik kesilirse anakart acilmaz."
+    },
+    {
+      "id": "msi_mflash",
+      "kategori": "07_MSI_B550_BIOS",
+      "ad": "MSI M-FLASH BIOS guncelleme kilavuzu (PDF)",
+      "uretici": "MSI",
+      "ne_ise_yarar": "USB'den BIOS guncelleme adimlari.",
+      "url": "https://storage-asset.msi.com/files/pdf/How_to_flash_the_BIOS.pdf",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "msi_all",
+      "kategori": "07_MSI_B550_BIOS",
+      "ad": "MSI tum anakart/laptop surucu merkezi",
+      "uretici": "MSI",
+      "ne_ise_yarar": "Baska bir MSI parca takilirsa (ekran karti, monitor, laptop).",
+      "url": "https://www.msi.com/support/download",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "msi_b550_offline",
+      "kategori": "08_MSI_B550_Cevrimdisi_Suruculer",
+      "ad": "MSI B550 cevrimdisi LAN/Audio/Chipset indirici",
+      "uretici": "MSI / AMD",
+      "ne_ise_yarar": "Format atmadan once (veya cevrimdisi kaldiktan sonra) bu kasa icin LAN + ses + AMD chipset'i indirip imza dogrular.",
+      "url": "msi-b550-indirici",
+      "yontem": "yerel",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": "5_MSI_B550_Cevrimdisi_Suruculer_Indir_YONETICI.bat. Yalnizca download.msi.com / drivers.amd.com kullanir."
+    },
+    {
+      "id": "msi_b550_lan_w10",
+      "kategori": "08_MSI_B550_Cevrimdisi_Suruculer",
+      "ad": "MSI B550 Realtek RTL8111H LAN - Win10",
+      "uretici": "MSI",
+      "ne_ise_yarar": "Bu kasanin kablolu ag surucusu (Windows 10).",
+      "url": "https://www.msi.com/Motherboard/B550-GAMING-GEN3/support#driver",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "acil-plan",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "msi_b550_lan_w11",
+      "kategori": "08_MSI_B550_Cevrimdisi_Suruculer",
+      "ad": "MSI B550 Realtek RTL8111H LAN - Win11",
+      "uretici": "MSI",
+      "ne_ise_yarar": "Bu kasanin kablolu ag surucusu (Windows 11).",
+      "url": "https://www.msi.com/Motherboard/B550-GAMING-GEN3/support#driver",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "acil-plan",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "steamdeck",
+      "kategori": "09_Tasinabilir_El_Konsollari",
+      "ad": "Steam Deck / Steam Machine - Windows Suruculeri (Valve resmi)",
+      "uretici": "Valve",
+      "ne_ise_yarar": "Deck OLED: APU, SD okuyucu, Wi-Fi (qcwlan64.inf), BT (qcbtuart.inf), ses (cs35l41/NAU88L21/amdi2scodec). Deck LCD: APU+Wi-Fi+BT+SD+ses.",
+      "url": "https://help.steampowered.com/en/faqs/view/6121-ECCD-D643-BAA8",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": "Valve Windows'u 'desteklemez' ama suruculeri resmi olarak yayinlar. Dosyalar: steamdeck-packages.steamos.cloud/misc/windows/drivers/"
+    },
+    {
+      "id": "steamdeck_depo",
+      "kategori": "09_Tasinabilir_El_Konsollari",
+      "ad": "Steam Deck surucu deposu (dogrudan dosyalar)",
+      "uretici": "Valve",
+      "ne_ise_yarar": "Valve'in kendi paket sunucusu; FAQ'daki 'Download here' baglantilarinin indirdigi yer.",
+      "url": "https://steamdeck-packages.steamos.cloud/misc/windows/drivers/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-cdn",
+      "not": "Ornekler: GFX_Driver_48.0.8.40630.zip, FC66E-WIN_WiFi_driver.zip, FC66E-B_WIN_Bluetooth_driver.zip, BayHub_SD_STOR_*.zip, Audio1_cs35l41-V1.2.1.0.zip"
+    },
+    {
+      "id": "rog_ally",
+      "kategori": "09_Tasinabilir_El_Konsollari",
+      "ad": "ASUS ROG Ally / Ally X - Suruculer ve Armoury Crate",
+      "uretici": "ASUS",
+      "ne_ise_yarar": "RC71L/RC72LA kartlari: GPU (AMD), ses, Wi-Fi, kart okuyucu ve Armoury Crate SE.",
+      "url": "https://www.asus.com/us/supportonly/rog%20ally%20(2023)/helpdesk_download/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": "Armoury Crate SE 'Update Center' eksik suruculeri kendisi ceker. Windows 11 minimum surum 23H2/24H2 ister."
+    },
+    {
+      "id": "rog_xbox_ally",
+      "kategori": "09_Tasinabilir_El_Konsollari",
+      "ad": "ASUS ROG Xbox Ally / Xbox Ally X (2025)",
+      "uretici": "ASUS",
+      "ne_ise_yarar": "RC73XA/RC73YA modelleri; Xbox tam ekran deneyimi ve surucu paketleri.",
+      "url": "https://www.asus.com/us/supportonly/rog%20xbox%20ally%20(2025)/helpdesk_download/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": ""
+    },
+    {
+      "id": "legion_go",
+      "kategori": "09_Tasinabilir_El_Konsollari",
+      "ad": "Lenovo Legion Go / Go S - Suruculer",
+      "uretici": "Lenovo",
+      "ne_ise_yarar": "8.8' Legion Go (2023) ve Go S: AMD suruculeri, ses, Wi-Fi, kol firmware. Destek 2029'a kadar.",
+      "url": "https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/legion-series/legion-go-8apu1/downloads",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": "Lenovo Vantage / Legion Space 'System Update' de kullanilabilir."
+    },
+    {
+      "id": "legion_go_s",
+      "kategori": "09_Tasinabilir_El_Konsollari",
+      "ad": "Lenovo Legion Go S / SteamOS surumlu modeller",
+      "uretici": "Lenovo",
+      "ne_ise_yarar": "Go S (Z1 Extreme / Z2 Go) Windows suruculeri.",
+      "url": "https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/legion-series/legion-go-s/downloads",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": ""
+    },
+    {
+      "id": "msi_claw",
+      "kategori": "09_Tasinabilir_El_Konsollari",
+      "ad": "MSI Claw / Claw 8 AI+ Suruculeri",
+      "uretici": "MSI",
+      "ne_ise_yarar": "Claw A1M/A2VM: Intel Core Ultra, Arc suruculeri, Center M, ses/Wi-Fi.",
+      "url": "https://www.msi.com/Handheld/Claw-A1M/support",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": ""
+    },
+    {
+      "id": "ayaneo",
+      "kategori": "09_Tasinabilir_El_Konsollari",
+      "ad": "Ayaneo el konsollari (Air/Next/2/Kun) suruculeri",
+      "uretici": "Ayaneo",
+      "ne_ise_yarar": "Ryzen tabanli Ayaneo modelleri; Ayaspace ve model bazli surucu paketleri.",
+      "url": "https://www.ayaneo.com/support",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-sayfa",
+      "not": "Model secimi sart; yanlis modelin surucusu (ozellikle dokunmatik) calismaz."
+    },
+    {
+      "id": "gpd",
+      "kategori": "09_Tasinabilir_El_Konsollari",
+      "ad": "GPD (Win Max/Win 4/Win Mini/Pocket) suruculeri",
+      "uretici": "GPD",
+      "ne_ise_yarar": "GPD mini laptop ve el konsollari; model bazli surucu arsivi.",
+      "url": "https://www.gpd.hk/download",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "onexplayer",
+      "kategori": "09_Tasinabilir_El_Konsollari",
+      "ad": "OneXPlayer (OneXFly/X1/F1) suruculeri",
+      "uretici": "One-Netbook",
+      "ne_ise_yarar": "OneXConsole ve model bazli suruculer.",
+      "url": "https://www.onexplayer.com/pages/download",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "aya_space_arac",
+      "kategori": "09_Tasinabilir_El_Konsollari",
+      "ad": "El konsolu ortak araclar (Handheld Companion)",
+      "uretici": "Handheld Companion",
+      "ne_ise_yarar": "Kol esleme, TDP, gyro, ekran donusu icin acik kaynak arayuz (Steam Deck/Ally/Claw).",
+      "url": "https://github.com/Valkirie/HandheldCompanion",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-repo",
+      "not": ""
+    },
+    {
+      "id": "lenovo",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "Lenovo (ThinkPad/IdeaPad/Legion/Yoga) suruculeri",
+      "uretici": "Lenovo",
+      "ne_ise_yarar": "Model/seri ile arama; System Update / Vantage toplu guncelleme.",
+      "url": "https://pcsupport.lenovo.com/tr/tr/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "hp",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "HP (EliteBook/ProBook/Pavilion/Omen) suruculeri",
+      "uretici": "HP",
+      "ne_ise_yarar": "Model ile arama; HP Support Assistant.",
+      "url": "https://support.hp.com/tr-tr/drivers",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "dell",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "Dell (Latitude/XPS/Inspiron/Alienware) suruculeri",
+      "uretici": "Dell",
+      "ne_ise_yarar": "Servis etiketi (Service Tag) ile tam eslesme; SupportAssist/Command Update.",
+      "url": "https://www.dell.com/support/home/tr-tr?app=drivers",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "asus",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "ASUS (Vivobook/ZenBook/ROG/TUF) suruculeri",
+      "uretici": "ASUS",
+      "ne_ise_yarar": "Model ile arama; MyASUS / Armoury Crate.",
+      "url": "https://www.asus.com/tr/support/download-center/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "acer",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "Acer (Aspire/Swift/Nitro/Predator) suruculeri",
+      "uretici": "Acer",
+      "ne_ise_yarar": "Model/SNID ile arama; Acer Care Center.",
+      "url": "https://www.acer.com/tr-tr/support/drivers-and-manuals",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "msi_laptop",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "MSI (Katana/GF/GS/Raider/Prestige) suruculeri",
+      "uretici": "MSI",
+      "ne_ise_yarar": "Model ile arama; MSI Center.",
+      "url": "https://www.msi.com/support/download",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "gigabyte",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "Gigabyte / AORUS anakart ve laptop suruculeri",
+      "uretici": "Gigabyte",
+      "ne_ise_yarar": "Anakart revizyon numarasina dikkat (rev 1.0/1.1 farkli surucu).",
+      "url": "https://www.gigabyte.com/tr/Support",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "asrock",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "ASRock anakart suruculeri",
+      "uretici": "ASRock",
+      "ne_ise_yarar": "Model ile arama; BIOS ve chipset/LAN/ses.",
+      "url": "https://www.asrock.com/support/index.tr.asp",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "biostar",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "Biostar anakart suruculeri",
+      "uretici": "Biostar",
+      "ne_ise_yarar": "Chipset/LAN/ses paketleri.",
+      "url": "https://www.biostar.com.tw/app/en/support/index.php",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "samsung_laptop",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "Samsung (Galaxy Book/Odyssey/Notebook) suruculeri",
+      "uretici": "Samsung",
+      "ne_ise_yarar": "Model ile arama; Samsung Update.",
+      "url": "https://www.samsung.com/tr/support/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "lg_laptop",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "LG (Gram/Ultra) suruculeri",
+      "uretici": "LG",
+      "ne_ise_yarar": "Model ile arama; LG Update Center.",
+      "url": "https://www.lg.com/tr/destek/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "huawei_laptop",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "Huawei MateBook suruculeri",
+      "uretici": "Huawei",
+      "ne_ise_yarar": "PC Manager uzerinden toplu guncelleme.",
+      "url": "https://consumer.huawei.com/tr/support/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "xiaomi_laptop",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "Xiaomi Mi Notebook / RedmiBook suruculeri",
+      "uretici": "Xiaomi",
+      "ne_ise_yarar": "Model bazli surucu arsivi.",
+      "url": "https://www.mi.com/global/service/support/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "monster",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "Monster Notebook (Turkiye) suruculeri",
+      "uretici": "Monster",
+      "ne_ise_yarar": "Model ile arama; Monster servis/destek.",
+      "url": "https://www.monsternotebook.com.tr/destek/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "casper",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "Casper (Excalibur/Nirvana) suruculeri",
+      "uretici": "Casper",
+      "ne_ise_yarar": "Model ile arama; Casper destek.",
+      "url": "https://www.casper.com.tr/destek",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "fujitsu",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "Fujitsu LifeBook suruculeri",
+      "uretici": "Fujitsu",
+      "ne_ise_yarar": "Model bazli surucu sayfasi.",
+      "url": "https://support.ts.fujitsu.com/IndexDownload.asp",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "toshiba_dynabook",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "Toshiba / Dynabook laptop suruculeri",
+      "uretici": "Dynabook",
+      "ne_ise_yarar": "Model bazli destek (eski Satellite/Portege dahil).",
+      "url": "https://www.dynabook.com/support/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "sony_vaio",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "Sony VAIO (eski) suruculeri",
+      "uretici": "Sony",
+      "ne_ise_yarar": "Windows 7/8 cagi VAIO surucu arsivi; Windows 10/11'de kismen calisir.",
+      "url": "https://www.sony.com/electronics/support",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "7",
+        "8",
+        "8.1"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "clevo_tongfang",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "Clevo / Tongfang (beyaz etiket) laptop suruculeri",
+      "uretici": "Clevo",
+      "ne_ise_yarar": "Monster/Casper/GameGaraj gibi markalarin altindaki modeller; model numarasi (orn. NH5x/NH7x) ile arama.",
+      "url": "https://www.clevo.com.tw/clevo_down.asp",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "surface",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "Microsoft Surface suruculeri ve firmware",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Surface Pro/Laptop/Go/Studio/Book icin MSI paketleri (model + build secilir).",
+      "url": "https://support.microsoft.com/en-us/surface/download-drivers-and-firmware-for-surface-1892bb50-2f4d-4b4b-8e8a-59c5b2c3e5e3",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": "Eski modellerde MSI paketi Windows Update oncesi/sonrasi kurulabilir; ARM modelleri 18. kategoriye de bak."
+    },
+    {
+      "id": "system76",
+      "kategori": "10_OEM_Laptop_Marka",
+      "ad": "System76 laptop suruculeri",
+      "uretici": "System76",
+      "ne_ise_yarar": "Linux odakli; Windows'ta kisitli destek.",
+      "url": "https://support.system76.com/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "bootcamp",
+      "kategori": "11_Apple_BootCamp",
+      "ad": "Apple Boot Camp - Windows Support Software",
+      "uretici": "Apple",
+      "ne_ise_yarar": "Intel Mac'lerde ses, Wi-Fi, BT, klavye izi, kamera, parlaklik icin Apple surucu paketi.",
+      "url": "https://support.apple.com/en-us/102465",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": "Dogru paket macOS'ta 'Boot Camp Assistant > Action > Download Windows Support Software' ile iner; Windows'ta Setup.exe / Repair."
+    },
+    {
+      "id": "virtio_win",
+      "kategori": "12_Sanal_Makine",
+      "ad": "virtio-win (QEMU/KVM Windows suruculeri) - ISO",
+      "uretici": "Red Hat / Fedora",
+      "ne_ise_yarar": "virtio disk/ag/balon/GPU ve serial suruculeri; virt-manager, Proxmox, Incus.",
+      "url": "https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso",
+      "yontem": "direct",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-cdn",
+      "not": "Surum ornegi 0.1.302 (2026-08-27), 837 MB. ISO icinden 'Surucu yukle' ile viostor/netkvm secilir."
+    },
+    {
+      "id": "virtio_tools",
+      "kategori": "12_Sanal_Makine",
+      "ad": "virtio-win guest tools (otomatik kurucu EXE/MSI)",
+      "uretici": "Red Hat / Fedora",
+      "ne_ise_yarar": "Tum virtio suruculerini tek tikla kurar + QEMU guest agent.",
+      "url": "https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win-guest-tools.exe",
+      "yontem": "direct",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-cdn",
+      "not": ""
+    },
+    {
+      "id": "virtualbox_ga",
+      "kategori": "12_Sanal_Makine",
+      "ad": "Oracle VirtualBox Guest Additions",
+      "uretici": "Oracle",
+      "ne_ise_yarar": "Paylasilan klasor, pano, ekran cozunurlugu; VM icinde 'Insert Guest Additions CD' ile kurulur.",
+      "url": "https://download.virtualbox.org/virtualbox/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-cdn",
+      "not": "Bu adres SURUM KLASORLERI listesidir. En ustteki surum klasorune gir, VBoxGuestAdditions_<surum>.iso indir. (VM icinde 'Insert Guest Additions CD' de ayni isi yapar.)"
+    },
+    {
+      "id": "vmware_tools",
+      "kategori": "12_Sanal_Makine",
+      "ad": "VMware Tools (Windows)",
+      "uretici": "Broadcom / VMware",
+      "ne_ise_yarar": "VMware Workstation/Fusion/ESXi icin suruculer; Workstation menusunden 'Install VMware Tools'.",
+      "url": "https://packages.vmware.com/tools/releases/latest/windows/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-cdn",
+      "not": "VMware Workstation menusunden 'VM > Install VMware Tools' en dogru yol (surum host'la eslesir). Bu sayfa yalnizca elle indirme icin."
+    },
+    {
+      "id": "hyperv",
+      "kategori": "12_Sanal_Makine",
+      "ad": "Hyper-V entegrasyon bilesenleri",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Hyper-V VM'lerinde ag/disk/grafik entegrasyonu (Windows'ta yerlesik).",
+      "url": "https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/about/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "YERLESIK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "qemu_ga",
+      "kategori": "12_Sanal_Makine",
+      "ad": "QEMU Guest Agent (Windows)",
+      "uretici": "QEMU projesi",
+      "ne_ise_yarar": "Anlik goruntu/yedek tutarliligi ve host-VM iletisimi.",
+      "url": "https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "qemu-guest-agent MSI ayni klasordedir; virtio-win ISO icinden de kurulabilir (bu yuzden virtio_win once gelir)."
+    },
+    {
+      "id": "parallels_tools",
+      "kategori": "12_Sanal_Makine",
+      "ad": "Parallels Desktop suruculeri (Mac host)",
+      "uretici": "Parallels",
+      "ne_ise_yarar": "Parallels VM'lerinde Apple Silicon uzerinde Windows 11 ARM suruculeri.",
+      "url": "https://kb.parallels.com/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "arm64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "vigembus",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "ViGEmBus (sanal oyun kolu veriyolu) 1.22.0",
+      "uretici": "Nefarius",
+      "ne_ise_yarar": "DS4Windows, x360ce, reWASD gibi araclarin sanal Xbox/DualShock kolu olusturmasini saglar.",
+      "url": "https://github.com/ViGEm/ViGEmBus/releases",
+      "yontem": "github",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64",
+        "x86",
+        "arm64"
+      ],
+      "lisans": "ACIK KAYNAK (BSD-3)",
+      "oncelik": "oyun-icin",
+      "dogrulama": "resmi-hub",
+      "not": "Son surum (2023-11-02, 'It's dead, Jim'). Kernel surucusudur; imza dogrulanmadan KURMA.",
+      "sha256": "89220a7865076b342892f98865f3499fb7c4cfd673159e89d352c360fd014c6a",
+      "github_repo": "ViGEm/ViGEmBus",
+      "github_asset": "ViGEmBus_1.22.0_x64_x86_arm64.exe",
+      "boyut_mb": 6.0
+    },
+    {
+      "id": "hidhide",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "HidHide (fiziksel kolu gizle) 1.5.230",
+      "uretici": "Nefarius",
+      "ne_ise_yarar": "Cift girdi sorunu: fiziksel kol oyuna gorunmez olur, DS4Windows/x360ce gorur.",
+      "url": "https://github.com/ViGEm/HidHide/releases",
+      "yontem": "github",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "oyun-icin",
+      "dogrulama": "resmi-hub",
+      "not": "",
+      "github_repo": "ViGEm/HidHide",
+      "github_asset": "HidHide_1.5.230_x64.exe"
+    },
+    {
+      "id": "ds4windows",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "DS4Windows 3.5 (DualShock/DualSense -> Xbox kolu)",
+      "uretici": "DS4Windows ekibi",
+      "ne_ise_yarar": "PS4/PS5 kollarini Xbox 360 kolu gibi gosterir; BT/USB, dokunmatik panel, isik cubugu.",
+      "url": "https://github.com/ds4windowsapp/DS4Windows/releases",
+      "yontem": "github",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "oyun-icin",
+      "dogrulama": "resmi-hub",
+      "not": "ViGEmBus + .NET Desktop Runtime + VC++ gerektirir.",
+      "sha256": "135e42528bce65e96b1bea1d9f510bc36565e9175679d03fc2bb9e78dba0c045",
+      "github_repo": "ds4windowsapp/DS4Windows",
+      "github_asset": "DS4Windows-Official.zip"
+    },
+    {
+      "id": "x360ce",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "X360CE 4.32 (eski/ucuz kollari Xbox kolu yap)",
+      "uretici": "x360ce ekibi",
+      "ne_ise_yarar": "Genel USB kol/direksiyon icin xinput1_3.dll sarmalayici; oyun klasorune kopyalanir.",
+      "url": "https://github.com/x360ce/x360ce/releases",
+      "yontem": "github",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "oyun-icin",
+      "dogrulama": "resmi-hub",
+      "not": "Surucu kurMAZ; DLL olarak oyunun yanina konur. Bazi anti-cheat oyunlarda RISKLI.",
+      "sha256": "c63251f46e855ab8ffe9a10c23439493942d64385b13ef63b783b18ee9cb0e1c",
+      "github_repo": "x360ce/x360ce",
+      "github_asset": "x360ce.zip"
+    },
+    {
+      "id": "dualsensex",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "DualSenseX (PS5 kolu gelismis ozellikler)",
+      "uretici": "Paliverse",
+      "ne_ise_yarar": "Adaptif tetik, dokunmatik, haptik; DS5 kolunu Xbox gibi gosterir.",
+      "url": "https://github.com/Paliverse/DualSenseX/releases",
+      "yontem": "github",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "oyun-icin",
+      "dogrulama": "resmi-hub",
+      "not": "Son surum 1.4.9 (2021); Windows 11'de ViGEmBus ile calisir.",
+      "github_repo": "Paliverse/DualSenseX",
+      "github_asset": "DualSenseX-Setup.zip"
+    },
+    {
+      "id": "bthps3",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "BthPS3 (PS3 kolu Bluetooth surucusu) 3.2.1",
+      "uretici": "Nefarius",
+      "ne_ise_yarar": "DualShock 3'u Windows'a Bluetooth ile tanitir (normalde kablo/ozel adaptor gerekir).",
+      "url": "https://github.com/nefarius/BthPS3/releases",
+      "yontem": "github",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "oyun-icin",
+      "dogrulama": "resmi-hub",
+      "not": "",
+      "github_repo": "nefarius/BthPS3",
+      "github_asset": "Nefarius_BthPS3_Drivers_x64_arm64_v3.2.1.msi"
+    },
+    {
+      "id": "vjoy",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "vJoy (sanal joystick)",
+      "uretici": "Shaul Eizikovich / topluluk",
+      "ne_ise_yarar": "HOTAS/direksiyon birlestirme; Joystick Gremlin ile birlikte kullanilir.",
+      "url": "https://sourceforge.net/projects/vjoystick/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "oyun-icin",
+      "dogrulama": "resmi-hub",
+      "not": "Son resmi 2.2.2 (2020). Windows 10/11'de topluluk fork'lari daha sorunsuz."
+    },
+    {
+      "id": "joystick_gremlin",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "Joystick Gremlin",
+      "uretici": "WhiteMagic",
+      "ne_ise_yarar": "HOTAS/kol eksenlerini vJoy'a esler; profillerle oyun basina ayar.",
+      "url": "https://whitemagic.github.io/JoystickGremlin/download/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "interception",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "Interception (klavye/mouse filtre surucusu) 1.0.1",
+      "uretici": "Francisco Lopes",
+      "ne_ise_yarar": "Klavye/mouse olaylarini uygulama seviyesinde yakalama (macro/remap).",
+      "url": "https://github.com/oblitum/Interception/releases",
+      "yontem": "github",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "Kernel surucusudur; anti-cheat oyunlarda KULLANMA.",
+      "github_repo": "oblitum/Interception",
+      "github_asset": "Interception.zip"
+    },
+    {
+      "id": "opentabletdriver",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "OpenTabletDriver 0.6.8.1",
+      "uretici": "OpenTabletDriver",
+      "ne_ise_yarar": "Wacom/Huion/XP-Pen tabletleri icin acik kaynak evrensel surucu (Windows+Linux).",
+      "url": "https://github.com/OpenTabletDriver/OpenTabletDriver/releases",
+      "yontem": "github",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "Mevcut uretici surucusu VARSA once onu kaldir (cakisma yapar).",
+      "github_repo": "OpenTabletDriver/OpenTabletDriver"
+    },
+    {
+      "id": "logitech_ghub",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "Logitech G HUB / SetPoint",
+      "uretici": "Logitech",
+      "ne_ise_yarar": "G serisi mouse/klavye/kulaklik; surucu + macro + RGB.",
+      "url": "https://www.logitechg.com/en-us/innovation/g-hub.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "razer_synapse",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "Razer Synapse",
+      "uretici": "Razer",
+      "ne_ise_yarar": "Razer cevre birimleri; surucu + macro + Chroma RGB.",
+      "url": "https://www.razer.com/synapse-4",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "",
+      "uyari": "Synapse 4 bazi eski cihazlari desteklemez; o cihazlar icin Synapse 3."
+    },
+    {
+      "id": "steelseries_gg",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "SteelSeries GG (Engine)",
+      "uretici": "SteelSeries",
+      "ne_ise_yarar": "Arctis kulaklik, Apex klavye, Rival mouse surucu/ayar merkezi.",
+      "url": "https://steelseries.com/gg",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "corsair_icue",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "Corsair iCUE",
+      "uretici": "Corsair",
+      "ne_ise_yarar": "Klavye, mouse, fan, RGB, PSU (i serisi) kontrolu.",
+      "url": "https://www.corsair.com/us/en/icue",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "openrgb",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "OpenRGB 1.1 (tum markalar RGB)",
+      "uretici": "CalcProgrammer1",
+      "ne_ise_yarar": "Anakart/RAM/fan/klavye RGB'sini tek arayuzden; Linux'ta da calisir.",
+      "url": "https://openrgb.org/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-hub",
+      "not": "Windows'ta 'SMBus' ve bazi cihazlar icin kernel surucusu kurar; Linux'ta i2c-dev gerekir."
+    },
+    {
+      "id": "fancontrol",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "FanControl V287",
+      "uretici": "Rem0o",
+      "ne_ise_yarar": "Kasa/CPU/GPU fan egrisi; marka yazilimlarinin yerine gecer.",
+      "url": "https://github.com/Rem0o/FanControl.Releases",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK (ucretsiz)",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-hub",
+      "not": ".NET 4.8 gerekir. Laptop fanlari icin ek eklenti (FanControl.Laptop) gerekebilir."
+    },
+    {
+      "id": "librehardwaremonitor",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "LibreHardwareMonitor 0.9.6",
+      "uretici": "LibreHardwareMonitor",
+      "ne_ise_yarar": "Sicaklik, voltaj, fan, watt izleme; Windows ve Linux.",
+      "url": "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK (MPL-2.0)",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "hwmonitor",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "CPUID HWMonitor",
+      "uretici": "CPUID",
+      "ne_ise_yarar": "Sensor izleme (HWiNFO'ya alternatif).",
+      "url": "https://www.cpuid.com/softwares/hwmonitor.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "hwinfo",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "HWiNFO (detayli donanim/sensor raporu)",
+      "uretici": "Martin Malik",
+      "ne_ise_yarar": "Tum sensorler + donanim envanteri; rapor alip destek icin paylasilabilir.",
+      "url": "https://www.hwinfo.com/download/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "coretemp",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "Core Temp",
+      "uretici": "ALCPU",
+      "ne_ise_yarar": "Intel/AMD cekirdek sicakliklari.",
+      "url": "https://www.alcpu.com/CoreTemp/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "msi_afterburner",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "MSI Afterburner + RTSS",
+      "uretici": "MSI / Guru3D",
+      "ne_ise_yarar": "GPU overclock/undervolt, fan egrisi, FPS/frametime OSD.",
+      "url": "https://www.msi.com/Landing/afterburner/graphics-cards",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-hub",
+      "not": "Tek dogru indirme adresi MSI'dir; 'afterburner' aramalari sahte sitelere cikar."
+    },
+    {
+      "id": "rtss",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "RivaTuner Statistics Server",
+      "uretici": "Guru3D",
+      "ne_ise_yarar": "FPS siniri ve OSD (Afterburner ile birlikte gelir).",
+      "url": "https://www.guru3d.com/download/rtss-rivatuner-statistics-server-download/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "gpu_z",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "TechPowerUp GPU-Z 2.72",
+      "uretici": "TechPowerUp",
+      "ne_ise_yarar": "Ekran karti dogrulama (sahte kart tespiti), BIOS yedekleme, sensorler.",
+      "url": "https://www.techpowerup.com/gpuz/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "cpu_z",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "CPU-Z / HWiNFO ile islemci dogrulama",
+      "uretici": "CPUID",
+      "ne_ise_yarar": "Islemci, anakart, RAM kimligi ve sahtecilik kontrolu.",
+      "url": "https://www.cpuid.com/softwares/cpu-z.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "throttlestop",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "ThrottleStop",
+      "uretici": "Kevin Glynn (unclewebb)",
+      "ne_ise_yarar": "Intel laptop islemcilerinde termal/throttle ve undervolt (dikkatli kullan).",
+      "url": "https://www.techpowerup.com/download/techpowerup-throttlestop/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "",
+      "uyari": "Yanlis ayar sistem kilitlenmesine yol acar; once geri yukleme noktasi al."
+    },
+    {
+      "id": "amd_software",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "AMD Software: Adrenalin Edition (oyun/ayar)",
+      "uretici": "AMD",
+      "ne_ise_yarar": "Radeon ayarlari, kayit, FSR, gecikme azaltma (GPU surucusuyle ayni paket).",
+      "url": "https://www.amd.com/en/products/software/adrenalin.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "armoury_crate",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "ASUS Armoury Crate + Aura",
+      "uretici": "ASUS",
+      "ne_ise_yarar": "ASUS anakart/laptop RGB ve fan profilleri; surucu guncellemesi.",
+      "url": "https://www.asus.com/campaign/aura/global/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "dragon_center",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "MSI Dragon Center / MSI Center",
+      "uretici": "MSI",
+      "ne_ise_yarar": "MSI laptop/anakart fan, RGB, surucu guncellemesi.",
+      "url": "https://www.msi.com/Landing/MSI-Center",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "logitech_gaming_software",
+      "kategori": "13_CevreBirimi_Oyun",
+      "ad": "Logitech Gaming Software (eski cihazlar)",
+      "uretici": "Logitech",
+      "ne_ise_yarar": "G HUB'in desteklemedigi eski G serisi cihazlar.",
+      "url": "https://support.logi.com/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "7",
+        "8.1",
+        "10"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "hp_print",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "HP yazici/tarayici suruculeri (HP Smart)",
+      "uretici": "HP",
+      "ne_ise_yarar": "DeskJet/OfficeJet/LaserJet/Envy; model ile arama + HP Smart uygulamasi.",
+      "url": "https://support.hp.com/us-en/drivers/printers",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "canon_print",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "Canon yazici suruculeri (PIXMA/Maxify/i-SENSYS)",
+      "uretici": "Canon",
+      "ne_ise_yarar": "Model bazli surucu; tarayici icin CanoScan/IJ Scan Utility.",
+      "url": "https://www.canon.com.tr/support/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "epson_print",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "Epson yazici suruculeri (EcoTank/WorkForce/L series)",
+      "uretici": "Epson",
+      "ne_ise_yarar": "Model bazli surucu + Epson Scan.",
+      "url": "https://epson.com.tr/Support",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "brother_print",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "Brother yazici suruculeri (HL/DCP/MFC)",
+      "uretici": "Brother",
+      "ne_ise_yarar": "Model bazli tam paket (yazdir/tara/faks).",
+      "url": "https://support.brother.com/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "samsung_print",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "Samsung yazici suruculeri (HP'ye devredildi)",
+      "uretici": "HP (Samsung)",
+      "ne_ise_yarar": "Eski Samsung yazicilar artik HP destek sitesinde.",
+      "url": "https://support.hp.com/us-en/drivers/printers",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "lexmark_print",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "Lexmark yazici suruculeri",
+      "uretici": "Lexmark",
+      "ne_ise_yarar": "Ofis laser yazicilar.",
+      "url": "https://support.lexmark.com/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "xerox_print",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "Xerox yazici suruculeri",
+      "uretici": "Xerox",
+      "ne_ise_yarar": "WorkCentre/VersaLink/Phaser.",
+      "url": "https://www.support.xerox.com/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "kyocera_print",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "Kyocera yazici suruculeri",
+      "uretici": "Kyocera",
+      "ne_ise_yarar": "ECOSYS/TASKalfa ofis yazicilari.",
+      "url": "https://www.kyoceradocumentsolutions.com/support/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "ricoh_print",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "Ricoh yazici/tarayici suruculeri",
+      "uretici": "Ricoh",
+      "ne_ise_yarar": "Aficio/IM serisi ofis makineleri.",
+      "url": "https://www.ricoh.com.tr/support",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "zebra_print",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "Zebra barkod/etiket yazicilari (Setup Utilities)",
+      "uretici": "Zebra",
+      "ne_ise_yarar": "ZPL etiket yazicilari; surucu + ayar araci.",
+      "url": "https://www.zebra.com/us/en/support-downloads/printer-software/printer-utilities.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "ozel",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "godex_print",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "Godex etiket yazicilari",
+      "uretici": "Godex",
+      "ne_ise_yarar": "Barkod/etiket yazicilari.",
+      "url": "https://www.godexprinters.com/download/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "bixolon_print",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "Bixolon fis/etiket yazicilari",
+      "uretici": "Bixolon",
+      "ne_ise_yarar": "POS fis yazicilari (SRP serisi).",
+      "url": "https://www.bixolon.com/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "epson_tm",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "Epson TM (POS fis) yazicilari",
+      "uretici": "Epson",
+      "ne_ise_yarar": "Kasa fis yazicilari; Advanced Printer Driver.",
+      "url": "https://epson.com.tr/Support",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "dymo",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "DYMO LabelWriter etiket yazicilari",
+      "uretici": "DYMO",
+      "ne_ise_yarar": "LabelWriter 450/550 ve Dymo Label yazilimi.",
+      "url": "https://www.dymo.com/support",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "brother_pt",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "Brother P-touch etiket yazicilari",
+      "uretici": "Brother",
+      "ne_ise_yarar": "PT serisi etiket makineleri, P-touch Editor.",
+      "url": "https://support.brother.com/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "3d_printer_drivers",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "3D yazici (Marlin/Klipper) USB suruculeri",
+      "uretici": "Topluluk",
+      "ne_ise_yarar": "CH340/CP210x/FTDI USB-serial cipler; 3D yazici ve Arduino baglantisi.",
+      "url": "https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ (uretici)",
+      "oncelik": "ozel",
+      "dogrulama": "resmi-hub",
+      "not": "CH340 icin WCH, FTDI icin ftdichip.com resmi surucusu."
+    },
+    {
+      "id": "wch_ch340",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "WCH CH340/CH341 USB-Serial surucusu",
+      "uretici": "WCH",
+      "ne_ise_yarar": "Arduino klonlari, 3D yazici kartlari, bazi POS cihazlari.",
+      "url": "https://www.wch-ic.com/downloads/CH341SER_EXE.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "ftdi",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "FTDI USB-Serial (FT232/VCP) surucusu",
+      "uretici": "FTDI",
+      "ne_ise_yarar": "Endustriyel USB-serial adaptorler, 3D yazici.",
+      "url": "https://ftdichip.com/drivers/vcp-drivers/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "prolific",
+      "kategori": "14_Yazici_Tarayici",
+      "ad": "Prolific PL2303 USB-Serial surucusu",
+      "uretici": "Prolific",
+      "ne_ise_yarar": "Eski USB-serial adaptorler (PL2303HXA/HXD).",
+      "url": "https://www.prolific.com.tw/US/ShowProduct.aspx?p_id=225&pcid=41",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "7",
+        "8.1",
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "mellanox",
+      "kategori": "15_Ag_Depolama_NAS",
+      "ad": "NVIDIA/Mellanox ConnectX suruculeri (10/25/40/100G)",
+      "uretici": "NVIDIA",
+      "ne_ise_yarar": "ConnectX-4/5/6 kurumsal NIC'ler; WinOF-2 paketi.",
+      "url": "https://network.nvidia.com/products/adapter-software/ethernet/windows/winof-2/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "broadcom_nic",
+      "kategori": "15_Ag_Depolama_NAS",
+      "ad": "Broadcom NetXtreme/NetXtreme-E suruculeri",
+      "uretici": "Broadcom",
+      "ne_ise_yarar": "Kurumsal 1/10/25G NIC'ler.",
+      "url": "https://www.broadcom.com/products/ethernet-connectivity/network-adapters",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "intel_nic_server",
+      "kategori": "15_Ag_Depolama_NAS",
+      "ad": "Intel kurumsal NIC suruculeri (X710/E810/I350)",
+      "uretici": "Intel",
+      "ne_ise_yarar": "Sunucu sinifi Intel NIC'ler.",
+      "url": "https://www.intel.com/content/www/us/en/download/15084/intel-ethernet-adapter-complete-driver-pack.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "realtek_25g",
+      "kategori": "15_Ag_Depolama_NAS",
+      "ad": "Realtek 2.5G/5G/10G (RTL8125/8126/8127) NIC",
+      "uretici": "Realtek",
+      "ne_ise_yarar": "Oyun/ev NAS'lari icin 2.5G-10G yongalar (ayni Realtek paketi).",
+      "url": "https://www.realtek.com/Download/List?cate_id=584",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "lsi_hba",
+      "kategori": "15_Ag_Depolama_NAS",
+      "ad": "Broadcom/LSI HBA ve RAID (SAS 3008/3108, MegaRAID)",
+      "uretici": "Broadcom",
+      "ne_ise_yarar": "Sunucu HBA/RAID kartlari; StorCLI ve surucu.",
+      "url": "https://www.broadcom.com/products/storage/raid-controllers",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "adaptec_raid",
+      "kategori": "15_Ag_Depolama_NAS",
+      "ad": "Microchip Adaptec RAID kartlari",
+      "uretici": "Microchip",
+      "ne_ise_yarar": "SmartRAID/ASR kartlari ve maxView Storage Manager.",
+      "url": "https://www.microchip.com/en-us/products/storage/raid-controllers",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "highpoint_raid",
+      "kategori": "15_Ag_Depolama_NAS",
+      "ad": "HighPoint RAID/HBA kartlari",
+      "uretici": "HighPoint",
+      "ne_ise_yarar": "RocketRAID ve SSD7100 serisi.",
+      "url": "https://www.highpoint-tech.com/support",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "synology",
+      "kategori": "15_Ag_Depolama_NAS",
+      "ad": "Synology NAS - istemci araclari (DSM/Drive)",
+      "uretici": "Synology",
+      "ne_ise_yarar": "Synology Assistant, Drive Client, Surveillance Station; NAS'in kendisi surucu istemez.",
+      "url": "https://www.synology.com/tr-tr/support/download",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "qnap",
+      "kategori": "15_Ag_Depolama_NAS",
+      "ad": "QNAP NAS - istemci araclari (Qfinder)",
+      "uretici": "QNAP",
+      "ne_ise_yarar": "Qfinder Pro, Qsync; SMB istemci tarafi Windows yerlesik.",
+      "url": "https://www.qnap.com/tr-tr/download",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "truenas",
+      "kategori": "15_Ag_Depolama_NAS",
+      "ad": "TrueNAS / OpenMediaVault (NAS isletim sistemi)",
+      "uretici": "iXsystems / topluluk",
+      "ne_ise_yarar": "Kendi NAS'ini kurmak isteyenler icin; istemci tarafi yine SMB.",
+      "url": "https://www.truenas.com/download-truenas-core/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "winserver_nic",
+      "kategori": "15_Ag_Depolama_NAS",
+      "ad": "Windows Server NIC/HBA surucu merkezi",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Update Catalog uzerinden sunucu surucu aramasi (19_ araclar).",
+      "url": "https://www.catalog.update.microsoft.com/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "intel_tb",
+      "kategori": "16_USB_Thunderbolt_Kart_Okuyucu",
+      "ad": "Intel Thunderbolt / USB4 DCH suruculeri",
+      "uretici": "Intel",
+      "ne_ise_yarar": "Thunderbolt 3/4 ve USB4 denetleyicileri; dock ve eGPU icin.",
+      "url": "https://www.intel.com/content/www/us/en/download/19620/thunderbolt-software-and-drivers-for-windows-10.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": "Thunderbolt 4/USB4 icin BIOS'ta 'Thunderbolt Boot/PCIe Support' ve Security Level acik olmali."
+    },
+    {
+      "id": "displaylink",
+      "kategori": "16_USB_Thunderbolt_Kart_Okuyucu",
+      "ad": "DisplayLink USB grafik surucusu",
+      "uretici": "Synaptics",
+      "ne_ise_yarar": "USB dock/monitor adaptorlerinde ekran cikisi; Windows 11 24H2 uyumlu surum.",
+      "url": "https://www.synaptics.com/products/displaylink-graphics/downloads/windows",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": "Surucu kurmadan dock'taki monitorler GORUNMEZ."
+    },
+    {
+      "id": "asmedia_usb",
+      "kategori": "16_USB_Thunderbolt_Kart_Okuyucu",
+      "ad": "ASMedia USB 3.x denetleyicileri",
+      "uretici": "ASMedia",
+      "ne_ise_yarar": "ASM1042/1142/2142/3142/3242; genelde Windows yerlesik surucusu yeter.",
+      "url": "https://www.asmedia.com.tw/support",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "renesas_usb",
+      "kategori": "16_USB_Thunderbolt_Kart_Okuyucu",
+      "ad": "Renesas/NEC USB 3.0 denetleyicileri (uPD720200/201)",
+      "uretici": "Renesas",
+      "ne_ise_yarar": "Eski USB 3.0 kartlari; Windows 10/11'de yerlesik surucu genelde yeter.",
+      "url": "https://www.renesas.com/us/en/document/mat/usb-30-host-controllers-driver-download",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "vli_usb",
+      "kategori": "16_USB_Thunderbolt_Kart_Okuyucu",
+      "ad": "VIA VL805/VL806 USB 3.x denetleyicileri",
+      "uretici": "VIA Labs",
+      "ne_ise_yarar": "Bazi anakart/USB kartlari; Windows yerlesik xHCI surucusu genelde yeter.",
+      "url": "https://www.via-labs.com/support.php",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "ftdi_usb",
+      "kategori": "16_USB_Thunderbolt_Kart_Okuyucu",
+      "ad": "FTDI USB suruculeri (VCP + D2XX)",
+      "uretici": "FTDI",
+      "ne_ise_yarar": "USB-serial adaptorler, programlama kartlari.",
+      "url": "https://ftdichip.com/drivers/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "sd_reader",
+      "kategori": "16_USB_Thunderbolt_Kart_Okuyucu",
+      "ad": "Kart okuyucu suruculeri (Realtek/GenesysLogic)",
+      "uretici": "Realtek",
+      "ne_ise_yarar": "Kart okuyucu chipsetleri; Windows 10/11'de cogu zaman yerlesik surucu yeter.",
+      "url": "https://www.realtek.com/Download/List?cate_id=597",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "genesys_sd",
+      "kategori": "16_USB_Thunderbolt_Kart_Okuyucu",
+      "ad": "Genesys Logic kart okuyucu suruculeri",
+      "uretici": "Genesys Logic",
+      "ne_ise_yarar": "GL827/GL3224/GL3231; USB/SD kart okuyucular.",
+      "url": "https://www.genesyslogic.com.tw/en/download.php",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "usb_over_ip",
+      "kategori": "16_USB_Thunderbolt_Kart_Okuyucu",
+      "ad": "usbipd-win 5.3 (USB'yi ag uzerinden paylasma)",
+      "uretici": "dorssel",
+      "ne_ise_yarar": "WSL2/Hyper-V VM'lerine veya baska PC'ye USB aygiti (kol, yazici, dongle) aktarir.",
+      "url": "https://github.com/dorssel/usbipd-win/releases",
+      "yontem": "github",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK (GPL-3.0)",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "",
+      "github_repo": "dorssel/usbipd-win"
+    },
+    {
+      "id": "win7_legacy_hub",
+      "kategori": "17_Eski_Donanim",
+      "ad": "Windows 7/8.1 eski donanim surucu merkezleri",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Destegi biten isletim sistemleri icin uretici arsivleri.",
+      "url": "https://support.microsoft.com/en-us/windows/windows-7-support-ended-on-january-14-2020-b75d4580-2cc7-895a-2c9c-146686570a2a",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "7",
+        "8",
+        "8.1"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "Bu makinelere Windows 10/11 kurmak genelde daha guvenli; eski surucu yalnizca gecis doneminde kullanilir."
+    },
+    {
+      "id": "legacy_nvidia",
+      "kategori": "17_Eski_Donanim",
+      "ad": "NVIDIA 2010-2015 oncesi kartlar (Tesla/Fermi/Kepler)",
+      "uretici": "NVIDIA",
+      "ne_ise_yarar": "Geforce 8/9/200/400/500/600/700 serisi son suruculer.",
+      "url": "https://www.nvidia.com/en-us/drivers/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "7",
+        "8",
+        "10"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "Guncel surucu kurulamaz: 'no compatible hardware found' hatasi normaldir."
+    },
+    {
+      "id": "legacy_amd",
+      "kategori": "17_Eski_Donanim",
+      "ad": "AMD HD 2000-7000 / R7-R9 eski kartlar",
+      "uretici": "AMD",
+      "ne_ise_yarar": "Legacy Catalyst/Adrenalin arsivi.",
+      "url": "https://www.amd.com/en/support/download/drivers.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "7",
+        "8.1",
+        "10"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "legacy_intel",
+      "kategori": "17_Eski_Donanim",
+      "ad": "Intel 1.-6. Nesil eski grafik suruculeri",
+      "uretici": "Intel",
+      "ne_ise_yarar": "HD Graphics 2000-530; Windows 10 icin son surumler.",
+      "url": "https://www.intel.com/content/www/us/en/download-center/home.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "7",
+        "8.1",
+        "10"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "legacy_soundblaster",
+      "kategori": "17_Eski_Donanim",
+      "ad": "Creative Sound Blaster (eski X-Fi/Audigy)",
+      "uretici": "Creative",
+      "ne_ise_yarar": "Eski ses kartlari; Windows 10/11 icin sorunlu calisabilir.",
+      "url": "https://support.creative.com/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "legacy_asio",
+      "kategori": "17_Eski_Donanim",
+      "ad": "ASIO4ALL (ucusuz ses kartlari icin low-latency)",
+      "uretici": "Michael Tippach",
+      "ne_ise_yarar": "Muzik prodüksiyonunda gercek ASIO surucusu olmayan kartlar icin.",
+      "url": "https://www.asio4all.org/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "legacy_winpe",
+      "kategori": "17_Eski_Donanim",
+      "ad": "Windows PE surucu entegrasyonu (dism)",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "WinPE ISO'suna depolama/ag surucusu gomme (boot.wim).",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/winpe-add-packages--optional-components-reference",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "YERLESIK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "qualcomm_x",
+      "kategori": "18_Arm_Windows",
+      "ad": "Qualcomm Snapdragon X / X Elite suruculeri",
+      "uretici": "Qualcomm",
+      "ne_ise_yarar": "Snapdragon X laptoplar (Copilot+ PC) icin Adreno GPU ve platform suruculeri; 'Snapdragon Control Panel'.",
+      "url": "https://www.qualcomm.com/products/mobile-computers/snapdragon-x-series",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "arm64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": "Surucu dagitimi OEM uzerinden yurur (Lenovo/HP/Dell/Samsung/Surface). Qualcomm UGD ile GPU surucusu dogrudan da inebilir."
+    },
+    {
+      "id": "arm_generic",
+      "kategori": "18_Arm_Windows",
+      "ad": "Windows on ARM genel bilgi + ISO",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "ARM64 Windows 11 ISO ve ARM'de surucu mimarisi kurallari.",
+      "url": "https://www.microsoft.com/en-us/software-download/windows11arm64",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "arm64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "arm_surface",
+      "kategori": "18_Arm_Windows",
+      "ad": "Surface ARM modelleri (Pro 11/12, Laptop 7)",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "SurfaceLaptop7_ARM / SurfacePro*_ARM MSI paketleri.",
+      "url": "https://support.microsoft.com/en-us/surface/download-drivers-and-firmware-for-surface-pro",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "arm64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "arm_raspberry",
+      "kategori": "18_Arm_Windows",
+      "ad": "Raspberry Pi 5 / ARM SBC Windows (WoR)",
+      "uretici": "Topluluk",
+      "ne_ise_yarar": "Raspberry Pi 4/5 uzerinde Windows on ARM denemesi; surucu destegi sinirli.",
+      "url": "https://github.com/worproject/RPi-Windows-Drivers",
+      "yontem": "github",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "arm64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "",
+      "github_repo": "worproject/RPi-Windows-Drivers",
+      "uyari": "Resmi olmayan topluluk projesidir; gunluk kullanim icin onerilmez."
+    },
+    {
+      "id": "arm_chromeos",
+      "kategori": "18_Arm_Windows",
+      "ad": "Chromebook / ARM laptop Linux alternatifi",
+      "uretici": "Topluluk",
+      "ne_ise_yarar": "ARM cihazda Windows surucu bulunamazsa Linux + ARM firmware secenegi.",
+      "url": "https://gitlab.com/kernel-firmware/linux-firmware",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "arm64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "catalog",
+      "kategori": "19_Surucu_Araclari",
+      "ad": "Microsoft Update Catalog (HWID ile surucu ara)",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Aygit Yoneticisi > Ayrintilar > Donanim Kimlikleri'ndeki VEN_/DEV_ ile resmi surucu bul.",
+      "url": "https://www.catalog.update.microsoft.com/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "YERLESIK",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": "Kurumsal/WHQL imzali suruculer buradadir. Windows Update 'Istege bagli guncellemeler' de ayni havuzu kullanir."
+    },
+    {
+      "id": "dse",
+      "kategori": "19_Surucu_Araclari",
+      "ad": "DriverStore Explorer (RAPR) 1.0.75",
+      "uretici": "lostindark",
+      "ne_ise_yarar": "Surucu deposunu listeler, eski/gereksiz paketleri kaldirir, INF'leri yedekler.",
+      "url": "https://github.com/lostindark/DriverStoreExplorer/releases",
+      "yontem": "github",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK (MIT)",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-hub",
+      "not": "Yonetici olarak calistir. 'Force Deletion' secenegi dikkatli kullanilmalidir.",
+      "sha256": "a3c4a37a27b07981187f5932db48ddc4299eebe5a102a90f95d04aeb8afc2047",
+      "github_repo": "lostindark/DriverStoreExplorer",
+      "github_asset": "DriverStoreExplorer-v1.0.75.zip"
+    },
+    {
+      "id": "hwid_kopyala",
+      "kategori": "19_Surucu_Araclari",
+      "ad": "HWID kopyalayici (yerel betik)",
+      "uretici": "Paket",
+      "ne_ise_yarar": "Bilinmeyen aygitin Donanim Kimlikleri'ni panoya kopyalar; Catalog'da aramaya hazir.",
+      "url": "hwid-kopyala",
+      "yontem": "yerel",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-hub",
+      "not": "19_HWID_Kopyala.bat. Aygit Yoneticisi'nden secilen aygitin kimliklerini alir."
+    },
+    {
+      "id": "pnputil",
+      "kategori": "19_Surucu_Araclari",
+      "ad": "pnputil / DISM / drvload (Windows yerlesik)",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Surucu ekle/sil/disa aktar (pnputil), WinPE'de canli yukle (drvload), ISO'ya gom (dism).",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/pnputil-command-syntax",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "YERLESIK",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": "Bu paketteki tum surucu kurulumu pnputil ile yapilir; dogrulama da pnputil/dism ciktisindan okunur."
+    },
+    {
+      "id": "devcon",
+      "kategori": "19_Surucu_Araclari",
+      "ad": "DevCon (WDK komut satiri)",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Aygit listeleme/devre disi birakma (pnputil'in eski ustasi).",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/devcon",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ (WDK)",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "usbtreeview",
+      "kategori": "19_Surucu_Araclari",
+      "ad": "USB Device Tree Viewer",
+      "uretici": "Uwe Sieber",
+      "ne_ise_yarar": "USB agacini, port gucunu, VID/PID'leri ve descriptor'lari gosterir.",
+      "url": "https://www.uwe-sieber.de/usbtreeview_e.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "autoruns",
+      "kategori": "19_Surucu_Araclari",
+      "ad": "Sysinternals Autoruns",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Surucu/otomatik baslangic temizligi; bozuk surucu yukleyicilerini bul.",
+      "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "process_monitor",
+      "kategori": "19_Surucu_Araclari",
+      "ad": "Process Monitor (ProcMon)",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Surucu kurulumu sirasinda dosya/registry hatalarini izle.",
+      "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/procmon",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "sigcheck",
+      "kategori": "19_Surucu_Araclari",
+      "ad": "Sigcheck (imza dogrulama)",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Toplu Authenticode imza kontrolu.",
+      "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sigcheck",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "dsim_hub",
+      "kategori": "19_Surucu_Araclari",
+      "ad": "Windows ADK / DISM araclari",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "WinPE olusturma, surucu gomme, offline bakim.",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/get-started/adk-install",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "linux_firmware",
+      "kategori": "20_Linux_Firmware",
+      "ad": "linux-firmware (kernel.org resmi)",
+      "uretici": "Linux Kernel Ekibi",
+      "ne_ise_yarar": "Tum Wi-Fi/GPU/ses/NIC firmware blob'lari; paket yoneticisi kaynagi.",
+      "url": "https://gitlab.com/kernel-firmware/linux-firmware",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK (cesitli yeniden-dagitilabilir)",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": "Debian/Ubuntu: firmware-linux; Fedora: linux-firmware; Arch: linux-firmware. Firmware surucu DEGILDIR."
+    },
+    {
+      "id": "fwupd_lvfs",
+      "kategori": "20_Linux_Firmware",
+      "ad": "fwupd + LVFS (donanim firmware guncelleme)",
+      "uretici": "fwupd projesi / Linux Vendor Firmware Service",
+      "ne_ise_yarar": "UEFI/SSD/dock/TPM firmware'ini Linux icinden gunceller (firmware, surucu degil).",
+      "url": "https://fwupd.org/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK (LGPL)",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-hub",
+      "not": "Komutlar: fwupdmgr get-devices / get-updates / update."
+    },
+    {
+      "id": "nvidia_linux",
+      "kategori": "20_Linux_Firmware",
+      "ad": "NVIDIA Linux suruculeri (proprietary)",
+      "uretici": "NVIDIA",
+      "ne_ise_yarar": "GeForce/RTX icin .run ve dagitim paketleri; Secure Boot'ta MOK kaydi gerekir.",
+      "url": "https://www.nvidia.com/en-us/drivers/unix/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": "Mint/Ubuntu: Surucu Yoneticisi; Fedora: akmod-nvidia (RPM Fusion); Arch: nvidia-dkms."
+    },
+    {
+      "id": "amd_linux",
+      "kategori": "20_Linux_Firmware",
+      "ad": "AMD Linux (amdgpu + AMDGPU-PRO)",
+      "uretici": "AMD",
+      "ne_ise_yarar": "Radeon kernel surucusu (amdgpu) + ROCm/AMDGPU-PRO gerekirse.",
+      "url": "https://www.amd.com/en/support/linux-drivers",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "intel_linux",
+      "kategori": "20_Linux_Firmware",
+      "ad": "Intel Linux grafik + Wi-Fi",
+      "uretici": "Intel",
+      "ne_ise_yarar": "Mesa (i915/xe), iwlwifi; cekirdege gomulu, firmware linux-firmware'den.",
+      "url": "https://www.intel.com/content/www/us/en/support/articles/000005520/graphics.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "firmware_guncelle",
+      "kategori": "20_Linux_Firmware",
+      "ad": "Linux firmware yukleme (yerel betik)",
+      "uretici": "Paket",
+      "ne_ise_yarar": "firmware-linux paketini + eksik firmware'i lib/firmware'a dogrular.",
+      "url": "linux-firmware-yukle",
+      "yontem": "yerel",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "linux_printer",
+      "kategori": "20_Linux_Firmware",
+      "ad": "Linux yazici suruculeri (CUPS, HPLIP, Gutenprint)",
+      "uretici": "Topluluk",
+      "ne_ise_yarar": "HP icin hplip, genel icin gutenprint/cups-filters.",
+      "url": "https://developers.hp.com/hp-linux-imaging-and-printing",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "linux_gamepad",
+      "kategori": "20_Linux_Firmware",
+      "ad": "Linux oyun kolu (xpadneo, xone, ds4/ds5)",
+      "uretici": "Topluluk",
+      "ne_ise_yarar": "Xbox/PS kollari icin cekirdek modulleri ve araclar.",
+      "url": "https://github.com/atar-axis/xpadneo",
+      "yontem": "github",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "xpadneo Xbox BT kolu, xone Xbox One/Series, hid-playstation PS5 icin.",
+      "github_repo": "atar-axis/xpadneo"
+    },
+    {
+      "id": "linux_tablet",
+      "kategori": "20_Linux_Firmware",
+      "ad": "Linux tablet surucusu (OpenTabletDriver)",
+      "uretici": "OpenTabletDriver",
+      "ne_ise_yarar": "Wacom/Huion/XP-Pen icin Linux'ta evrensel surucu.",
+      "url": "https://opentabletdriver.net/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "linux_steam",
+      "kategori": "20_Linux_Firmware",
+      "ad": "Steam / Proton / MangoHud / gamemode (oyun katmani)",
+      "uretici": "Valve / topluluk",
+      "ne_ise_yarar": "Windows oyunlarini Linux'ta calistirma; anti-cheat'li oyunlar (Valorant/LoL) CALISMAZ.",
+      "url": "https://github.com/ValveSoftware/Proton",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "linux_nas_client",
+      "kategori": "20_Linux_Firmware",
+      "ad": "Linux NAS/ag istemcisi (SMB/NFS)",
+      "uretici": "Topluluk",
+      "ne_ise_yarar": "cifs-utils, nfs-common; NAS erisimi.",
+      "url": "https://wiki.archlinux.org/title/Samba",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "linux_secureboot_mok",
+      "kategori": "20_Linux_Firmware",
+      "ad": "Secure Boot MOK kaydi (NVIDIA/akmod)",
+      "uretici": "Topluluk",
+      "ne_ise_yarar": "Secure Boot acikken imzasiz kernel modulu reddedilir; MOK ile anahtar kaydi yapilir.",
+      "url": "https://wiki.ubuntu.com/UEFI/SecureBoot",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "linux_winusb",
+      "kategori": "20_Linux_Firmware",
+      "ad": "Linux'ta Windows surucusu calistirma (Wine/VM/USB passthrough)",
+      "uretici": "Topluluk",
+      "ne_ise_yarar": "Windows'a ozel bir aygit Linux'ta calismiyorsa: wine, KVM + USB passthrough veya cift boot.",
+      "url": "https://www.winehq.org/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "",
+      "uyari": "Kernel surucusu gerektiren aygitlar Wine ile calismaz; cozum VM/passthrough veya Windows."
+    },
+    {
+      "id": "bios_msi",
+      "kategori": "21_BIOS_UEFI_Firmware",
+      "ad": "MSI BIOS (B550 GAMING GEN3 / MS-7B86)",
+      "uretici": "MSI",
+      "ne_ise_yarar": "Bu kasa icin en guncel kararli BIOS ornegi 7B86vPB4 (2026-08-21); M-FLASH ile.",
+      "url": "https://www.msi.com/Motherboard/B550-GAMING-GEN3/support#bios",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": "",
+      "uyari": "Yanlis anakart BIOS'u anakarti brick eder. Modeli CPU-Z ile dogrula."
+    },
+    {
+      "id": "bios_asus",
+      "kategori": "21_BIOS_UEFI_Firmware",
+      "ad": "ASUS BIOS / EZ Flash",
+      "uretici": "ASUS",
+      "ne_ise_yarar": "ASUS anakart BIOS guncellemeleri (EZ Flash 3).",
+      "url": "https://www.asus.com/tr/support/download-center/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "bios_gigabyte",
+      "kategori": "21_BIOS_UEFI_Firmware",
+      "ad": "Gigabyte BIOS / Q-Flash",
+      "uretici": "Gigabyte",
+      "ne_ise_yarar": "Gigabyte/AORUS anakart BIOS (revizyon numarasina dikkat).",
+      "url": "https://www.gigabyte.com/tr/Support",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "bios_asrock",
+      "kategori": "21_BIOS_UEFI_Firmware",
+      "ad": "ASRock BIOS / Instant Flash",
+      "uretici": "ASRock",
+      "ne_ise_yarar": "ASRock anakart BIOS.",
+      "url": "https://www.asrock.com/support/index.tr.asp",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "bios_intel_microcode",
+      "kategori": "21_BIOS_UEFI_Firmware",
+      "ad": "Intel islemci mikrokod / guvenlik yamalari",
+      "uretici": "Intel",
+      "ne_ise_yarar": "Spectre/Meltdown ve sonrasi mikrokod guncellemeleri (BIOS veya isletim sistemi uzerinden).",
+      "url": "https://www.intel.com/content/www/us/en/developer/topic-technology/software-security-guidance/processors-affected-consolidated-product-cpu-model.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "MICROSOFT/INTEL",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "amd_microcode",
+      "kategori": "21_BIOS_UEFI_Firmware",
+      "ad": "AMD islemci mikrokod / AGESA",
+      "uretici": "AMD",
+      "ne_ise_yarar": "AGESA guncellemeleri BIOS ile gelir; chipset surucusuyle karistirilmamali.",
+      "url": "https://www.amd.com/en/support/download/drivers.html",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "bios_lenovo",
+      "kategori": "21_BIOS_UEFI_Firmware",
+      "ad": "Lenovo BIOS (ThinkPad/ThinkCentre)",
+      "uretici": "Lenovo",
+      "ne_ise_yarar": "Lenovo System Update veya BIOS Update Utility.",
+      "url": "https://pcsupport.lenovo.com/tr/tr/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "bios_hp",
+      "kategori": "21_BIOS_UEFI_Firmware",
+      "ad": "HP BIOS (HP Notebook/Desktop)",
+      "uretici": "HP",
+      "ne_ise_yarar": "HP Support Assistant veya BIOS Update Utility.",
+      "url": "https://support.hp.com/tr-tr/drivers",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "bios_dell",
+      "kategori": "21_BIOS_UEFI_Firmware",
+      "ad": "Dell BIOS (Latitude/XPS/Optiplex)",
+      "uretici": "Dell",
+      "ne_ise_yarar": "Dell Command Update; BIOS .exe veya faturali .cab.",
+      "url": "https://www.dell.com/support/home/tr-tr?app=drivers",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "bios_apple",
+      "kategori": "21_BIOS_UEFI_Firmware",
+      "ad": "Apple firmware / Boot Camp (EFI)",
+      "uretici": "Apple",
+      "ne_ise_yarar": "Mac'lerde firmware macOS guncellemesiyle gelir; Boot Camp Windows tarafinda ayri kurulum yok.",
+      "url": "https://support.apple.com/en-us/102465",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "tpm_kontrol",
+      "kategori": "21_BIOS_UEFI_Firmware",
+      "ad": "TPM 1.2/2.0 & Secure Boot durumu (yerel)",
+      "uretici": "Paket",
+      "ne_ise_yarar": "Windows 11 ve Valorant icin fTPM 2.0 + Secure Boot acik olmali; bu arac durumu gosterir.",
+      "url": "tpm-durum",
+      "yontem": "yerel",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-hub",
+      "not": "TPM yoksa BIOS'ta 'AMD fTPM switch' / 'Intel PTT' acilir."
+    },
+    {
+      "id": "fwupd_linux_bios",
+      "kategori": "21_BIOS_UEFI_Firmware",
+      "ad": "Linux'tan BIOS guncelleme (fwupd)",
+      "uretici": "fwupd",
+      "ne_ise_yarar": "LVFS destekli anakart/laptop BIOS'unu Linux icinden gunceller.",
+      "url": "https://fwupd.org/lvfs/devices/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "windows_update",
+      "kategori": "22_Evrensel_Araclar",
+      "ad": "Windows Update - Istege Bagli Suruculer",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Ayarlar > Windows Update > Gelismis > Istege bagli guncellemeler: WHQL suruculer.",
+      "url": "ms-settings:windowsupdate-optionalupdates",
+      "yontem": "yerel",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "YERLESIK",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-hub",
+      "not": "Once bunu dene; en guvenli surucu kaynagi Microsoft imzali WHQL paketleridir."
+    },
+    {
+      "id": "windows_update_ps",
+      "kategori": "22_Evrensel_Araclar",
+      "ad": "Windows Update surucu aramasini zorla (yerel)",
+      "uretici": "Paket",
+      "ne_ise_yarar": "PSWindowsUpdate modulu olmadan COM ile 'surucu guncellemelerini' tarar.",
+      "url": "wu-surucu-tara",
+      "yontem": "yerel",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "oem_assistant_hub",
+      "kategori": "22_Evrensel_Araclar",
+      "ad": "Uretici asistanlari (Dell/Lenovo/HP/ASUS/MSI)",
+      "uretici": "OEM",
+      "ne_ise_yarar": "Marka modeline gore toplu surucu guncellemesi (tek tek aramaktan hizli).",
+      "url": "oem-asistan",
+      "yontem": "yerel",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-hub",
+      "not": "Kurumsal ortamda gereksiz yazilim kurar; 'sadece surucu' secenegini kullan."
+    },
+    {
+      "id": "snappy_evrensel",
+      "kategori": "22_Evrensel_Araclar",
+      "ad": "SDIO (tum Windows surucu evreni)",
+      "uretici": "Glenn Delahoy",
+      "ne_ise_yarar": "Cevrimici/cevrimdisi tek arac; XP'den 11'e tum Windows suruculerini eslestirir.",
+      "url": "https://www.glenn.delahoy.com/snappy-driver-installer-origin/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-hub",
+      "not": "06_SDIO_Offline klasorundeki surum ayni araci calistirir."
+    },
+    {
+      "id": "driver_store_temizle",
+      "kategori": "22_Evrensel_Araclar",
+      "ad": "Surucu deposu temizligi (yerel betik)",
+      "uretici": "Paket",
+      "ne_ise_yarar": "pnputil ile kullanilmayan eski surucu paketlerini listeler/siler; disk alani acar.",
+      "url": "surucu-depo-temizle",
+      "yontem": "yerel",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "sistem_geri_yukleme",
+      "kategori": "22_Evrensel_Araclar",
+      "ad": "Surucu kurulumu oncesi geri yukleme noktasi (yerel)",
+      "uretici": "Paket",
+      "ne_ise_yarar": "Her kurulumdan once 'Surucu_Oncesi_<saat>' noktasi alir; bozulursa tek tikla geri donulur.",
+      "url": "geri-yukleme-noktasi",
+      "yontem": "yerel",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "ag_kesif",
+      "kategori": "22_Evrensel_Araclar",
+      "ad": "Ag/internet hizli teshis (yerel)",
+      "uretici": "Paket",
+      "ne_ise_yarar": "Surucu yok mu, DNS mi, kablo mu? Tek tikla katman katman olcer.",
+      "url": "ag-teshis",
+      "yontem": "yerel",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "windows_yeniden_baslat_gerekli",
+      "kategori": "22_Evrensel_Araclar",
+      "ad": "Bekleyen yeniden baslatma denetimi (yerel)",
+      "uretici": "Paket",
+      "ne_ise_yarar": "Surucu kurulumundan sonra yeniden baslatmanin gercekten gerekip gerekmedigini ve pending islemleri gosterir.",
+      "url": "bekleyen-islemler",
+      "yontem": "yerel",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": ""
+    },
+    {
+      "id": "directx_june2010",
+      "kategori": "23_Oyun_Program_Gereksinimleri",
+      "ad": "DirectX End-User Runtime (June 2010, 9.29.1974.1)",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "DX9/10/11 oyunlari icin eksik d3dx9_*.dll, xinput1_3, d3dcompiler_* dosyalarini kurar. Windows 10/11'de DirectX 12 hazir gelir ama 2010 runtime GELMEZ.",
+      "url": "https://download.microsoft.com/download/8/4/a/84a35bf1-dafe-4ae8-82af-ad2ae20b6b14/directx_Jun2010_redist.exe",
+      "yontem": "direct",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-cdn",
+      "not": "95.6 MB. Kurulumdan sonra DXSETUP.exe /silent. Steam oyunlarinin cogu bunu ister.",
+      "sessiz": "/Q /T:%TEMP%\\DX && %TEMP%\\DX\\DXSETUP.exe /silent"
+    },
+    {
+      "id": "vcredist_all",
+      "kategori": "23_Oyun_Program_Gereksinimleri",
+      "ad": "Visual C++ Redistributable 2015-2022 (x64 + x86)",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "MSVCP140.dll / VCRUNTIME140.dll hatalarinin tek cozumu; neredeyse her oyun ve program bunu kullanir. x86 ve x64 AYRI kurulur.",
+      "url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "zorunlu",
+      "dogrulama": "resmi-sayfa",
+      "not": "Ayni sayfada x86 ve x64 baglantilari var; IKISINI de kur. Paket ayrica Programlar\\Kurulumlar icinde hazir olabilir."
+    },
+    {
+      "id": "vcredist_legacy",
+      "kategori": "23_Oyun_Program_Gereksinimleri",
+      "ad": "Visual C++ 2005 / 2008 / 2010 / 2012 / 2013 Redistributable",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Eski oyunlar (2005-2014 arasi) kendi yilinin runtime'ini ister; 2015-2022 paketi bunlari KAPSAMAZ.",
+      "url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-sayfa",
+      "not": "Sayfanin altindaki 'Other versions' bolumu. Steam bir oyunda 'MSVCR100.dll eksik' diyorsa buradan 2010 x86 gelir."
+    },
+    {
+      "id": "dotnet_runtime",
+      "kategori": "23_Oyun_Program_Gereksinimleri",
+      "ad": ".NET Desktop Runtime 8 + 9 (x64 + x86)",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Modern uygulamalar ve bazi oyun araclari icin; Windows 11'de .NET 4.8 yerlesik, 8/9 DEGIL.",
+      "url": "https://dotnet.microsoft.com/en-us/download/dotnet",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-sayfa",
+      "not": "Her surum icin 'Desktop Runtime' (ASP.NET degil) x64 ve x86 indir."
+    },
+    {
+      "id": "dotnet_framework",
+      "kategori": "23_Oyun_Program_Gereksinimleri",
+      "ad": ".NET Framework 4.8.1 (Windows 7/8.1 icin)",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Windows 10/11'de 4.8 yerlesik; Windows 7/8.1 kurulumunda bircok program bunu ister.",
+      "url": "https://dotnet.microsoft.com/en-us/download/dotnet-framework/net481",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-sayfa",
+      "not": ""
+    },
+    {
+      "id": "vulkan_runtime",
+      "kategori": "23_Oyun_Program_Gereksinimleri",
+      "ad": "Vulkan Runtime (LunarG)",
+      "uretici": "LunarG / Khronos",
+      "ne_ise_yarar": "Vulkan kullanan oyunlar/emulatorler (RPCS3, DXVK, bazi Unity oyunlari) icin. Windows'ta yalnizca GPU surucusu yetmez: vulkan-1.dll gerekir.",
+      "url": "https://vulkan.lunarg.com/sdk/home#windows",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-sayfa",
+      "not": "SDK degil 'Runtime' bileşenini indir. NVIDIA/AMD surucusu bazen kendi Vulkan runtime'ini getirir; o zaman gerek olmayabilir."
+    },
+    {
+      "id": "openal",
+      "kategori": "23_Oyun_Program_Gereksinimleri",
+      "ad": "OpenAL 1.1 (Creative)",
+      "uretici": "Creative Technology",
+      "ne_ise_yarar": "Eski oyunlarda (Quake, Unreal, bazi Source oyunlari) 3D ses icin. 'OpenAL32.dll eksik' hatasinin cozumu.",
+      "url": "https://www.openal.org/downloads/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-sayfa",
+      "not": ""
+    },
+    {
+      "id": "physx",
+      "kategori": "23_Oyun_Program_Gereksinimleri",
+      "ad": "NVIDIA PhysX System Software",
+      "uretici": "NVIDIA",
+      "ne_ise_yarar": "PhysX kullanan eski oyunlar (Batman, Borderlands 2, Mirror's Edge) icin. GPU surucusunden AYRI pakettir.",
+      "url": "https://www.nvidia.com/en-us/drivers/physx/physx-9-21-0713-driver/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-sayfa",
+      "not": "Yalnizca NVIDIA ekran karti gerekmez; PhysX CPU'da da calisir, paket her sistemde kurulabilir."
+    },
+    {
+      "id": "java_runtime",
+      "kategori": "23_Oyun_Program_Gereksinimleri",
+      "ad": "Java Runtime (Eclipse Temurin JRE 21)",
+      "uretici": "Eclipse Adoptium",
+      "ne_ise_yarar": "Minecraft Java Edition ve Java tabanli kurumsal programlar.",
+      "url": "https://adoptium.net/tr/temurin/releases/?version=21&os=windows&arch=x64&package=jre",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "ACIK KAYNAK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-sayfa",
+      "not": "Oracle Java degil Temurin: ucretsiz, lisans sorunu yok. Minecraft kendi Java'sini getirebilir."
+    },
+    {
+      "id": "webview2",
+      "kategori": "23_Oyun_Program_Gereksinimleri",
+      "ad": "Microsoft Edge WebView2 Runtime",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Xbox uygulamasi, Steam overlay bazi pencereleri, EA/Ubisoft launcherlari WebView2 ister. Windows 11'de var, temiz Windows 10'da YOK olabilir.",
+      "url": "https://developer.microsoft.com/en-us/microsoft-edge/webview2/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-sayfa",
+      "not": "'Evergreen Standalone Installer' (x64) indir."
+    },
+    {
+      "id": "xna_framework",
+      "kategori": "23_Oyun_Program_Gereksinimleri",
+      "ad": "XNA Framework Redistributable 4.0",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Terraria, Stardew Valley gibi XNA oyunlarinin eski surumleri icin.",
+      "url": "https://www.microsoft.com/en-us/download/details.aspx?id=20914",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-sayfa",
+      "not": ""
+    },
+    {
+      "id": "media_feature_pack",
+      "kategori": "23_Oyun_Program_Gereksinimleri",
+      "ad": "Media Feature Pack (Windows N surumleri)",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Windows 10/11 'N' surumlerinde Media Player/medya bilesenleri yoktur; bazi oyunlar ve video oynaticilar calismaz.",
+      "url": "https://support.microsoft.com/en-us/topic/media-feature-pack-list-for-windows-n-editions-c1c6ff34-d74b-4b7a-850c-cbd6b8e9e0a2",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "ozel",
+      "dogrulama": "resmi-sayfa",
+      "not": "Yalnizca Windows N surumu kullaniyorsan gerekir (winver ile kontrol et)."
+    },
+    {
+      "id": "xbox_support",
+      "kategori": "23_Oyun_Program_Gereksinimleri",
+      "ad": "Xbox / Gaming Services (Microsoft Store)",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Game Pass, Xbox uygulamasi ve bazi oyunlarin lisans servisi. Bozulursa oyunlar acilmaz.",
+      "url": "gaming-services-onar",
+      "yontem": "yerel",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "YERLESIK",
+      "oncelik": "istege_bagli",
+      "dogrulama": "resmi-hub",
+      "not": "Arac Xbox/Gaming Services paket durumunu gosterir; onarim Microsoft Store uzerinden yapilir (kendisi indirmez)."
+    },
+    {
+      "id": "steam_runtime",
+      "kategori": "23_Oyun_Program_Gereksinimleri",
+      "ad": "Steam / Steamworks ortak bilesenleri",
+      "uretici": "Valve",
+      "ne_ise_yarar": "Steam oyunlarinin buyuk kismi Steamworks ve Steam runtime (SteamLinuxRuntime) ister.",
+      "url": "https://store.steampowered.com/about/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-sayfa",
+      "not": ""
+    },
+    {
+      "id": "easyanticheat_eac",
+      "kategori": "23_Oyun_Program_Gereksinimleri",
+      "ad": "Easy Anti-Cheat / BattlEye servisleri",
+      "uretici": "Epic / BattlEye",
+      "ne_ise_yarar": "Cok oyunculu oyunlarin anti-hile servisi; oyunla birlikte gelir ama bazen 'servis kurulamadi' hatasi verir.",
+      "url": "https://www.easy.ac/en-us/support/",
+      "yontem": "page",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "UCRETSIZ",
+      "oncelik": "ozel",
+      "dogrulama": "resmi-sayfa",
+      "not": "KURULUMU OYUNUN KENDISI yapar; buradan yalnizca destek/sorun giderme. Elle kurcalamak oyunu bozar."
+    },
+    {
+      "id": "dotnet_legacy_35",
+      "kategori": "23_Oyun_Program_Gereksinimleri",
+      "ad": ".NET Framework 3.5 (Windows Ozellikleri)",
+      "uretici": "Microsoft",
+      "ne_ise_yarar": "Eski programlar ve bazi kurulum sihirbazlari 3.5 ister; Windows 10/11'de kapali gelir.",
+      "url": "netfx3-ac",
+      "yontem": "yerel",
+      "aynalar": [],
+      "windows": [
+        "10",
+        "11"
+      ],
+      "mimari": [
+        "x64"
+      ],
+      "lisans": "YERLESIK",
+      "oncelik": "onerilen",
+      "dogrulama": "resmi-hub",
+      "not": "Arac NetFx3 durumunu olcer; kapaliysa DISM ile acmayi ONCE SORAR (yonetici gerekir, internet ister)."
+    }
+  ],
+  "artiklar": [
+    {
+      "ad": "KMS / crack / aktivasyon araclari",
+      "neden": "Yasadisi; Windows lisansi gerekir. Kisayol: gecerli dijital lisans veya kurumsal lisans."
+    },
+    {
+      "ad": "3. parti 'suruсu paketi' siteleri (driverpak, driverpack uzerine kurulu reklam paketleri)",
+      "neden": "Reklam/zararli yazilim riski. Resmi uretici + SDIO + Update Catalog yeterli."
+    },
+    {
+      "ad": "Hile/anti-cheat atlatma araclari, kernel cheat",
+      "neden": "Ban ve guvenlik riski; yasal degil."
+    },
+    {
+      "ad": "Uretici tarafindan dagitilmayan Windows surumleri (Ghost/Superlite) icin ozel surucu",
+      "neden": "Bu surumler Windows Update/surucu servislerini kapatabilir; cozum resmi ISO + manuel surucu."
+    },
+    {
+      "ad": "Modifiyeli/inzali GPU BIOS",
+      "neden": "Karti brick edebilir, garanti disi birakir."
+    },
+    {
+      "ad": "Rastgele 'AI driver updater' uygulamalari",
+      "neden": "Yanlis surucu ve abonelik tuzagi; resmi kaynak yok."
+    },
+    {
+      "ad": "Bootloader/Secure Boot anahtari kiran araclar (osoyoo, ventoy mod vb.)",
+      "neden": "Guvenlik zincirini bozar; yalnizca acik onay + geri donus planiyla."
+    },
+    {
+      "ad": "Uretici hesabi/abonelik isteyen 'bulut surucu' hizmetleri",
+      "neden": "Cevrimdisi kurtarma icin ise yaramaz."
+    }
+  ],
+  "istatistik": {
+    "kategori": 24,
+    "kayit": 254,
+    "dogrudan_indirilen": 3,
+    "github_ile": 12,
+    "sha256_kilidi": 4,
+    "kapsam_sinifi": 30
+  }
+}

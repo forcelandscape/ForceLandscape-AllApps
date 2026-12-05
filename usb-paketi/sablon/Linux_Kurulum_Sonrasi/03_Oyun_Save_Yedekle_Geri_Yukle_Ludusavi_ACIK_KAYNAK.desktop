@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Ludusavi — Oyun Kayıt (Save) Yedekleme
+Name[tr]=Ludusavi — Oyun Kayıt (Save) Yedekleme
+Comment=Steam/Heroic/Lutris oyun kayıtlarını yedekler ve geri yükler; Windows yedeğiyle uyumludur.
+Comment[tr]=Steam/Heroic/Lutris oyun kayıtlarını yedekler ve geri yükler; Windows yedeğiyle uyumludur.
+Exec=bash -c 'p="$(echo "$1" | sed "s|^file://||")"; exec bash "$(dirname "$p")/03_Oyun_Save_Yedekle_Geri_Yukle_Ludusavi_ACIK_KAYNAK.sh"' _ %k
+Icon=document-save
+Terminal=false
+Categories=Utility;
+Keywords=yedek;usb;arac;portable;

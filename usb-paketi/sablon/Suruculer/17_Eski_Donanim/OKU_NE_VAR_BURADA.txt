@@ -1,0 +1,36 @@
+﻿Eski Donanim (Windows 7/8/XP cagi)  (17_Eski_Donanim)
+======================================================
+
+2015 oncesi GPU, ses, ag ve yonga setleri.
+
+NOTLAR:
+ - uretici destegi bitmis olabilir; en son resmi surum en iyisidir
+ - Windows 10/11'de uyumluluk modu ve imza zorlamasi sorun cikarabilir
+ - Snappy (06) bu donanim icin en genis kapsamdir
+
+KESIF (bu kategori hangi aygitlar icin): 2015 oncesi BIOS/PCI revizyon veya Windows 7/8.1
+KAPSAM: Windows 7/8.1/XP cagi donanim + WinPE surucu gomme. Destek bitmis olsa da resmi son surumler listelendi.
+
+KAYITLAR (7 adet):
+ - [SAYFA] Windows 7/8.1 eski donanim surucu merkezleri  [Microsoft]
+        https://support.microsoft.com/en-us/windows/windows-7-support-ended-on-january-14-2020-b75d4580-2cc7-895a-2c9c-146686570a2a
+ - [SAYFA] NVIDIA 2010-2015 oncesi kartlar (Tesla/Fermi/Kepler)  [NVIDIA]
+        https://www.nvidia.com/en-us/drivers/
+ - [SAYFA] AMD HD 2000-7000 / R7-R9 eski kartlar  [AMD]
+        https://www.amd.com/en/support/download/drivers.html
+ - [SAYFA] Intel 1.-6. Nesil eski grafik suruculeri  [Intel]
+        https://www.intel.com/content/www/us/en/download-center/home.html
+ - [SAYFA] Creative Sound Blaster (eski X-Fi/Audigy)  [Creative]
+        https://support.creative.com/
+ - [SAYFA] ASIO4ALL (ucusuz ses kartlari icin low-latency)  [Michael Tippach]
+        https://www.asio4all.org/
+ - [SAYFA] Windows PE surucu entegrasyonu (dism)  [Microsoft]
+        https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/winpe-add-packages--optional-components-reference
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

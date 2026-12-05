@@ -1,0 +1,62 @@
+﻿Kablolu/Kablosuz Ag (LAN / Wi-Fi / Bluetooth)  (02_LAN_WiFi)
+=============================================================
+
+Ethernet, Wi-Fi, Bluetooth, USB modem/4G-5G modulleri.
+
+NOTLAR:
+ - cevrimdisi kurulumda EN KRITIK kategori: interneti bu actirir
+ - Realtek/Intel/MediaTek en yaygin uc ureticidir
+ - Broadcom ve bazi Qualcomm kartlar icin surucu OEM'e ozeldir (Windows Update Catalog'a bak)
+
+KESIF (bu kategori hangi aygitlar icin): PCI sinif 0x0200 (Ethernet) / 0x0280 (Wi-Fi); USB VID_0BDA/8087/0CF3/148F/0E8D sinif 0xE0/0xFF; SDIO
+KAPSAM: Yaygin 5 uretici + modem/tethering acil planlari var. Broadcom/Qualcomm eski kartlar icin surucu OEM'de; 19_ (Catalog) ile kapanir.
+
+KAYITLAR (20 adet):
+ - [SAYFA] Realtek PCIe FE/GbE/2.5G/5G/10G Ethernet Suruculeri  [Realtek]
+        https://www.realtek.com/Download/List?cate_id=584
+ - [SAYFA] Realtek USB Ethernet Suruculeri  [Realtek]
+        https://www.realtek.com/Download/List?cate_id=585
+ - [SAYFA] Realtek PCIe/USB WLAN (Wi-Fi) Suruculeri  [Realtek]
+        https://www.realtek.com/Download/List?cate_id=669
+ - [SAYFA] Realtek Bluetooth Suruculeri (Wi-Fi combo)  [Realtek]
+        https://www.realtek.com/Download/List?cate_id=676
+ - [SAYFA] Intel Wireless Wi-Fi Suruculeri (AX/BE/9000 serisi)  [Intel]
+        https://www.intel.com/content/www/us/en/download/19351/intel-wireless-wi-fi-drivers-for-windows-10-and-windows-11.html
+ - [SAYFA] Intel Wireless Bluetooth Suruculeri  [Intel]
+        https://www.intel.com/content/www/us/en/download/18649/intel-wireless-bluetooth-drivers-for-windows-10-and-windows-11.html
+ - [SAYFA] Intel Ethernet Complete Driver Pack (PROSet)  [Intel]
+        https://www.intel.com/content/www/us/en/download/15084/intel-ethernet-adapter-complete-driver-pack.html
+ - [SAYFA] Intel I225/I226 (2.5GbE) surucu sayfasi  [Intel]
+        https://www.intel.com/content/www/us/en/products/sku/210406/intel-ethernet-controller-i226v/downloads.html
+ - [SAYFA] Killer (Intel) E3000/E3100 ag suruculeri  [Intel / Rivet]
+        https://www.intel.com/content/www/us/en/download-center/home.html
+ - [SAYFA] MediaTek Wi-Fi 6/7 (MT7921/MT7922/MT7925) suruculeri  [MediaTek]
+        https://www.mediatek.com/products/broadband-wifi/mediatek-wi-fi-7
+ - [SAYFA] Qualcomm Wi-Fi (Atheros/QCA) suruculeri  [Qualcomm]
+        https://www.qualcomm.com/products/technology/wi-fi
+ - [SAYFA] Broadcom Wi-Fi suruculeri  [Broadcom]
+        https://www.broadcom.com/products/wireless-connectivity
+ - [SAYFA] Android USB Tethering (internet paylasimi)  [Google / OEM]
+        https://support.google.com/android/answer/9059108
+ - [SAYFA] iPhone USB Tethering (Apple Mobile Device)  [Apple]
+        https://support.apple.com/en-us/106372
+ - [SAYFA] Huawei 4G/5G USB modem + HiLink suruculeri  [Huawei]
+        https://consumer.huawei.com/en/support/
+ - [SAYFA] Zyxel 4G/5G modem ve router destek  [Zyxel]
+        https://www.zyxel.com/global/en/support/download
+ - [SAYFA] TP-Link USB Wi-Fi/LAN adaptor suruculeri  [TP-Link]
+        https://www.tp-link.com/tr/support/download/
+ - [SAYFA] D-Link USB Wi-Fi/LAN adaptor suruculeri  [D-Link]
+        https://support.dlink.com/
+ - [SAYFA] ASUS USB Wi-Fi/LAN adaptor suruculeri  [ASUS]
+        https://www.asus.com/tr/support/download-center/
+ - [SAYFA] NETGEAR USB Wi-Fi adaptor suruculeri  [NETGEAR]
+        https://www.netgear.com/support/
+
+NASIL KULLANILIR:
+  USB'de: Suruculer\0_SURUCU_MERKEZI.bat -> kategori numarasi
+  SAYFA tipliler: [5] resmi sayfa acilir, indirdigin dosya [7] ile hash+imza kontroluyle kaydedilir.
+  INDIR/GITHUB: [1] indir veya [2] indir+kur (SHA-256 + Authenticode zorunlu).
+  ARAC: [1] calistir (yerel eylem - indirme yok).
+
+Dosyalar bu klasore iner; mevcut dosyalar silinmez/uzerine yazilmaz.

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=RustDesk — Uzaktan Masaüstü Yardım
+Name[tr]=RustDesk — Uzaktan Masaüstü Yardım
+Comment=Güvendiğin birinin ekranını uzaktan görüp sana yardım etmesini sağlar (AnyDesk alternatifi).
+Comment[tr]=Güvendiğin birinin ekranını uzaktan görüp sana yardım etmesini sağlar (AnyDesk alternatifi).
+Exec=bash -c 'p="$(echo "$1" | sed "s|^file://||")"; exec bash "$(dirname "$p")/06_Uzaktan_Masaustu_Yardim_RustDesk_ACIK_KAYNAK.sh"' _ %k
+Icon=preferences-desktop-remote-desktop
+Terminal=false
+Categories=Utility;
+Keywords=yedek;usb;arac;portable;

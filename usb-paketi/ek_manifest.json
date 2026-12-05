@@ -1,0 +1,120 @@
+{
+  "schema": "hazir-usb-ek-manifest/v3",
+  "verified_date": "2026-12-04",
+  "note": "Mevcut Ventoy USB'yi SILMEDEN eksik kalan sistem/araclari ekler.",
+  "boot_isos": {
+    "memtest86plus": {
+      "name": "Memtest86+ v9.10 x86_64 (RAM / XMP kararlilik testi)",
+      "archive_zip_url": "https://www.memtest.org/download/v9.10/mt86plus_9.10_x86_64.iso.zip",
+      "archive_zip_sha256": "cdac22082bda1ad1514fe1b0c102c96acde9c7d6f19228bbddd0edf5652af88c",
+      "grub_zip_url": "https://www.memtest.org/download/v9.10/mt86plus_9.10_x86_64.grub.iso.zip",
+      "grub_zip_sha256": "404b4be7fe66501c1d30b3e7647d3ad985e2c0fffc16ac712d7315059e08682e",
+      "dest_usb": "ISO/memtest86plus_9.10_x64.iso",
+      "secure_boot_note": "Memtest86+ v9 kendi CA'si ile imzali; Secure Boot acikken 'Security Violation' verirse BIOS'ta Secure Boot gecici kapatilmali."
+    },
+    "supergrub2": {
+      "name": "Super Grub2 Disk 2.06s4 multiarch (bozulan Windows/Linux acilisini kurtarir)",
+      "urls": [
+        "https://downloads.sourceforge.net/project/supergrub2/2.06s4/super_grub2_disk_2.06s4/supergrub2-classic-2.06s4-multiarch-CD.iso"
+      ],
+      "sha256": "d26ee9cda990051fbe4c2b367659df5156a130a7ada29f0b4fb0e65928d8ebab",
+      "dest_usb": "ISO/supergrub2-2.06s4-multiarch.iso"
+    },
+    "shredos": {
+      "name": "ShredOS 0.43.1 x86_64 / nwipe (diski satmadan once guvenli silme - GERI DONUSU YOK)",
+      "urls": [
+        "https://github.com/PartialVolume/shredos.x86_64/releases/download/v2025.11_32_x86-64_0.43.1/shredos-2025.11_32_x86-64_v0.43.1_20261010.iso"
+      ],
+      "sha256": "d0ffb8d7b346289db93094dbf1d2a64692b7f7cb179cc1ca76b74fdffbac1414",
+      "dest_usb": "ISO/shredos-0.43.1-x86_64.iso",
+      "warning": "Secilen diskteki TUM VERILERI geri donusu olmayacak sekilde siler. Yanlis diski secme!"
+    }
+  },
+  "official_windows_via_fido": {
+    "win10_tr": {
+      "win": "10",
+      "lang": "Turkish",
+      "dest_usb": "ISO/Win10_22H2_TR.iso",
+      "min_bytes": 3500000000
+    },
+    "win11_tr": {
+      "win": "11",
+      "lang": "Turkish",
+      "dest_usb": "ISO/Win11_TR.iso",
+      "min_bytes": 4000000000
+    },
+    "verify": "Boyut > min_bytes VE 7za listesinde sources/boot.wim + sources/install.(wim|esd) bulunmali."
+  },
+  "portable_apps": {
+    "crystaldiskinfo": {
+      "name": "CrystalDiskInfo 9.9.5 Standard ZIP (reklamsiz / SSD-NVMe SMART sagligi)",
+      "urls": [
+        "https://downloads.sourceforge.net/project/crystaldiskinfo/9.9.5/CrystalDiskInfo9_9_5.zip"
+      ],
+      "sha256": "1a4cb60b54f721acd878046fd248e911718662450ec843c717d2608a7b5ce4d7",
+      "dest_dir": "Programlar/Tasinabilir/CrystalDiskInfo",
+      "main_exe": "DiskInfo64.exe"
+    },
+    "everything": {
+      "name": "Everything 1.4.1.1032 x64 Portable (aninda dosya arama, TR dil destekli)",
+      "urls": [
+        "https://www.voidtools.com/Everything-1.4.1.1032.x64.zip"
+      ],
+      "sha256": "698df475ec44e638f66f1b6a32d28fea613cec78d3b6310e6abe53431eeb940c",
+      "dest_dir": "Programlar/Tasinabilir/Everything",
+      "main_exe": "Everything.exe"
+    },
+    "notepadpp": {
+      "name": "Notepad++ 8.9.9.1 x64 Portable",
+      "urls": [
+        "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.portable.x64.zip"
+      ],
+      "sha256": "cbcefa34677e10fe6dd19802f7d6b3b9860cd6de62afeaae7680e09c51b47779",
+      "dest_dir": "Programlar/Tasinabilir/NotepadPP",
+      "main_exe": "notepad++.exe"
+    },
+    "hwinfo": {
+      "name": "HWiNFO 8.60 Portable (sicaklik / voltaj / sensor / donanim raporu)",
+      "urls": [
+        "https://www.hwinfo.com/files/hwi_860.zip",
+        "https://www.sac.sk/download/utildiag/hwi_860.zip"
+      ],
+      "sha256": null,
+      "verify_zip_and_authenticode_exe": "HWiNFO64.EXE",
+      "dest_dir": "Programlar/Tasinabilir/HWiNFO",
+      "main_exe": "HWiNFO64.EXE"
+    },
+    "rufus": {
+      "name": "Rufus 4.16 Portable",
+      "urls": [
+        "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16p.exe"
+      ],
+      "sha256": "8351a56c134aa6dd26a930d702cc3fd57f11ef90b17e55a8de960d5a73d46cfc",
+      "dest_file": "Programlar/Tasinabilir/rufus-4.16p.exe"
+    }
+  },
+  "hardware_specific_msi_b550_gaming_gen3": {
+    "board": "MSI B550 GAMING GEN3 (MS-7B86) - AMD B550 / Realtek RTL8111H LAN / Realtek ALC897 Audio",
+    "bios_zip": {
+      "version": "7B86vPB4 (2026-08-21 stable)",
+      "urls": [
+        "https://download.msi.com/bos_exe/mb/7B86vPB4.zip"
+      ],
+      "sha256": "a8e755911b631d4956ed000b676bc0f6f494f2d739a2b172c19c9d1c0a819f19",
+      "dest_file": "Suruculer/07_MSI_B550_BIOS/7B86vPB4.zip"
+    },
+    "sdio_backup_drivers": {
+      "name": "SDIO Backup Drivers 1.5.0 (surucu sertifika zinciri dogrulamali yedekleme)",
+      "urls": [
+        "https://www.glenn.delahoy.com/downloads/sdio/SDIOBackupDrivers150.zip"
+      ],
+      "verify_zip_open": true,
+      "dest_dir": "Suruculer/SDIO_Backup_Drivers"
+    },
+    "driver_pages": {
+      "msi_all": "https://www.msi.com/Motherboard/B550-GAMING-GEN3/support#driver",
+      "amd_b550_chipset": "https://www.amd.com/en/support/downloads/drivers.html/chipsets/am4/b550.html",
+      "msi_bios_sop": "https://storage-asset.msi.com/files/pdf/How_to_flash_the_BIOS.pdf"
+    }
+  }
+}

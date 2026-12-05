@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=BAŞLA — USB Linux Ana Menü (Çift Tıkla)
+Name[tr]=BAŞLA — USB Linux Ana Menü (Çift Tıkla)
+Comment=Açık kaynak taşınabilir araçlar ve Linux kurulum sihirbazı (komut yazmadan)
+Comment[tr]=Açık kaynak taşınabilir araçlar ve Linux kurulum sihirbazı (komut yazmadan)
+Exec=bash -c 'p="$(echo "$1" | sed "s|^file://||")"; exec bash "$(dirname "$p")/00_BASLA_LINUX_ANA_MENU.sh"' _ %k
+Icon=drive-removable-media-usb
+Terminal=false
+Categories=System;Utility;
