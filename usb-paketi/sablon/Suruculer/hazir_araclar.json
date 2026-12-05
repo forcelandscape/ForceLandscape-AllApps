@@ -1,0 +1,2498 @@
+{
+  "schema": "hazir-araclar/v2",
+  "surum": "7.0.0",
+  "tarih": "2026-12-05",
+  "kaynak": "GitHub Releases API (canli)",
+  "kural": "Her kayit gercek API cevabidir. sha256 alani GitHub'in 'digest' alanindan gelir; bos ise indirme sirasinda yerelde hesaplanip dogrulanmalidir. arm/32-bit ve sembol/checksum dosyalari secilmez.",
+  "guncelleme": "python3 araclar/gh_arac_cek.py",
+  "istatistik": {
+    "repo": 38,
+    "windows_asset": 31,
+    "linux_asset": 18,
+    "hata": 0
+  },
+  "hatalar": [],
+  "araclar": [
+    {
+      "repo": "ChrisTitusTech/winutil",
+      "proje": "winutil",
+      "surum": "26.11.13",
+      "yayin": "2026-11-13",
+      "platform": "win",
+      "kategori": "ARAC",
+      "ne_ise_yarar": "Windows kurulum sonrasi tek tik: debloat, program kurulumu, onarim, guncelleme",
+      "url_sayfa": "https://github.com/ChrisTitusTech/winutil/releases/tag/26.11.13",
+      "asset_sayisi": 1,
+      "windows": {
+        "ad": "winutil.ps1",
+        "boyut_mb": 1.25,
+        "url": "https://github.com/ChrisTitusTech/winutil/releases/download/26.11.13/winutil.ps1",
+        "sha256": "e9d05a59d564b4fbb61fcfa1a594504a0f81e8d27c787119e72a99b57ddbe66d",
+        "indirme": 775465
+      },
+      "linux": null,
+      "assetler": [
+        {
+          "ad": "winutil.ps1",
+          "boyut_mb": 1.25,
+          "url": "https://github.com/ChrisTitusTech/winutil/releases/download/26.11.13/winutil.ps1",
+          "sha256": "e9d05a59d564b4fbb61fcfa1a594504a0f81e8d27c787119e72a99b57ddbe66d",
+          "indirme": 775465
+        }
+      ]
+    },
+    {
+      "repo": "Raphire/Win11Debloat",
+      "proje": "Win11Debloat",
+      "surum": "2026.10.30",
+      "yayin": "2026-10-31",
+      "platform": "win",
+      "kategori": "ARAC",
+      "ne_ise_yarar": "Windows 11/10 gereksiz uygulama, reklam ve telemetri temizligi",
+      "url_sayfa": "https://github.com/Raphire/Win11Debloat/releases/tag/2026.10.30",
+      "asset_sayisi": 3,
+      "windows": {
+        "ad": "Get.ps1",
+        "boyut_mb": 0.01,
+        "url": "https://github.com/Raphire/Win11Debloat/releases/download/2026.10.30/Get.ps1",
+        "sha256": "bc165d4713c392f50b330e311d7c6d897c2f27fadd7517321296bfc1a04f466d",
+        "indirme": 317423
+      },
+      "linux": null,
+      "assetler": [
+        {
+          "ad": "Get.ps1",
+          "boyut_mb": 0.01,
+          "url": "https://github.com/Raphire/Win11Debloat/releases/download/2026.10.30/Get.ps1",
+          "sha256": "bc165d4713c392f50b330e311d7c6d897c2f27fadd7517321296bfc1a04f466d",
+          "indirme": 317423
+        },
+        {
+          "ad": "SHA256SUMS",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/Raphire/Win11Debloat/releases/download/2026.10.30/SHA256SUMS",
+          "sha256": "0171b7997116d5a1c4eaa9dab94a29c7b59eec9519c18333e83b1a479ea8cab8",
+          "indirme": 279599
+        },
+        {
+          "ad": "Win11Debloat.zip",
+          "boyut_mb": 0.72,
+          "url": "https://github.com/Raphire/Win11Debloat/releases/download/2026.10.30/Win11Debloat.zip",
+          "sha256": "6830bf501d2740c3317133ac0ecdc2a3ab80ed7f6c83e7f0f20dc66afbf758a7",
+          "indirme": 343321
+        }
+      ]
+    },
+    {
+      "repo": "marticliment/UniGetUI",
+      "proje": "UniGetUI",
+      "surum": "v2026.3.6",
+      "yayin": "2026-12-02",
+      "platform": "win",
+      "kategori": "PAKET",
+      "ne_ise_yarar": "winget/scoop/choco/pip/npm icin tek arayuz (GUI)",
+      "url_sayfa": "https://github.com/Devolutions/UniGetUI/releases/tag/v2026.3.6",
+      "asset_sayisi": 23,
+      "windows": {
+        "ad": "UniGetUI.Installer.x64.exe",
+        "boyut_mb": 37.91,
+        "url": "https://github.com/Devolutions/UniGetUI/releases/download/v2026.3.6/UniGetUI.Installer.x64.exe",
+        "sha256": "1fcc38daf36ea60f71cc7061f4d99f96ca0b35c1ddf2876605eb4b3c4ffccbe7",
+        "indirme": 4927
+      },
+      "linux": null,
+      "assetler": [
+        {
+          "ad": "checksums.txt",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/Devolutions/UniGetUI/releases/download/v2026.3.6/checksums.txt",
+          "sha256": "cd1f7b6afc3c5f2134494887d04cc9d8a0979122d770e2bf560de265b59a542e",
+          "indirme": 270
+        },
+        {
+          "ad": "sizes.arm64.json",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/Devolutions/UniGetUI/releases/download/v2026.3.6/sizes.arm64.json",
+          "sha256": "d6eee7ce6082694f4ab86418b0b96ff834ffe3864b255f230eebc68732275fff",
+          "indirme": 52
+        },
+        {
+          "ad": "sizes.linux-arm64.json",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/Devolutions/UniGetUI/releases/download/v2026.3.6/sizes.linux-arm64.json",
+          "sha256": "e076ee79751a17400a6c97a89f29f3417a20edbaed700eebf70664e948fe9ce0",
+          "indirme": 49
+        },
+        {
+          "ad": "sizes.linux-x64.json",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/Devolutions/UniGetUI/releases/download/v2026.3.6/sizes.linux-x64.json",
+          "sha256": "b92b22c9e1cf14ff7b565c457c8e83e29413f5eb06f4574696e96da79429fb9d",
+          "indirme": 58
+        },
+        {
+          "ad": "sizes.macos-arm64.json",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/Devolutions/UniGetUI/releases/download/v2026.3.6/sizes.macos-arm64.json",
+          "sha256": "8084ad67d0ad7033e809e498b902a328a9c34229a4a2259f773419988b6ca402",
+          "indirme": 50
+        },
+        {
+          "ad": "sizes.macos-x64.json",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/Devolutions/UniGetUI/releases/download/v2026.3.6/sizes.macos-x64.json",
+          "sha256": "28739d95cd0dacd059b49920c3fb6f4f6834fe03d01a313f9c134f0fe326b562",
+          "indirme": 60
+        },
+        {
+          "ad": "sizes.md",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/Devolutions/UniGetUI/releases/download/v2026.3.6/sizes.md",
+          "sha256": "58f05baffa97551e4309c3a688dd2a3378ffdb406095936bdfc69bf6616ae22e",
+          "indirme": 68
+        },
+        {
+          "ad": "sizes.x64.json",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/Devolutions/UniGetUI/releases/download/v2026.3.6/sizes.x64.json",
+          "sha256": "769f6148b2e16ca09d9f1284e5ed82b60b5cc8909acaac2db30d3d5a86dab463",
+          "indirme": 65
+        },
+        {
+          "ad": "UniGetUI.arm64.zip",
+          "boyut_mb": 54.68,
+          "url": "https://github.com/Devolutions/UniGetUI/releases/download/v2026.3.6/UniGetUI.arm64.zip",
+          "sha256": "15c9bffa53e0145e6c9ea8fbfb54f12cdbbf25f0683cd688728552cd0ac07a20",
+          "indirme": 289
+        },
+        {
+          "ad": "UniGetUI.Installer.arm64.exe",
+          "boyut_mb": 36.0,
+          "url": "https://github.com/Devolutions/UniGetUI/releases/download/v2026.3.6/UniGetUI.Installer.arm64.exe",
+          "sha256": "1801afb6f918b1dd2fbf2dcb8d89d467ab49a7ccd5079ba4fb8c466b46be50e1",
+          "indirme": 459
+        }
+      ]
+    },
+    {
+      "repo": "ScoopInstaller/Scoop",
+      "proje": "Scoop",
+      "surum": "v0.6.0",
+      "yayin": "2026-09-30",
+      "platform": "win",
+      "kategori": "PAKET",
+      "ne_ise_yarar": "Kurulum gerektirmeyen tasinabilir program yoneticisi",
+      "url_sayfa": "https://github.com/ScoopInstaller/Scoop/releases/tag/v0.6.0",
+      "asset_sayisi": 0,
+      "windows": null,
+      "linux": null,
+      "sayfa": true,
+      "assetler": []
+    },
+    {
+      "repo": "chocolatey/choco",
+      "proje": "choco",
+      "surum": "2.7.5",
+      "yayin": "2026-10-28",
+      "platform": "win",
+      "kategori": "PAKET",
+      "ne_ise_yarar": "Windows paket yoneticisi (kurumsal ortamda yaygin)",
+      "url_sayfa": "https://github.com/chocolatey/choco/releases/tag/2.7.5",
+      "asset_sayisi": 4,
+      "windows": {
+        "ad": "chocolatey-2.7.5.0.msi",
+        "boyut_mb": 6.4,
+        "url": "https://github.com/chocolatey/choco/releases/download/2.7.5/chocolatey-2.7.5.0.msi",
+        "sha256": "b5e0ba4464aa490d7d8734046475db596f5d3f7fc8796e358297e013d4d87c5e",
+        "indirme": 22638
+      },
+      "linux": null,
+      "assetler": [
+        {
+          "ad": "chocolatey-2.7.5.0.msi",
+          "boyut_mb": 6.4,
+          "url": "https://github.com/chocolatey/choco/releases/download/2.7.5/chocolatey-2.7.5.0.msi",
+          "sha256": "b5e0ba4464aa490d7d8734046475db596f5d3f7fc8796e358297e013d4d87c5e",
+          "indirme": 22638
+        },
+        {
+          "ad": "chocolatey.2.7.5.nupkg",
+          "boyut_mb": 5.45,
+          "url": "https://github.com/chocolatey/choco/releases/download/2.7.5/chocolatey.2.7.5.nupkg",
+          "sha256": "f86f99a18d236c2f99e6f67a20be7adc65c6c7756bf6cf3b43759e7ec0aa5839",
+          "indirme": 1396
+        },
+        {
+          "ad": "chocolatey.lib.2.7.5.nupkg",
+          "boyut_mb": 5.99,
+          "url": "https://github.com/chocolatey/choco/releases/download/2.7.5/chocolatey.lib.2.7.5.nupkg",
+          "sha256": "346c7144e42c1370689a325ad8cb704a1468ea599d6c51f0b0cb1ce0a16d90d3",
+          "indirme": 815
+        },
+        {
+          "ad": "chocolatey.v2.7.5.tar.gz",
+          "boyut_mb": 6.1,
+          "url": "https://github.com/chocolatey/choco/releases/download/2.7.5/chocolatey.v2.7.5.tar.gz",
+          "sha256": "995dae978d9fb0c0a5fae96c84fb90cc2fe1bb86bb33b358bb3d49611713648b",
+          "indirme": 1276
+        }
+      ]
+    },
+    {
+      "repo": "microsoft/winget-cli",
+      "proje": "winget-cli",
+      "surum": "v1.29.380",
+      "yayin": "2026-09-21",
+      "platform": "win",
+      "kategori": "PAKET",
+      "ne_ise_yarar": "winget komut satiri (Microsoft Store uzerinden kurulum)",
+      "url_sayfa": "https://github.com/microsoft/winget-cli/releases/tag/v1.29.380",
+      "asset_sayisi": 7,
+      "windows": {
+        "ad": "Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle",
+        "boyut_mb": 207.21,
+        "url": "https://github.com/microsoft/winget-cli/releases/download/v1.29.380/Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle",
+        "sha256": "65dea9c01ce08ee7b763366b27c0e651f97db857c11ca9b9c301826c10092f2e",
+        "indirme": 4399221
+      },
+      "linux": null,
+      "assetler": [
+        {
+          "ad": "DesktopAppInstallerPolicies.zip",
+          "boyut_mb": 0.04,
+          "url": "https://github.com/microsoft/winget-cli/releases/download/v1.29.380/DesktopAppInstallerPolicies.zip",
+          "sha256": "a0793f0832ba540a55848deeee271c3686f2149cb4ead7fe72be2417c9f62605",
+          "indirme": 11679
+        },
+        {
+          "ad": "DesktopAppInstaller_Dependencies.json",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/microsoft/winget-cli/releases/download/v1.29.380/DesktopAppInstaller_Dependencies.json",
+          "sha256": "a56ddd79cf9cd056d9546cfeb6958c2b44d20f6221f8518bf17b003717d47a7a",
+          "indirme": 471499
+        },
+        {
+          "ad": "DesktopAppInstaller_Dependencies.txt",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/microsoft/winget-cli/releases/download/v1.29.380/DesktopAppInstaller_Dependencies.txt",
+          "sha256": "88e05297d8dcd3cf99407d251e9be7f1e061e56aaae46a08528f057991d5217d",
+          "indirme": 15071
+        },
+        {
+          "ad": "DesktopAppInstaller_Dependencies.zip",
+          "boyut_mb": 93.23,
+          "url": "https://github.com/microsoft/winget-cli/releases/download/v1.29.380/DesktopAppInstaller_Dependencies.zip",
+          "sha256": "ba875afe9d190f61218985ac0292a99d1db710bf93e13c68944ca9d89f0d82d1",
+          "indirme": 802147
+        },
+        {
+          "ad": "e53e159d00e04f729cc2180cffd1c02e_License1.xml",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/microsoft/winget-cli/releases/download/v1.29.380/e53e159d00e04f729cc2180cffd1c02e_License1.xml",
+          "sha256": "bcb15118ec47df24e3e6013a7006147c3a15b3a8104ed660fe87c8b4ed01f485",
+          "indirme": 869994
+        },
+        {
+          "ad": "Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle",
+          "boyut_mb": 207.21,
+          "url": "https://github.com/microsoft/winget-cli/releases/download/v1.29.380/Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle",
+          "sha256": "65dea9c01ce08ee7b763366b27c0e651f97db857c11ca9b9c301826c10092f2e",
+          "indirme": 4399221
+        },
+        {
+          "ad": "Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.txt",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/microsoft/winget-cli/releases/download/v1.29.380/Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.txt",
+          "sha256": "e2a86a4832d96527f11e49c8764adcbca5325a356cfe948296799466df969cdd",
+          "indirme": 70947
+        }
+      ]
+    },
+    {
+      "repo": "lostindark/DriverStoreExplorer",
+      "proje": "DriverStoreExplorer",
+      "surum": "v1.0.75",
+      "yayin": "2026-11-06",
+      "platform": "win",
+      "kategori": "SURUCU",
+      "ne_ise_yarar": "Surucu deposu temizligi ve eski surucu silme (RAPR)",
+      "url_sayfa": "https://github.com/lostindark/DriverStoreExplorer/releases/tag/v1.0.75",
+      "asset_sayisi": 1,
+      "windows": {
+        "ad": "DriverStoreExplorer-v1.0.75.zip",
+        "boyut_mb": 0.84,
+        "url": "https://github.com/lostindark/DriverStoreExplorer/releases/download/v1.0.75/DriverStoreExplorer-v1.0.75.zip",
+        "sha256": "a3c4a37a27b07981187f5932db48ddc4299eebe5a102a90f95d04aeb8afc2047",
+        "indirme": 49896
+      },
+      "linux": null,
+      "assetler": [
+        {
+          "ad": "DriverStoreExplorer-v1.0.75.zip",
+          "boyut_mb": 0.84,
+          "url": "https://github.com/lostindark/DriverStoreExplorer/releases/download/v1.0.75/DriverStoreExplorer-v1.0.75.zip",
+          "sha256": "a3c4a37a27b07981187f5932db48ddc4299eebe5a102a90f95d04aeb8afc2047",
+          "indirme": 49896
+        }
+      ]
+    },
+    {
+      "repo": "OpenTabletDriver/OpenTabletDriver",
+      "proje": "OpenTabletDriver",
+      "surum": "v0.6.8.1",
+      "yayin": "2026-10-29",
+      "platform": "ikisi",
+      "kategori": "SURUCU",
+      "ne_ise_yarar": "Wacom/Huion/XP-Pen icin acik kaynak tablet surucusu",
+      "url_sayfa": "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/tag/v0.6.8.1",
+      "asset_sayisi": 10,
+      "windows": {
+        "ad": "OpenTabletDriver-0.6.8.1_win-x64.zip",
+        "boyut_mb": 10.48,
+        "url": "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v0.6.8.1/OpenTabletDriver-0.6.8.1_win-x64.zip",
+        "sha256": "a41d719621cc05f5987c251a5d35099a5d751f1ba2f454652b1aa2b87376f8bd",
+        "indirme": 55728
+      },
+      "linux": {
+        "ad": "opentabletdriver_0.6.8.1-1_x64.deb",
+        "boyut_mb": 6.48,
+        "url": "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v0.6.8.1/opentabletdriver_0.6.8.1-1_x64.deb",
+        "sha256": "346c90ccd152f26aa4d2ef1fcb5767f6b5e73535ee809418f2c9f539fe0f42b2",
+        "indirme": 4869
+      },
+      "assetler": [
+        {
+          "ad": "opentabletdriver-0.6.8.1-1.x86_64.rpm",
+          "boyut_mb": 6.47,
+          "url": "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v0.6.8.1/opentabletdriver-0.6.8.1-1.x86_64.rpm",
+          "sha256": "c6d3f27adba1a5a5070a13b781bb559f30533785df5de33e7d8cbb2f51bd5fa4",
+          "indirme": 7046
+        },
+        {
+          "ad": "opentabletdriver-0.6.8.1_linux-arm64_binary.tar.gz",
+          "boyut_mb": 10.93,
+          "url": "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v0.6.8.1/opentabletdriver-0.6.8.1_linux-arm64_binary.tar.gz",
+          "sha256": "ad523137f35de94c19b6ae1f2308881a1a48b4d38122de4da87f043544e3eec2",
+          "indirme": 1249
+        },
+        {
+          "ad": "opentabletdriver-0.6.8.1_linux-arm64_simple.tar.gz",
+          "boyut_mb": 10.91,
+          "url": "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v0.6.8.1/opentabletdriver-0.6.8.1_linux-arm64_simple.tar.gz",
+          "sha256": "189f50f8ae617aecfedaf412e8c4b818c56057e6bee163b7b5db907c6201d375",
+          "indirme": 146
+        },
+        {
+          "ad": "opentabletdriver-0.6.8.1_linux-x64_binary.tar.gz",
+          "boyut_mb": 10.9,
+          "url": "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v0.6.8.1/opentabletdriver-0.6.8.1_linux-x64_binary.tar.gz",
+          "sha256": "b17929fe2071ab97381706f8f36391312c2495cd1037e1dc121a0aee7abfe1d5",
+          "indirme": 2336
+        },
+        {
+          "ad": "opentabletdriver-0.6.8.1_linux-x64_simple.tar.gz",
+          "boyut_mb": 10.87,
+          "url": "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v0.6.8.1/opentabletdriver-0.6.8.1_linux-x64_simple.tar.gz",
+          "sha256": "ca32ea69dc63fbf50aab8513d6950522a09646b60433c2d24966a5de0d9a3a25",
+          "indirme": 224
+        },
+        {
+          "ad": "OpenTabletDriver-0.6.8.1_osx-arm64.tar.gz",
+          "boyut_mb": 97.7,
+          "url": "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v0.6.8.1/OpenTabletDriver-0.6.8.1_osx-arm64.tar.gz",
+          "sha256": "bbd3957ba5a8809e377cda0b746c9a0578d382970375a8ee3f51db68f7b2e328",
+          "indirme": 7042
+        },
+        {
+          "ad": "OpenTabletDriver-0.6.8.1_osx-x64.tar.gz",
+          "boyut_mb": 38.51,
+          "url": "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v0.6.8.1/OpenTabletDriver-0.6.8.1_osx-x64.tar.gz",
+          "sha256": "c8a90bd5627f3e1f7360d553484897f006416b3fc84674ef9c2cddfb1b941305",
+          "indirme": 1552
+        },
+        {
+          "ad": "OpenTabletDriver-0.6.8.1_win-arm64.zip",
+          "boyut_mb": 10.44,
+          "url": "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v0.6.8.1/OpenTabletDriver-0.6.8.1_win-arm64.zip",
+          "sha256": "617b7ee5513bd2ea1c13698ddda8ddbab985feb4bad5d6afc4ac773f5469c6a3",
+          "indirme": 1842
+        },
+        {
+          "ad": "OpenTabletDriver-0.6.8.1_win-x64.zip",
+          "boyut_mb": 10.48,
+          "url": "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v0.6.8.1/OpenTabletDriver-0.6.8.1_win-x64.zip",
+          "sha256": "a41d719621cc05f5987c251a5d35099a5d751f1ba2f454652b1aa2b87376f8bd",
+          "indirme": 55728
+        },
+        {
+          "ad": "opentabletdriver_0.6.8.1-1_x64.deb",
+          "boyut_mb": 6.48,
+          "url": "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v0.6.8.1/opentabletdriver_0.6.8.1-1_x64.deb",
+          "sha256": "346c90ccd152f26aa4d2ef1fcb5767f6b5e73535ee809418f2c9f539fe0f42b2",
+          "indirme": 4869
+        }
+      ]
+    },
+    {
+      "repo": "Nefarius/ViGEmBus",
+      "proje": "ViGEmBus",
+      "surum": "v1.22.0",
+      "yayin": "2023-11-02",
+      "platform": "win",
+      "kategori": "SURUCU",
+      "ne_ise_yarar": "Sanal oyun kolu surucusu (DS4, x360 emulasyonu)",
+      "url_sayfa": "https://github.com/nefarius/ViGEmBus/releases/tag/v1.22.0",
+      "asset_sayisi": 1,
+      "windows": {
+        "ad": "ViGEmBus_1.22.0_x64_x86_arm64.exe",
+        "boyut_mb": 5.99,
+        "url": "https://github.com/nefarius/ViGEmBus/releases/download/v1.22.0/ViGEmBus_1.22.0_x64_x86_arm64.exe",
+        "sha256": "",
+        "indirme": 18802110
+      },
+      "linux": null,
+      "assetler": [
+        {
+          "ad": "ViGEmBus_1.22.0_x64_x86_arm64.exe",
+          "boyut_mb": 5.99,
+          "url": "https://github.com/nefarius/ViGEmBus/releases/download/v1.22.0/ViGEmBus_1.22.0_x64_x86_arm64.exe",
+          "sha256": "",
+          "indirme": 18802110
+        }
+      ]
+    },
+    {
+      "repo": "nefarius/HidHide",
+      "proje": "HidHide",
+      "surum": "v1.5.230.0",
+      "yayin": "2024-05-11",
+      "platform": "win",
+      "kategori": "SURUCU",
+      "ne_ise_yarar": "HID aygit gizleme (oyun/uygulama cakismasi icin)",
+      "url_sayfa": "https://github.com/nefarius/HidHide/releases/tag/v1.5.230.0",
+      "asset_sayisi": 1,
+      "windows": {
+        "ad": "HidHide_1.5.230_x64.exe",
+        "boyut_mb": 7.7,
+        "url": "https://github.com/nefarius/HidHide/releases/download/v1.5.230.0/HidHide_1.5.230_x64.exe",
+        "sha256": "",
+        "indirme": 2412217
+      },
+      "linux": null,
+      "assetler": [
+        {
+          "ad": "HidHide_1.5.230_x64.exe",
+          "boyut_mb": 7.7,
+          "url": "https://github.com/nefarius/HidHide/releases/download/v1.5.230.0/HidHide_1.5.230_x64.exe",
+          "sha256": "",
+          "indirme": 2412217
+        }
+      ]
+    },
+    {
+      "repo": "dorssel/usbipd-win",
+      "proje": "usbipd-win",
+      "surum": "v5.3.0",
+      "yayin": "2025-10-11",
+      "platform": "win",
+      "kategori": "SURUCU",
+      "ne_ise_yarar": "USB cihazi ag uzerinden paylasma (WSL2 dahil)",
+      "url_sayfa": "https://github.com/dorssel/usbipd-win/releases/tag/v5.3.0",
+      "asset_sayisi": 3,
+      "windows": {
+        "ad": "usbipd-win_5.3.0_x64.msi",
+        "boyut_mb": 4.29,
+        "url": "https://github.com/dorssel/usbipd-win/releases/download/v5.3.0/usbipd-win_5.3.0_x64.msi",
+        "sha256": "1c984914aec944de19b64eff232421439629699f8138e3ddc29301175bc6d938",
+        "indirme": 544601
+      },
+      "linux": null,
+      "assetler": [
+        {
+          "ad": "multiple.intoto.jsonl",
+          "boyut_mb": 0.01,
+          "url": "https://github.com/dorssel/usbipd-win/releases/download/v5.3.0/multiple.intoto.jsonl",
+          "sha256": "e982299a85c9527fda34d3d853199a7ca4a35fb8a95708294d2f3911506662fd",
+          "indirme": 115
+        },
+        {
+          "ad": "usbipd-win_5.3.0_arm64.msi",
+          "boyut_mb": 4.24,
+          "url": "https://github.com/dorssel/usbipd-win/releases/download/v5.3.0/usbipd-win_5.3.0_arm64.msi",
+          "sha256": "efd7c4eb99b144c1623e616064a7b262f83d0994b0d7fde16c95d4b07528b24d",
+          "indirme": 24433
+        },
+        {
+          "ad": "usbipd-win_5.3.0_x64.msi",
+          "boyut_mb": 4.29,
+          "url": "https://github.com/dorssel/usbipd-win/releases/download/v5.3.0/usbipd-win_5.3.0_x64.msi",
+          "sha256": "1c984914aec944de19b64eff232421439629699f8138e3ddc29301175bc6d938",
+          "indirme": 544601
+        }
+      ]
+    },
+    {
+      "repo": "fwupd/fwupd",
+      "proje": "fwupd",
+      "surum": "2.1.10",
+      "yayin": "2026-11-16",
+      "platform": "linux",
+      "kategori": "SURUCU",
+      "ne_ise_yarar": "Linux firmware guncelleme (LVFS uzerinden BIOS/SSD/cevre birimi)",
+      "url_sayfa": "https://github.com/fwupd/fwupd/releases/tag/2.1.10",
+      "asset_sayisi": 3,
+      "windows": null,
+      "linux": {
+        "ad": "fwupd-2.1.10.tar.xz",
+        "boyut_mb": 4.89,
+        "url": "https://github.com/fwupd/fwupd/releases/download/2.1.10/fwupd-2.1.10.tar.xz",
+        "sha256": "cb23ab505cabaf616dacfc199f710f883329e8782ca3aa67548bdb7181d62fab",
+        "indirme": 1401
+      },
+      "assetler": [
+        {
+          "ad": "fwupd-2.1.10.tar.xz",
+          "boyut_mb": 4.89,
+          "url": "https://github.com/fwupd/fwupd/releases/download/2.1.10/fwupd-2.1.10.tar.xz",
+          "sha256": "cb23ab505cabaf616dacfc199f710f883329e8782ca3aa67548bdb7181d62fab",
+          "indirme": 1401
+        },
+        {
+          "ad": "fwupd-2.1.10.tar.xz.asc",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/fwupd/fwupd/releases/download/2.1.10/fwupd-2.1.10.tar.xz.asc",
+          "sha256": "58146bdadf871a623b64ef4c42d116cacd001d4ff32d893bd4b29a79d700ac5c",
+          "indirme": 65
+        },
+        {
+          "ad": "fwupd-2.1.10.tar.xz.sha256sum",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/fwupd/fwupd/releases/download/2.1.10/fwupd-2.1.10.tar.xz.sha256sum",
+          "sha256": "3e5772613a9bfd18458bd7d03ed6d8ff136e00b4633998c1054f30150c20929e",
+          "indirme": 16
+        }
+      ]
+    },
+    {
+      "repo": "pbatard/rufus",
+      "proje": "rufus",
+      "surum": "v4.16",
+      "yayin": "2026-11-17",
+      "platform": "win",
+      "kategori": "ARAC",
+      "ne_ise_yarar": "ISO'yu USB'ye yazma (Windows kurulum medyasi)",
+      "url_sayfa": "https://github.com/pbatard/rufus/releases/tag/v4.16",
+      "asset_sayisi": 7,
+      "windows": {
+        "ad": "rufus-4.16.exe",
+        "boyut_mb": 1.89,
+        "url": "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16.exe",
+        "sha256": "8351a56c134aa6dd26a930d702cc3fd57f11ef90b17e55a8de960d5a73d46cfc",
+        "indirme": 1499829
+      },
+      "linux": null,
+      "assetler": [
+        {
+          "ad": "rufus-4.16.exe",
+          "boyut_mb": 1.89,
+          "url": "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16.exe",
+          "sha256": "8351a56c134aa6dd26a930d702cc3fd57f11ef90b17e55a8de960d5a73d46cfc",
+          "indirme": 1499829
+        },
+        {
+          "ad": "rufus-4.16.exe.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16.exe.sig",
+          "sha256": "8f501b74bf57c2af48841beea949f8ba6b5f6c38e1ffee4b94550a97b8ec9371",
+          "indirme": 194237
+        },
+        {
+          "ad": "rufus-4.16p.exe",
+          "boyut_mb": 1.89,
+          "url": "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16p.exe",
+          "sha256": "8351a56c134aa6dd26a930d702cc3fd57f11ef90b17e55a8de960d5a73d46cfc",
+          "indirme": 537419
+        },
+        {
+          "ad": "rufus-4.16_arm64.exe",
+          "boyut_mb": 5.24,
+          "url": "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16_arm64.exe",
+          "sha256": "301e7bfe41d7fa15bf75da189302eb797986a77629ea4e41b172431beef2744c",
+          "indirme": 71719
+        },
+        {
+          "ad": "rufus-4.16_arm64.exe.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16_arm64.exe.sig",
+          "sha256": "2de308d0cc9f0df7d794a3dd4b1cc635bb7364b2a614dd571325361927ff7de4",
+          "indirme": 1352
+        },
+        {
+          "ad": "rufus-4.16_x86.exe",
+          "boyut_mb": 1.84,
+          "url": "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16_x86.exe",
+          "sha256": "bf7375002ba867327d86c32839cff8dd7dd798853ac750a918312ccdcc3bd86a",
+          "indirme": 113870
+        },
+        {
+          "ad": "rufus-4.16_x86.exe.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16_x86.exe.sig",
+          "sha256": "7b96855f4a894925cfab1f205361739b585e38a97c4f40f9faf97ac8622985e4",
+          "indirme": 1254
+        }
+      ]
+    },
+    {
+      "repo": "ventoy/Ventoy",
+      "proje": "Ventoy",
+      "surum": "v1.1.19",
+      "yayin": "2026-12-04",
+      "platform": "ikisi",
+      "kategori": "ARAC",
+      "ne_ise_yarar": "Coklu ISO USB: format atmadan ISO kopyala ve ac",
+      "url_sayfa": "https://github.com/ventoy/Ventoy/releases/tag/v1.1.19",
+      "asset_sayisi": 4,
+      "windows": {
+        "ad": "ventoy-1.1.19-windows.zip",
+        "boyut_mb": 15.87,
+        "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-windows.zip",
+        "sha256": "08c5b2ffabcb81da89eb24fc3607842cb58ada3ee67579f16682208aef685b00",
+        "indirme": 10996
+      },
+      "linux": {
+        "ad": "ventoy-1.1.19-linux.tar.gz",
+        "boyut_mb": 19.35,
+        "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-linux.tar.gz",
+        "sha256": "7eaa775fc5ecaef75ee81b5f0e98c976560db8e1d4032190ea8d70144da1e4a9",
+        "indirme": 7164
+      },
+      "assetler": [
+        {
+          "ad": "sha256.txt",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/sha256.txt",
+          "sha256": "76f64de108e3dcc0a79eee193309060d842ab16acfe33857c48494577110c384",
+          "indirme": 1017
+        },
+        {
+          "ad": "ventoy-1.1.19-linux.tar.gz",
+          "boyut_mb": 19.35,
+          "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-linux.tar.gz",
+          "sha256": "7eaa775fc5ecaef75ee81b5f0e98c976560db8e1d4032190ea8d70144da1e4a9",
+          "indirme": 7164
+        },
+        {
+          "ad": "ventoy-1.1.19-livecd.iso",
+          "boyut_mb": 186.88,
+          "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-livecd.iso",
+          "sha256": "3ef9d79c62c266f1eaadcd992b7c60fd77f2ec317e47a1fe1ad5359eb8685cc3",
+          "indirme": 2084
+        },
+        {
+          "ad": "ventoy-1.1.19-windows.zip",
+          "boyut_mb": 15.87,
+          "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-windows.zip",
+          "sha256": "08c5b2ffabcb81da89eb24fc3607842cb58ada3ee67579f16682208aef685b00",
+          "indirme": 10996
+        }
+      ]
+    },
+    {
+      "repo": "balena-io/etcher",
+      "proje": "etcher",
+      "surum": "v2.1.9",
+      "yayin": "2026-10-22",
+      "platform": "ikisi",
+      "kategori": "ARAC",
+      "ne_ise_yarar": "ISO/SD karta yazma (Linux+Windows, dogrulamali)",
+      "url_sayfa": "https://github.com/balena-io/etcher/releases/tag/v2.1.9",
+      "asset_sayisi": 14,
+      "windows": {
+        "ad": "balenaEtcher-win32-x64-2.1.9.zip",
+        "boyut_mb": 271.03,
+        "url": "https://github.com/balena-io/etcher/releases/download/v2.1.9/balenaEtcher-win32-x64-2.1.9.zip",
+        "sha256": "b87cf10ea10efe03346a057d4a549cc0e57874618fd4ebc030b4de8d97c4b94b",
+        "indirme": 19956
+      },
+      "linux": {
+        "ad": "balena-etcher_2.1.9_amd64.deb",
+        "boyut_mb": 144.49,
+        "url": "https://github.com/balena-io/etcher/releases/download/v2.1.9/balena-etcher_2.1.9_amd64.deb",
+        "sha256": "7e0d0e0986e5d0f3d9c03a4c0004f9891235150e0da99fa0bc332d8c03f1a4c0",
+        "indirme": 66934
+      },
+      "assetler": [
+        {
+          "ad": "balena-etcher-2.1.9-1.x86_64.rpm",
+          "boyut_mb": 152.38,
+          "url": "https://github.com/balena-io/etcher/releases/download/v2.1.9/balena-etcher-2.1.9-1.x86_64.rpm",
+          "sha256": "7921555a7e3bdd7a2d020574d237a0aade2a112d9132ceb53af1f703abd9212d",
+          "indirme": 15724
+        },
+        {
+          "ad": "balena-etcher_2.1.9_amd64.deb",
+          "boyut_mb": 144.49,
+          "url": "https://github.com/balena-io/etcher/releases/download/v2.1.9/balena-etcher_2.1.9_amd64.deb",
+          "sha256": "7e0d0e0986e5d0f3d9c03a4c0004f9891235150e0da99fa0bc332d8c03f1a4c0",
+          "indirme": 66934
+        },
+        {
+          "ad": "balenaEtcher-2.1.9-arm64.dmg",
+          "boyut_mb": 192.23,
+          "url": "https://github.com/balena-io/etcher/releases/download/v2.1.9/balenaEtcher-2.1.9-arm64.dmg",
+          "sha256": "44baa43cc425e6e236a7e6fc405fe9562e4955ddedc6e6f27e22d6e5905759fe",
+          "indirme": 1188823
+        },
+        {
+          "ad": "balenaEtcher-2.1.9-x64.dmg",
+          "boyut_mb": 201.34,
+          "url": "https://github.com/balena-io/etcher/releases/download/v2.1.9/balenaEtcher-2.1.9-x64.dmg",
+          "sha256": "1e896b335987afda8a2b97d92a4113e18a3cf3f52a46b9ce86ec5f4d8aecc884",
+          "indirme": 457654
+        },
+        {
+          "ad": "balenaEtcher-2.1.9.Setup.exe",
+          "boyut_mb": 261.55,
+          "url": "https://github.com/balena-io/etcher/releases/download/v2.1.9/balenaEtcher-2.1.9.Setup.exe",
+          "sha256": "3fa63ea453e75c0338f8f1444b511f38decdd002e17922a910aec5e29b85b751",
+          "indirme": 852614
+        },
+        {
+          "ad": "balenaEtcher-darwin-arm64-2.1.9.zip",
+          "boyut_mb": 191.97,
+          "url": "https://github.com/balena-io/etcher/releases/download/v2.1.9/balenaEtcher-darwin-arm64-2.1.9.zip",
+          "sha256": "defa9743ec1a3f8728cc12933870239a5a457f83dfd9812c46aa01c4c4652200",
+          "indirme": 3169
+        },
+        {
+          "ad": "balenaEtcher-darwin-x64-2.1.9.zip",
+          "boyut_mb": 201.18,
+          "url": "https://github.com/balena-io/etcher/releases/download/v2.1.9/balenaEtcher-darwin-x64-2.1.9.zip",
+          "sha256": "0298a1a450d9ce81b0eed41b18d9a4bd6ca5111a1283c2143871bc8b5ae04510",
+          "indirme": 3137
+        },
+        {
+          "ad": "balenaEtcher-linux-x64-2.1.9.zip",
+          "boyut_mb": 192.79,
+          "url": "https://github.com/balena-io/etcher/releases/download/v2.1.9/balenaEtcher-linux-x64-2.1.9.zip",
+          "sha256": "21ac9eb72a3f4d737623f85fc5ddd4073febb08b40e601b8051e99634da4fb09",
+          "indirme": 238062
+        },
+        {
+          "ad": "balenaEtcher-win32-x64-2.1.9.zip",
+          "boyut_mb": 271.03,
+          "url": "https://github.com/balena-io/etcher/releases/download/v2.1.9/balenaEtcher-win32-x64-2.1.9.zip",
+          "sha256": "b87cf10ea10efe03346a057d4a549cc0e57874618fd4ebc030b4de8d97c4b94b",
+          "indirme": 19956
+        },
+        {
+          "ad": "npm-sbom.json",
+          "boyut_mb": 2.37,
+          "url": "https://github.com/balena-io/etcher/releases/download/v2.1.9/npm-sbom.json",
+          "sha256": "055d3a32be9d28ebafcc83569f1b698cf260ca637e7327ca7d33d50eada99c0d",
+          "indirme": 621
+        }
+      ]
+    },
+    {
+      "repo": "keepassxreboot/keepassxc",
+      "proje": "keepassxc",
+      "surum": "2.8.0",
+      "yayin": "2026-10-21",
+      "platform": "ikisi",
+      "kategori": "GUVENLIK",
+      "ne_ise_yarar": "Sifre kasasi (tamamen yerel, bulut yok)",
+      "url_sayfa": "https://github.com/keepassxreboot/keepassxc/releases/tag/2.8.0",
+      "asset_sayisi": 51,
+      "windows": {
+        "ad": "KeePassXC-2.8.0-x64.msi",
+        "boyut_mb": 66.2,
+        "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-x64.msi",
+        "sha256": "4f105af5ba780428718c8be5614cf95deceed5cb3b474a9bd624c5df81cec6e5",
+        "indirme": 763089
+      },
+      "linux": {
+        "ad": "KeePassXC-2.8.0-1-x86_64.AppImage",
+        "boyut_mb": 49.65,
+        "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-x86_64.AppImage",
+        "sha256": "3ab1bfbb422272334b48057e6bfc984c839375d9a1cd9350c4ea62ca0b55ca5f",
+        "indirme": 17276
+      },
+      "assetler": [
+        {
+          "ad": "KeePassXC-2.8.0-1-aarch64.AppImage",
+          "boyut_mb": 48.9,
+          "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-aarch64.AppImage",
+          "sha256": "ead773e5b2903e23695157c0c955fe294761b1bd00b78c697b67727fd13e61cc",
+          "indirme": 4575
+        },
+        {
+          "ad": "KeePassXC-2.8.0-1-aarch64.AppImage.DIGEST",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-aarch64.AppImage.DIGEST",
+          "sha256": "8d122284c1e62a5d7c1bb30383b857f92a2debd2cca7ffb09959c337592919c2",
+          "indirme": 3314
+        },
+        {
+          "ad": "KeePassXC-2.8.0-1-aarch64.AppImage.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-aarch64.AppImage.sig",
+          "sha256": "a0ef263f2f63651e551db0d83a20c28095a13b4f33b80cb7293618b8db1dd803",
+          "indirme": 3103
+        },
+        {
+          "ad": "KeePassXC-2.8.0-1-aarch64.AppImage.zsync",
+          "boyut_mb": 0.17,
+          "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-aarch64.AppImage.zsync",
+          "sha256": "bdc93b202416920d89f93d7bd953f30edf61ef8ddafa66695b7e588c7c9afeb0",
+          "indirme": 130
+        },
+        {
+          "ad": "KeePassXC-2.8.0-1-aarch64.AppImage.zsync.DIGEST",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-aarch64.AppImage.zsync.DIGEST",
+          "sha256": "06cd5af8818f3187be6ed0e2fd49ffdd99d833070f81d96a8cd21cdc3db79fce",
+          "indirme": 118
+        },
+        {
+          "ad": "KeePassXC-2.8.0-1-aarch64.AppImage.zsync.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-aarch64.AppImage.zsync.sig",
+          "sha256": "9ab180fcb3a2e3b8124b3fa66560b3b150d086b9d3cd88f308c5ccbead3eef62",
+          "indirme": 107
+        },
+        {
+          "ad": "KeePassXC-2.8.0-1-arm64.dmg",
+          "boyut_mb": 45.57,
+          "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-arm64.dmg",
+          "sha256": "85f0e75e258ef513f0fc7f5bf470cad0943b7d7e8191b2171f9898ad32e62b9c",
+          "indirme": 279559
+        },
+        {
+          "ad": "KeePassXC-2.8.0-1-arm64.dmg.DIGEST",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-arm64.dmg.DIGEST",
+          "sha256": "ec8c948c3c54668e3a97e3c69471ec5840f6f273f504a550c8b5da30ae542d97",
+          "indirme": 6928
+        },
+        {
+          "ad": "KeePassXC-2.8.0-1-arm64.dmg.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-arm64.dmg.sig",
+          "sha256": "ae52179a46c38e4cf7c7cf0832cb9a9688fe2c0b039e279fed7964020f5cbb9b",
+          "indirme": 4689
+        },
+        {
+          "ad": "KeePassXC-2.8.0-1-x86_64.AppImage",
+          "boyut_mb": 49.65,
+          "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-x86_64.AppImage",
+          "sha256": "3ab1bfbb422272334b48057e6bfc984c839375d9a1cd9350c4ea62ca0b55ca5f",
+          "indirme": 17276
+        }
+      ]
+    },
+    {
+      "repo": "Cisco-Talos/clamav",
+      "proje": "clamav",
+      "surum": "clamav-1.5.5",
+      "yayin": "2026-11-18",
+      "platform": "ikisi",
+      "kategori": "GUVENLIK",
+      "ne_ise_yarar": "Acik kaynak antivirus (dosya tarama)",
+      "url_sayfa": "https://github.com/Cisco-Talos/clamav/releases/tag/clamav-1.5.5",
+      "asset_sayisi": 24,
+      "windows": {
+        "ad": "clamav-1.5.5.win.x64.msi",
+        "boyut_mb": 214.11,
+        "url": "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.win.x64.msi",
+        "sha256": "58876d43d212bef67c104c8d1a1caf59834e03bc3571a7bb418a27d196726d79",
+        "indirme": 6245
+      },
+      "linux": {
+        "ad": "clamav-1.5.5.linux.x86_64.deb",
+        "boyut_mb": 102.59,
+        "url": "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.linux.x86_64.deb",
+        "sha256": "fff17fb1f8917d1ea1308c9736dabe376077458aba000a5dadcce7193a8c538c",
+        "indirme": 10779
+      },
+      "assetler": [
+        {
+          "ad": "clamav-1.5.5.linux.aarch64.deb",
+          "boyut_mb": 105.16,
+          "url": "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.linux.aarch64.deb",
+          "sha256": "3df976260dd631936f945c7b92e32bf530f43dab05a8a469b3a8cbb5d83b6100",
+          "indirme": 5965
+        },
+        {
+          "ad": "clamav-1.5.5.linux.aarch64.deb.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.linux.aarch64.deb.sig",
+          "sha256": "ebf3efce172b0c7acc916e43b7f45343fcbf09398155dbdd955d00a451e781b6",
+          "indirme": 282
+        },
+        {
+          "ad": "clamav-1.5.5.linux.aarch64.rpm",
+          "boyut_mb": 42.02,
+          "url": "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.linux.aarch64.rpm",
+          "sha256": "94f4b62fc9c7f317f28cc01eff212e3a299781a5be34b88c08f86278ad83f72b",
+          "indirme": 331
+        },
+        {
+          "ad": "clamav-1.5.5.linux.aarch64.rpm.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.linux.aarch64.rpm.sig",
+          "sha256": "22791ab09660d6a094f7845715d6b7136c714a744487c665417c3c053dfc720f",
+          "indirme": 107
+        },
+        {
+          "ad": "clamav-1.5.5.linux.x86_64.deb",
+          "boyut_mb": 102.59,
+          "url": "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.linux.x86_64.deb",
+          "sha256": "fff17fb1f8917d1ea1308c9736dabe376077458aba000a5dadcce7193a8c538c",
+          "indirme": 10779
+        },
+        {
+          "ad": "clamav-1.5.5.linux.x86_64.deb.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.linux.x86_64.deb.sig",
+          "sha256": "fc5b3280babd60b95b9ba51d1c8bb3d1923f873b202f0e7a4c030008c8535bc4",
+          "indirme": 1023
+        },
+        {
+          "ad": "clamav-1.5.5.linux.x86_64.rpm",
+          "boyut_mb": 43.23,
+          "url": "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.linux.x86_64.rpm",
+          "sha256": "aadfd9ec317c8b65c85b870c27cb60ce3f105414c21045c38828de815ad3c426",
+          "indirme": 4205
+        },
+        {
+          "ad": "clamav-1.5.5.linux.x86_64.rpm.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.linux.x86_64.rpm.sig",
+          "sha256": "99ec44f6fbca1b1e3c92f905edddbc2f3dba234459e5a5fecddc81192836de46",
+          "indirme": 415
+        },
+        {
+          "ad": "clamav-1.5.5.macos.universal.pkg",
+          "boyut_mb": 146.44,
+          "url": "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.macos.universal.pkg",
+          "sha256": "b69eecbfc4eba394d7ee44b07abe9d0215801c14819465876b6e5c739205fb51",
+          "indirme": 3613
+        },
+        {
+          "ad": "clamav-1.5.5.macos.universal.pkg.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.macos.universal.pkg.sig",
+          "sha256": "f19252ce10b5a84a976bc5f931ac3448290b13d4a1292a08a59349e24ba8c3f4",
+          "indirme": 233
+        }
+      ]
+    },
+    {
+      "repo": "Duplicati/Duplicati",
+      "proje": "Duplicati",
+      "surum": "v2.4.1.2_stable_2026-11-30",
+      "yayin": "2026-11-30",
+      "platform": "win",
+      "kategori": "YEDEK",
+      "ne_ise_yarar": "Sifreli yedekleme (bulut + yerel, GUI)",
+      "url_sayfa": "https://github.com/duplicati/duplicati/releases/tag/v2.4.1.2_stable_2026-11-30",
+      "asset_sayisi": 49,
+      "windows": {
+        "ad": "duplicati-2.4.1.2_stable_2026-11-30-win-x64-gui.msi",
+        "boyut_mb": 105.09,
+        "url": "https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-win-x64-gui.msi",
+        "sha256": "37a2d505470d21eb288e77b71a2c48187db728955c7a43074f75191e1296cbc3",
+        "indirme": 2070
+      },
+      "linux": null,
+      "assetler": [
+        {
+          "ad": "duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-agent.deb",
+          "boyut_mb": 78.62,
+          "url": "https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-agent.deb",
+          "sha256": "2b3da7d26d02272007d005175cc198a62d51dc88b9a3d97004216e14f8811b55",
+          "indirme": 52
+        },
+        {
+          "ad": "duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-agent.rpm",
+          "boyut_mb": 58.65,
+          "url": "https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-agent.rpm",
+          "sha256": "f3647552fcdad781ad67801faeb69ade667ced39c872eb3de2afe2e4b2d91a15",
+          "indirme": 47
+        },
+        {
+          "ad": "duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-agent.zip",
+          "boyut_mb": 81.83,
+          "url": "https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-agent.zip",
+          "sha256": "fba2b5cd38e7cffa6e4f532ca2f187e100a24a621696459b0d537a971a567bd9",
+          "indirme": 37
+        },
+        {
+          "ad": "duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-cli.deb",
+          "boyut_mb": 79.44,
+          "url": "https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-cli.deb",
+          "sha256": "866875b6e3c82e9090daae199f86e6ddb21f2c30cc33acebec2dc58e4edfc7df",
+          "indirme": 57
+        },
+        {
+          "ad": "duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-cli.rpm",
+          "boyut_mb": 58.79,
+          "url": "https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-cli.rpm",
+          "sha256": "aa1450f7f0278a374906aae290f3237c8e936f87ad0c0c7f5caaaf2e770866da",
+          "indirme": 50
+        },
+        {
+          "ad": "duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-cli.spk",
+          "boyut_mb": 79.94,
+          "url": "https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-cli.spk",
+          "sha256": "c193ffbeab1df6f84467b168634db808110115c4760b24fdb2eb0a6e7264e3d7",
+          "indirme": 44
+        },
+        {
+          "ad": "duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-cli.zip",
+          "boyut_mb": 82.68,
+          "url": "https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-cli.zip",
+          "sha256": "0de241d7b0e3eaa23454dd1a391442be60da97ce0dabdbfd561bdeab31329251",
+          "indirme": 42
+        },
+        {
+          "ad": "duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-gui.appimage",
+          "boyut_mb": 81.33,
+          "url": "https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-gui.appimage",
+          "sha256": "d4614f65ee6bb69c7be87e46542c7ba8f70479b2e01b30a0aff37dd134331770",
+          "indirme": 52
+        },
+        {
+          "ad": "duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-gui.deb",
+          "boyut_mb": 88.06,
+          "url": "https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-gui.deb",
+          "sha256": "d441f702c948885b7753755c5b8e7e3ef026ee67a20d91ac81a3ac432271c327",
+          "indirme": 204
+        },
+        {
+          "ad": "duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-gui.rpm",
+          "boyut_mb": 65.66,
+          "url": "https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-linux-arm64-gui.rpm",
+          "sha256": "c7805e545f222232444232feba9c5e744f77b8c346630efd8f1a8a57eb00243f",
+          "indirme": 43
+        }
+      ]
+    },
+    {
+      "repo": "restic/restic",
+      "proje": "restic",
+      "surum": "v0.20.0",
+      "yayin": "2026-11-19",
+      "platform": "ikisi",
+      "kategori": "YEDEK",
+      "ne_ise_yarar": "Hizli sifreli yedek (komut satiri, her platform)",
+      "url_sayfa": "https://github.com/restic/restic/releases/tag/v0.20.0",
+      "asset_sayisi": 29,
+      "windows": {
+        "ad": "restic_0.20.0_windows_amd64.zip",
+        "boyut_mb": 13.3,
+        "url": "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_windows_amd64.zip",
+        "sha256": "bba9061c3dce081701ab353ec8cb73a78be73b71a538aad560f2d1067602b7fe",
+        "indirme": 30993
+      },
+      "linux": {
+        "ad": "restic_0.20.0_linux_amd64.bz2",
+        "boyut_mb": 12.05,
+        "url": "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_linux_amd64.bz2",
+        "sha256": "0ccd9fa7885074a24603b051e01bf9bd8b5e45d6a1791e9d9887e9e9372107f7",
+        "indirme": 111714
+      },
+      "assetler": [
+        {
+          "ad": "restic-0.20.0.tar.gz",
+          "boyut_mb": 23.07,
+          "url": "https://github.com/restic/restic/releases/download/v0.20.0/restic-0.20.0.tar.gz",
+          "sha256": "7def5bbe05e62640f7b030b865b6f304701fd876f7836f5a6a603b56e1f4e30a",
+          "indirme": 1635
+        },
+        {
+          "ad": "restic-0.20.0.tar.gz.asc",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/restic/restic/releases/download/v0.20.0/restic-0.20.0.tar.gz.asc",
+          "sha256": "2c4c56d3286f756c7f27d54ca2d8346423beeba2442db863452be53f493bde7b",
+          "indirme": 230
+        },
+        {
+          "ad": "restic_0.20.0_aix_ppc64.bz2",
+          "boyut_mb": 11.55,
+          "url": "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_aix_ppc64.bz2",
+          "sha256": "c04ca86c5b7b135c9feb9a30b3077c27877016d79853b10e38b7d34a0dfc19c9",
+          "indirme": 72
+        },
+        {
+          "ad": "restic_0.20.0_darwin_amd64.bz2",
+          "boyut_mb": 12.51,
+          "url": "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_darwin_amd64.bz2",
+          "sha256": "21f0070ef2bc6f3da2e33c070628e3e026e5237ba5fcddb1f9e0e8cabdd809d5",
+          "indirme": 1430
+        },
+        {
+          "ad": "restic_0.20.0_darwin_arm64.bz2",
+          "boyut_mb": 11.59,
+          "url": "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_darwin_arm64.bz2",
+          "sha256": "0962c515acd9fb6937a658e9d8505200f72a6a0c6a2d334c0290b8002377dfb7",
+          "indirme": 7518
+        },
+        {
+          "ad": "restic_0.20.0_dragonfly_amd64.bz2",
+          "boyut_mb": 11.89,
+          "url": "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_dragonfly_amd64.bz2",
+          "sha256": "855fed778efc9502a2d3856e81173b57ecccea83b4cbcac37d4a26b484d73ab6",
+          "indirme": 77
+        },
+        {
+          "ad": "restic_0.20.0_freebsd_386.bz2",
+          "boyut_mb": 11.38,
+          "url": "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_freebsd_386.bz2",
+          "sha256": "4c90b99eff79116395f1682d03a9d60c39bb376c4affc8de1642aa67df0d2678",
+          "indirme": 107
+        },
+        {
+          "ad": "restic_0.20.0_freebsd_amd64.bz2",
+          "boyut_mb": 12.01,
+          "url": "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_freebsd_amd64.bz2",
+          "sha256": "66fbb41d15141ae0aaa6fd86b7108c5e39ae3c0b485978edc7eeb2e652004442",
+          "indirme": 193
+        },
+        {
+          "ad": "restic_0.20.0_freebsd_arm.bz2",
+          "boyut_mb": 11.28,
+          "url": "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_freebsd_arm.bz2",
+          "sha256": "44987fbceac95aba5f096467bf028a28b92d03d10c7e31d7e868f4c3c5d25852",
+          "indirme": 63
+        },
+        {
+          "ad": "restic_0.20.0_linux_386.bz2",
+          "boyut_mb": 11.42,
+          "url": "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_linux_386.bz2",
+          "sha256": "a23e8de316f2aa8ab2fcface8128d56c2afd24682dafb213484f87d441a28634",
+          "indirme": 269
+        }
+      ]
+    },
+    {
+      "repo": "kopia/kopia",
+      "proje": "kopia",
+      "surum": "v0.23.1",
+      "yayin": "2026-06-16",
+      "platform": "ikisi",
+      "kategori": "YEDEK",
+      "ne_ise_yarar": "Artimli sifreli yedek (GUI + CLI)",
+      "url_sayfa": "https://github.com/kopia/kopia/releases/tag/v0.23.1",
+      "asset_sayisi": 44,
+      "windows": {
+        "ad": "kopia-0.23.1-windows-x64.zip",
+        "boyut_mb": 16.11,
+        "url": "https://github.com/kopia/kopia/releases/download/v0.23.1/kopia-0.23.1-windows-x64.zip",
+        "sha256": "f0369d9657dbe47a1b8b6ff4e308c5958a4813b405d4e32ae9d81b3f2b3d8251",
+        "indirme": 32095
+      },
+      "linux": {
+        "ad": "kopia_0.23.1_linux_amd64.deb",
+        "boyut_mb": 16.28,
+        "url": "https://github.com/kopia/kopia/releases/download/v0.23.1/kopia_0.23.1_linux_amd64.deb",
+        "sha256": "3998c96b2db3410880ec8f6723f3c127248915896c22e6b882b352693230253a",
+        "indirme": 8908
+      },
+      "assetler": [
+        {
+          "ad": "builder-debug.yml",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/kopia/kopia/releases/download/v0.23.1/builder-debug.yml",
+          "sha256": "f420bba88544c7ee21e82293f80a1706b9bdc099d56714077bcb62a162a9a2cb",
+          "indirme": 1657
+        },
+        {
+          "ad": "CHANGELOG.md",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/kopia/kopia/releases/download/v0.23.1/CHANGELOG.md",
+          "sha256": "dc0a04d4f08aeac1dccc7b3b16525b8a8a9cf9d48082d66e23b9d9930f30dc79",
+          "indirme": 1738
+        },
+        {
+          "ad": "change_log.md",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/kopia/kopia/releases/download/v0.23.1/change_log.md",
+          "sha256": "ee18c132a9275c5a62ba4351142cef1fe649d0f19c7dffd906a76755cfc458af",
+          "indirme": 1619
+        },
+        {
+          "ad": "checksums.txt",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/kopia/kopia/releases/download/v0.23.1/checksums.txt",
+          "sha256": "ec1089c8309867fb729b981ee77f6ebf57adb154a8094f841c2848ec8e41fb01",
+          "indirme": 17564
+        },
+        {
+          "ad": "checksums.txt.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/kopia/kopia/releases/download/v0.23.1/checksums.txt.sig",
+          "sha256": "0872308be5ff500b18b47558bca775ed35f69598633619ef3178b65d1252433a",
+          "indirme": 3192
+        },
+        {
+          "ad": "kopia-0.23.1-freebsd-experimental-arm.tar.gz",
+          "boyut_mb": 14.67,
+          "url": "https://github.com/kopia/kopia/releases/download/v0.23.1/kopia-0.23.1-freebsd-experimental-arm.tar.gz",
+          "sha256": "8205de784bb5baf21a5a5a560f56a8ba4027a859e2c3e0864902b5e4c487755c",
+          "indirme": 702
+        },
+        {
+          "ad": "kopia-0.23.1-freebsd-experimental-arm64.tar.gz",
+          "boyut_mb": 14.24,
+          "url": "https://github.com/kopia/kopia/releases/download/v0.23.1/kopia-0.23.1-freebsd-experimental-arm64.tar.gz",
+          "sha256": "d532bf5140e68556a5a6b425292d278ee1376966220211822feaf18169c0a4fc",
+          "indirme": 669
+        },
+        {
+          "ad": "kopia-0.23.1-freebsd-experimental-x64.tar.gz",
+          "boyut_mb": 15.82,
+          "url": "https://github.com/kopia/kopia/releases/download/v0.23.1/kopia-0.23.1-freebsd-experimental-x64.tar.gz",
+          "sha256": "6a89de59e5b84a10a44846c1199a16bf3e7e05581625d3d54dbaa4a49215ab17",
+          "indirme": 868
+        },
+        {
+          "ad": "kopia-0.23.1-linux-arm.tar.gz",
+          "boyut_mb": 15.03,
+          "url": "https://github.com/kopia/kopia/releases/download/v0.23.1/kopia-0.23.1-linux-arm.tar.gz",
+          "sha256": "3e0d7fa496941204ae3ff4da52eb2688aff05b43549297109b914b072394ec91",
+          "indirme": 881
+        },
+        {
+          "ad": "kopia-0.23.1-linux-arm64.tar.gz",
+          "boyut_mb": 14.6,
+          "url": "https://github.com/kopia/kopia/releases/download/v0.23.1/kopia-0.23.1-linux-arm64.tar.gz",
+          "sha256": "a4ffbc019e0b0f932e2632054e73ec521dc1e80172a00095369c53ecf4e5a6cb",
+          "indirme": 12802
+        }
+      ]
+    },
+    {
+      "repo": "syncthing/syncthing",
+      "proje": "syncthing",
+      "surum": "v2.1.7",
+      "yayin": "2026-10-21",
+      "platform": "ikisi",
+      "kategori": "YEDEK",
+      "ne_ise_yarar": "Cihazlar arasi surekli dosya senkronu (sunucusuz)",
+      "url_sayfa": "https://github.com/syncthing/syncthing/releases/tag/v2.1.7",
+      "asset_sayisi": 35,
+      "windows": {
+        "ad": "syncthing-windows-amd64-v2.1.7.zip",
+        "boyut_mb": 13.62,
+        "url": "https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-windows-amd64-v2.1.7.zip",
+        "sha256": "3ce7da770f546a8d02b65b2e7ee31f2a3b8b7c3f990ede045590cca4172ecfe1",
+        "indirme": 168195
+      },
+      "linux": {
+        "ad": "syncthing_2.1.7_amd64.deb",
+        "boyut_mb": 13.4,
+        "url": "https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing_2.1.7_amd64.deb",
+        "sha256": "01400d260bb6e47f1fe432bbb462cdb35ea6f78fc498198dfba6e292a3614837",
+        "indirme": 1632
+      },
+      "assetler": [
+        {
+          "ad": "compat.json",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/syncthing/syncthing/releases/download/v2.1.7/compat.json",
+          "sha256": "172e33009e6183aefe7aa902c1f33be62ed2ede8a16abafba536654743af1fa0",
+          "indirme": 745
+        },
+        {
+          "ad": "sha1sum.txt.asc",
+          "boyut_mb": 0.01,
+          "url": "https://github.com/syncthing/syncthing/releases/download/v2.1.7/sha1sum.txt.asc",
+          "sha256": "a1ca7f48fb8e6d9f1b44448abddf0b61557c3de0ef935ebfc6a8826916a95659",
+          "indirme": 336
+        },
+        {
+          "ad": "sha256sum.txt.asc",
+          "boyut_mb": 0.01,
+          "url": "https://github.com/syncthing/syncthing/releases/download/v2.1.7/sha256sum.txt.asc",
+          "sha256": "c512202f9138caca4aa22cc8f9b71fb4288c8a16d5af97f45206275efabd0d1d",
+          "indirme": 20609
+        },
+        {
+          "ad": "syncthing-freebsd-386-v2.1.7.tar.gz",
+          "boyut_mb": 14.13,
+          "url": "https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-freebsd-386-v2.1.7.tar.gz",
+          "sha256": "686c99126277425d38819df4cad1299fa8e718c699422d0567257a46fb1029c3",
+          "indirme": 483
+        },
+        {
+          "ad": "syncthing-freebsd-amd64-v2.1.7.tar.gz",
+          "boyut_mb": 14.74,
+          "url": "https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-freebsd-amd64-v2.1.7.tar.gz",
+          "sha256": "7e463460aebe4915eb744f12e270596cdf6fb3f0063b69ce91dc77b7996c091c",
+          "indirme": 680
+        },
+        {
+          "ad": "syncthing-freebsd-arm-v2.1.7.tar.gz",
+          "boyut_mb": 14.03,
+          "url": "https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-freebsd-arm-v2.1.7.tar.gz",
+          "sha256": "a2a421d1ca32ae735b6cb278b81604202349924969c715c7b94af38c1baa3702",
+          "indirme": 393
+        },
+        {
+          "ad": "syncthing-freebsd-arm64-v2.1.7.tar.gz",
+          "boyut_mb": 13.61,
+          "url": "https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-freebsd-arm64-v2.1.7.tar.gz",
+          "sha256": "ce03a631d5341abe24d4dc421d4a660db43f032d5ad1f5954281418109af4339",
+          "indirme": 393
+        },
+        {
+          "ad": "syncthing-illumos-amd64-v2.1.7.tar.gz",
+          "boyut_mb": 16.47,
+          "url": "https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-illumos-amd64-v2.1.7.tar.gz",
+          "sha256": "a4d3e226e908c91eacaf285ee36976bd10905aa95168485606df96aa2f893669",
+          "indirme": 441
+        },
+        {
+          "ad": "syncthing-linux-386-v2.1.7.tar.gz",
+          "boyut_mb": 12.87,
+          "url": "https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-linux-386-v2.1.7.tar.gz",
+          "sha256": "3cbee24e509011d19859a2147f641b6cfff6e63e23ad3c30a410ea79f9322bac",
+          "indirme": 1234
+        },
+        {
+          "ad": "syncthing-linux-amd64-v2.1.7.tar.gz",
+          "boyut_mb": 13.4,
+          "url": "https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-linux-amd64-v2.1.7.tar.gz",
+          "sha256": "2edc416e7ed136b7c858ed5f3f02a3b8316589605e54c380228ceea7acbf0142",
+          "indirme": 36904
+        }
+      ]
+    },
+    {
+      "repo": "mutagen-io/mutagen",
+      "proje": "mutagen",
+      "surum": "v0.18.1",
+      "yayin": "2025-02-24",
+      "platform": "ikisi",
+      "kategori": "YEDEK",
+      "ne_ise_yarar": "Gelistirici dosya senkronu (iki yonlu)",
+      "url_sayfa": "https://github.com/mutagen-io/mutagen/releases/tag/v0.18.1",
+      "asset_sayisi": 39,
+      "windows": {
+        "ad": "mutagen_windows_amd64_v0.18.1.zip",
+        "boyut_mb": 97.47,
+        "url": "https://github.com/mutagen-io/mutagen/releases/download/v0.18.1/mutagen_windows_amd64_v0.18.1.zip",
+        "sha256": "",
+        "indirme": 20478
+      },
+      "linux": {
+        "ad": "mutagen_linux_amd64_v0.18.1.tar.gz",
+        "boyut_mb": 97.44,
+        "url": "https://github.com/mutagen-io/mutagen/releases/download/v0.18.1/mutagen_linux_amd64_v0.18.1.tar.gz",
+        "sha256": "",
+        "indirme": 681717
+      },
+      "assetler": [
+        {
+          "ad": "mutagen_aix_ppc64_v0.18.1.tar.gz",
+          "boyut_mb": 97.3,
+          "url": "https://github.com/mutagen-io/mutagen/releases/download/v0.18.1/mutagen_aix_ppc64_v0.18.1.tar.gz",
+          "sha256": "",
+          "indirme": 234
+        },
+        {
+          "ad": "mutagen_darwin_amd64_v0.18.1.tar.gz",
+          "boyut_mb": 97.6,
+          "url": "https://github.com/mutagen-io/mutagen/releases/download/v0.18.1/mutagen_darwin_amd64_v0.18.1.tar.gz",
+          "sha256": "",
+          "indirme": 19023
+        },
+        {
+          "ad": "mutagen_darwin_arm64_v0.18.1.tar.gz",
+          "boyut_mb": 97.21,
+          "url": "https://github.com/mutagen-io/mutagen/releases/download/v0.18.1/mutagen_darwin_arm64_v0.18.1.tar.gz",
+          "sha256": "",
+          "indirme": 132227
+        },
+        {
+          "ad": "mutagen_dragonfly_amd64_v0.18.1.tar.gz",
+          "boyut_mb": 97.4,
+          "url": "https://github.com/mutagen-io/mutagen/releases/download/v0.18.1/mutagen_dragonfly_amd64_v0.18.1.tar.gz",
+          "sha256": "",
+          "indirme": 51
+        },
+        {
+          "ad": "mutagen_freebsd_386_v0.18.1.tar.gz",
+          "boyut_mb": 97.18,
+          "url": "https://github.com/mutagen-io/mutagen/releases/download/v0.18.1/mutagen_freebsd_386_v0.18.1.tar.gz",
+          "sha256": "",
+          "indirme": 40
+        },
+        {
+          "ad": "mutagen_freebsd_amd64_v0.18.1.tar.gz",
+          "boyut_mb": 97.4,
+          "url": "https://github.com/mutagen-io/mutagen/releases/download/v0.18.1/mutagen_freebsd_amd64_v0.18.1.tar.gz",
+          "sha256": "",
+          "indirme": 100
+        },
+        {
+          "ad": "mutagen_freebsd_arm64_v0.18.1.tar.gz",
+          "boyut_mb": 97.01,
+          "url": "https://github.com/mutagen-io/mutagen/releases/download/v0.18.1/mutagen_freebsd_arm64_v0.18.1.tar.gz",
+          "sha256": "",
+          "indirme": 40
+        },
+        {
+          "ad": "mutagen_freebsd_arm_v0.18.1.tar.gz",
+          "boyut_mb": 97.09,
+          "url": "https://github.com/mutagen-io/mutagen/releases/download/v0.18.1/mutagen_freebsd_arm_v0.18.1.tar.gz",
+          "sha256": "",
+          "indirme": 29
+        },
+        {
+          "ad": "mutagen_linux_386_v0.18.1.tar.gz",
+          "boyut_mb": 97.22,
+          "url": "https://github.com/mutagen-io/mutagen/releases/download/v0.18.1/mutagen_linux_386_v0.18.1.tar.gz",
+          "sha256": "",
+          "indirme": 205
+        },
+        {
+          "ad": "mutagen_linux_amd64_v0.18.1.tar.gz",
+          "boyut_mb": 97.44,
+          "url": "https://github.com/mutagen-io/mutagen/releases/download/v0.18.1/mutagen_linux_amd64_v0.18.1.tar.gz",
+          "sha256": "",
+          "indirme": 681717
+        }
+      ]
+    },
+    {
+      "repo": "localsend/localsend",
+      "proje": "localsend",
+      "surum": "v1.19.0",
+      "yayin": "2026-11-24",
+      "platform": "ikisi",
+      "kategori": "AG",
+      "ne_ise_yarar": "Ayni agda cihazlar arasi dosya gonderme (AirDrop benzeri)",
+      "url_sayfa": "https://github.com/localsend/localsend/releases/tag/v1.19.0",
+      "asset_sayisi": 23,
+      "windows": {
+        "ad": "LocalSend-1.19.0-windows-x86-64.exe",
+        "boyut_mb": 18.99,
+        "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-windows-x86-64.exe",
+        "sha256": "0df76352124634c8d998867b813cb5ae96613f4a3b6e52d8d3e497dba63c01e0",
+        "indirme": 309356
+      },
+      "linux": {
+        "ad": "LocalSend-1.19.0-linux-x86-64.AppImage",
+        "boyut_mb": 58.89,
+        "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-linux-x86-64.AppImage",
+        "sha256": "e72ce88383a32beec9701583c22e298037f7683f9590cea7b3a281f58c2ec2b3",
+        "indirme": 6202
+      },
+      "assetler": [
+        {
+          "ad": "LocalSend-1.19.0-android-arm32v7.apk",
+          "boyut_mb": 37.69,
+          "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-arm32v7.apk",
+          "sha256": "75a5184bfc41be92b16a8506721761e8437634fe71df92c5fa0f3f4d8320cfb0",
+          "indirme": 11034
+        },
+        {
+          "ad": "LocalSend-1.19.0-android-arm64v8.apk",
+          "boyut_mb": 44.59,
+          "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-arm64v8.apk",
+          "sha256": "bdc69f794ef493dbcf437f2ba8d959ece1712eff50f3f6274970f11c5bdb1bce",
+          "indirme": 97145
+        },
+        {
+          "ad": "LocalSend-1.19.0-android-google-play.apk",
+          "boyut_mb": 122.85,
+          "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-google-play.apk",
+          "sha256": "591d88e67a1879ee05a343a7d7eb2b9d4450b1d373cf760c31c3f756c45678c3",
+          "indirme": 9684
+        },
+        {
+          "ad": "LocalSend-1.19.0-android-x64.apk",
+          "boyut_mb": 46.84,
+          "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-x64.apk",
+          "sha256": "6eabd6a6074b2f03632cf521244d4d972bfdd4b9e9dfd201002cb9240930359b",
+          "indirme": 3130
+        },
+        {
+          "ad": "LocalSend-1.19.0-linux-arm-64.deb",
+          "boyut_mb": 23.47,
+          "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-linux-arm-64.deb",
+          "sha256": "8a54f1dc0f70ef4d9fa3037a29e8713d5580c461675fae9a5ba59b39010513c3",
+          "indirme": 1460
+        },
+        {
+          "ad": "LocalSend-1.19.0-linux-arm-64.tar.gz",
+          "boyut_mb": 30.79,
+          "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-linux-arm-64.tar.gz",
+          "sha256": "33100c9633200ee4619d3846db75ce1a1a161cc97395a54416bc17625449a534",
+          "indirme": 758
+        },
+        {
+          "ad": "LocalSend-1.19.0-linux-x86-64.AppImage",
+          "boyut_mb": 58.89,
+          "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-linux-x86-64.AppImage",
+          "sha256": "e72ce88383a32beec9701583c22e298037f7683f9590cea7b3a281f58c2ec2b3",
+          "indirme": 6202
+        },
+        {
+          "ad": "LocalSend-1.19.0-linux-x86-64.AppImage.zsync",
+          "boyut_mb": 0.2,
+          "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-linux-x86-64.AppImage.zsync",
+          "sha256": "18a5864f8c0eb8ff15e09aa3fa28a6e7a41368ee82537afe6a3378c76ceb4498",
+          "indirme": 2458
+        },
+        {
+          "ad": "LocalSend-1.19.0-linux-x86-64.deb",
+          "boyut_mb": 23.49,
+          "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-linux-x86-64.deb",
+          "sha256": "f2cc2d1f8a2542799576e4c1cc61ed1f35c6a7dba2f375870e8500eab6fbfe66",
+          "indirme": 31462
+        },
+        {
+          "ad": "LocalSend-1.19.0-linux-x86-64.rpm",
+          "boyut_mb": 17.33,
+          "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-linux-x86-64.rpm",
+          "sha256": "06ff8b12d6edb8a361151d46c652bd465e6df88ee20aec25ec78e913eee1b135",
+          "indirme": 2490
+        }
+      ]
+    },
+    {
+      "repo": "tailscale/tailscale",
+      "proje": "tailscale",
+      "surum": "v1.106.4",
+      "yayin": "2026-12-04",
+      "platform": "ikisi",
+      "kategori": "AG",
+      "ne_ise_yarar": "Sifir kurulumlu ozel ag (WireGuard tabanli)",
+      "url_sayfa": "https://github.com/tailscale/tailscale/releases/tag/v1.106.4",
+      "asset_sayisi": 0,
+      "windows": null,
+      "linux": null,
+      "sayfa": true,
+      "assetler": []
+    },
+    {
+      "repo": "obsproject/obs-studio",
+      "proje": "obs-studio",
+      "surum": "33.0.3",
+      "yayin": "2026-11-22",
+      "platform": "ikisi",
+      "kategori": "MEDYA",
+      "ne_ise_yarar": "Ekran kaydi ve canli yayin",
+      "url_sayfa": "https://github.com/obsproject/obs-studio/releases/tag/33.0.3",
+      "asset_sayisi": 12,
+      "windows": {
+        "ad": "OBS-Studio-33.0.3-Windows-x64-Installer.exe",
+        "boyut_mb": 184.83,
+        "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-x64-Installer.exe",
+        "sha256": "700be33c01468c2a1e43820bbcc49ba914f570f0f82250022bb680fba43b2a67",
+        "indirme": 348811
+      },
+      "linux": {
+        "ad": "OBS-Studio-33.0.3-Ubuntu-26.04-x86_64.deb",
+        "boyut_mb": 151.91,
+        "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Ubuntu-26.04-x86_64.deb",
+        "sha256": "5056f517efafcf720047fb3848e5c04398ddbd9caea548f5e2024ed32c97689a",
+        "indirme": 2282
+      },
+      "assetler": [
+        {
+          "ad": "OBS-Studio-33.0.3-macOS-Apple-dSYMs.tar.xz",
+          "boyut_mb": 37.48,
+          "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-macOS-Apple-dSYMs.tar.xz",
+          "sha256": "df085a33a9fbc20a66ef15896d06bdd8dcbc3104a241f1646041cfb60882d1d9",
+          "indirme": 1248
+        },
+        {
+          "ad": "OBS-Studio-33.0.3-macOS-Apple.dmg",
+          "boyut_mb": 199.88,
+          "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-macOS-Apple.dmg",
+          "sha256": "92212873b6f84c54285203cac3f846590ac00dfad76b312cf266100ff5edf0c8",
+          "indirme": 25774
+        },
+        {
+          "ad": "OBS-Studio-33.0.3-macOS-Intel-dSYMs.tar.xz",
+          "boyut_mb": 38.15,
+          "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-macOS-Intel-dSYMs.tar.xz",
+          "sha256": "058fecb411607520a3ae0e7c25fd26d593ad2f687e34f17c7da8b24abae12e69",
+          "indirme": 830
+        },
+        {
+          "ad": "OBS-Studio-33.0.3-macOS-Intel.dmg",
+          "boyut_mb": 211.54,
+          "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-macOS-Intel.dmg",
+          "sha256": "45269723d1265563524cb3d635fe090a0b0e1104e3a2eb02ee5355bd16742903",
+          "indirme": 7603
+        },
+        {
+          "ad": "OBS-Studio-33.0.3-Sources.tar.gz",
+          "boyut_mb": 15.95,
+          "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Sources.tar.gz",
+          "sha256": "784879e4ce0c5cc69a34bb6ae0ed7f0a7c5fad59950ba04c3b43614f1df41a0c",
+          "indirme": 2679
+        },
+        {
+          "ad": "OBS-Studio-33.0.3-Ubuntu-26.04-x86_64-dbsym.ddeb",
+          "boyut_mb": 364.55,
+          "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Ubuntu-26.04-x86_64-dbsym.ddeb",
+          "sha256": "ec40979911d648826acd5ee1beb26db143b63516a65ed18bf063c437e2d96f5e",
+          "indirme": 1182
+        },
+        {
+          "ad": "OBS-Studio-33.0.3-Ubuntu-26.04-x86_64.deb",
+          "boyut_mb": 151.91,
+          "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Ubuntu-26.04-x86_64.deb",
+          "sha256": "5056f517efafcf720047fb3848e5c04398ddbd9caea548f5e2024ed32c97689a",
+          "indirme": 2282
+        },
+        {
+          "ad": "OBS-Studio-33.0.3-Windows-arm64-PDBs.zip",
+          "boyut_mb": 57.16,
+          "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-arm64-PDBs.zip",
+          "sha256": "899aa95a4bab116e50fe260435cec3dc630db84a7d42289e705fa9e355e5b5f6",
+          "indirme": 975
+        },
+        {
+          "ad": "OBS-Studio-33.0.3-Windows-arm64.zip",
+          "boyut_mb": 200.39,
+          "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-arm64.zip",
+          "sha256": "be4796536a182f2c04c719b6edd7aa704ea4c083d5e511913d380ccfea00facf",
+          "indirme": 2461
+        },
+        {
+          "ad": "OBS-Studio-33.0.3-Windows-x64-Installer.exe",
+          "boyut_mb": 184.83,
+          "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-x64-Installer.exe",
+          "sha256": "700be33c01468c2a1e43820bbcc49ba914f570f0f82250022bb680fba43b2a67",
+          "indirme": 348811
+        }
+      ]
+    },
+    {
+      "repo": "HandBrake/HandBrake",
+      "proje": "HandBrake",
+      "surum": "1.11.2",
+      "yayin": "2026-06-07",
+      "platform": "ikisi",
+      "kategori": "MEDYA",
+      "ne_ise_yarar": "Video donusturme ve sikistirma",
+      "url_sayfa": "https://github.com/HandBrake/HandBrake/releases/tag/1.11.2",
+      "asset_sayisi": 26,
+      "windows": {
+        "ad": "HandBrake-1.11.2-x86_64-Win_GUI.exe",
+        "boyut_mb": 24.16,
+        "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-x86_64-Win_GUI.exe",
+        "sha256": "6becb8e5a041941d5f2fd6fe83c66fc15b2b16190e2e79f5ad47eb4cd18df8cd",
+        "indirme": 4037121
+      },
+      "linux": {
+        "ad": "HandBrake-1.11.2-x86_64.flatpak",
+        "boyut_mb": 28.39,
+        "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-x86_64.flatpak",
+        "sha256": "8383defa3a845b77e6589bebe9c346921747a5c33b4de7b90eddd2ba863a52e5",
+        "indirme": 29791
+      },
+      "assetler": [
+        {
+          "ad": "HandBrake-1.11.2-arm64-Win_GUI.exe",
+          "boyut_mb": 17.73,
+          "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-arm64-Win_GUI.exe",
+          "sha256": "fb69bafceb4e0ec208e3a7ea08eb1d119c49eb42e9954ad665cc75aa94d020b8",
+          "indirme": 85984
+        },
+        {
+          "ad": "HandBrake-1.11.2-arm64-Win_GUI.exe.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-arm64-Win_GUI.exe.sig",
+          "sha256": "a4b42d0463c7086125256f43c48d5ef1a3734e05dea77c16cea8c76e3f58a701",
+          "indirme": 7428
+        },
+        {
+          "ad": "HandBrake-1.11.2-arm64-Win_GUI.zip",
+          "boyut_mb": 26.15,
+          "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-arm64-Win_GUI.zip",
+          "sha256": "b5a9618de5c38b95a4e9161e8f5a20a06fbc1d1fefff6d65cc47438ba6d6a36a",
+          "indirme": 23945
+        },
+        {
+          "ad": "HandBrake-1.11.2-arm64-Win_GUI.zip.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-arm64-Win_GUI.zip.sig",
+          "sha256": "388316ce5a0609e06c49d3db28b18af7026e63e1d02fa44e58c9f889cc3df401",
+          "indirme": 7064
+        },
+        {
+          "ad": "HandBrake-1.11.2-source.tar.bz2",
+          "boyut_mb": 11.22,
+          "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-source.tar.bz2",
+          "sha256": "12b046350f2422dc28783ff94229aff4ba5fe5e683431e057355d36163b2593a",
+          "indirme": 20608
+        },
+        {
+          "ad": "HandBrake-1.11.2-source.tar.bz2.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-source.tar.bz2.sig",
+          "sha256": "42082fbf9bd1f71797bf0ebd971510aec5e4523ee86a6dd0dd11a14dcd71583d",
+          "indirme": 11255
+        },
+        {
+          "ad": "HandBrake-1.11.2-x86_64-Win_GUI.exe",
+          "boyut_mb": 24.16,
+          "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-x86_64-Win_GUI.exe",
+          "sha256": "6becb8e5a041941d5f2fd6fe83c66fc15b2b16190e2e79f5ad47eb4cd18df8cd",
+          "indirme": 4037121
+        },
+        {
+          "ad": "HandBrake-1.11.2-x86_64-Win_GUI.exe.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-x86_64-Win_GUI.exe.sig",
+          "sha256": "8074f1da03d68cb9e594b3b7c9a622d602afc6c3c573bbd2a97fb874a1e1d6a4",
+          "indirme": 22314
+        },
+        {
+          "ad": "HandBrake-1.11.2-x86_64-Win_GUI.zip",
+          "boyut_mb": 33.32,
+          "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-x86_64-Win_GUI.zip",
+          "sha256": "a8b9e38b085da2ed7309868bdf8b49a900453946d25d58612071957f21eebd27",
+          "indirme": 216112
+        },
+        {
+          "ad": "HandBrake-1.11.2-x86_64-Win_GUI.zip.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-x86_64-Win_GUI.zip.sig",
+          "sha256": "5b868389be833ba19155db2e43137d5fe4846d0e7886abd41b0bb433e4a6257a",
+          "indirme": 8133
+        }
+      ]
+    },
+    {
+      "repo": "mpv-player/mpv",
+      "proje": "mpv",
+      "surum": "v0.42.0",
+      "yayin": "2026-11-05",
+      "platform": "ikisi",
+      "kategori": "MEDYA",
+      "ne_ise_yarar": "Hafif, her formati acan oynatici",
+      "url_sayfa": "https://github.com/mpv-player/mpv/releases/tag/v0.42.0",
+      "asset_sayisi": 32,
+      "windows": {
+        "ad": "mpv-v0.42.0-x86_64-pc-windows-msvc.zip",
+        "boyut_mb": 27.37,
+        "url": "https://github.com/mpv-player/mpv/releases/download/v0.42.0/mpv-v0.42.0-x86_64-pc-windows-msvc.zip",
+        "sha256": "8dd69cbab079086765fa5d873c09513b2834b85d146c1301718a757e8c0595ef",
+        "indirme": 12893
+      },
+      "linux": null,
+      "assetler": [
+        {
+          "ad": "libmpv-v0.42.0-aarch64-w64-mingw32-gpl.zip",
+          "boyut_mb": 45.26,
+          "url": "https://github.com/mpv-player/mpv/releases/download/v0.42.0/libmpv-v0.42.0-aarch64-w64-mingw32-gpl.zip",
+          "sha256": "839e0f93492f2d4e66e6f2db3058000158de5935a4606863d419f5934d183932",
+          "indirme": 1347
+        },
+        {
+          "ad": "libmpv-v0.42.0-aarch64-w64-mingw32-gpl.zip.asc",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/mpv-player/mpv/releases/download/v0.42.0/libmpv-v0.42.0-aarch64-w64-mingw32-gpl.zip.asc",
+          "sha256": "87eb9948cffbbcd958d7ff2b922b71853cbdd0ba6ff14fb358e0d3e0ebfec347",
+          "indirme": 127
+        },
+        {
+          "ad": "libmpv-v0.42.0-aarch64-w64-mingw32-lgpl.zip",
+          "boyut_mb": 38.39,
+          "url": "https://github.com/mpv-player/mpv/releases/download/v0.42.0/libmpv-v0.42.0-aarch64-w64-mingw32-lgpl.zip",
+          "sha256": "e5092a8ec0878127fcac2c33d15c566c569bd9dcf13cee4829ae91a2770abbcb",
+          "indirme": 329
+        },
+        {
+          "ad": "libmpv-v0.42.0-aarch64-w64-mingw32-lgpl.zip.asc",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/mpv-player/mpv/releases/download/v0.42.0/libmpv-v0.42.0-aarch64-w64-mingw32-lgpl.zip.asc",
+          "sha256": "6132896d93f94520c7b256a7c300fd08bb91f9c8f9788fd565d9608d88671d55",
+          "indirme": 83
+        },
+        {
+          "ad": "libmpv-v0.42.0-x86_64-w64-mingw32-gpl.zip",
+          "boyut_mb": 62.7,
+          "url": "https://github.com/mpv-player/mpv/releases/download/v0.42.0/libmpv-v0.42.0-x86_64-w64-mingw32-gpl.zip",
+          "sha256": "b99e0d183024ae479d1b36a93fa262c0297dfb025b99715b98da377ffb6c2913",
+          "indirme": 3027
+        },
+        {
+          "ad": "libmpv-v0.42.0-x86_64-w64-mingw32-gpl.zip.asc",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/mpv-player/mpv/releases/download/v0.42.0/libmpv-v0.42.0-x86_64-w64-mingw32-gpl.zip.asc",
+          "sha256": "10bd2d452a3d799f46216ecbd843542363ce469af5153b8662f74bebff1ff226",
+          "indirme": 133
+        },
+        {
+          "ad": "libmpv-v0.42.0-x86_64-w64-mingw32-lgpl.zip",
+          "boyut_mb": 53.67,
+          "url": "https://github.com/mpv-player/mpv/releases/download/v0.42.0/libmpv-v0.42.0-x86_64-w64-mingw32-lgpl.zip",
+          "sha256": "8e5f77430efc53ef175804ba6618527e3af0448a0dcabf04d3cc72659d1a6fce",
+          "indirme": 8360
+        },
+        {
+          "ad": "libmpv-v0.42.0-x86_64-w64-mingw32-lgpl.zip.asc",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/mpv-player/mpv/releases/download/v0.42.0/libmpv-v0.42.0-x86_64-w64-mingw32-lgpl.zip.asc",
+          "sha256": "7bdac86cf22b4c9825292b0e5f0fcc83f2f07fb2163f244abc81438fc8bd4863",
+          "indirme": 203
+        },
+        {
+          "ad": "mpv-0.42.0.tar.gz.asc",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/mpv-player/mpv/releases/download/v0.42.0/mpv-0.42.0.tar.gz.asc",
+          "sha256": "1a093bff0bf273cb304621ecb25ebc2da39967809da2799b6ea70e082c6c21fd",
+          "indirme": 242
+        },
+        {
+          "ad": "mpv-0.42.0.zip.asc",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/mpv-player/mpv/releases/download/v0.42.0/mpv-0.42.0.zip.asc",
+          "sha256": "ba9507d06b2d20032c1f1f9945905a13c53903be6516e45c93f730025f1baba1",
+          "indirme": 274
+        }
+      ]
+    },
+    {
+      "repo": "JosefNemec/Playnite",
+      "proje": "Playnite",
+      "surum": "10.66",
+      "yayin": "2026-11-29",
+      "platform": "win",
+      "kategori": "OYUN",
+      "ne_ise_yarar": "Tum oyun kutuphanelerini tek arayuzde toplar",
+      "url_sayfa": "https://github.com/JosefNemec/Playnite/releases/tag/10.66",
+      "asset_sayisi": 3,
+      "windows": {
+        "ad": "Playnite1066.exe",
+        "boyut_mb": 151.22,
+        "url": "https://github.com/JosefNemec/Playnite/releases/download/10.66/Playnite1066.exe",
+        "sha256": "3af3eb1e85496b0ffda54b4286df7318f02a6957c23e02c8b2cb0ebb5a9b3310",
+        "indirme": 25057
+      },
+      "linux": null,
+      "assetler": [
+        {
+          "ad": "10.66.7z",
+          "boyut_mb": 132.3,
+          "url": "https://github.com/JosefNemec/Playnite/releases/download/10.66/10.66.7z",
+          "sha256": "07688c99a85e145e3397421f6d55facad675036b2a35b91242c3d7f7f1f26024",
+          "indirme": 1932
+        },
+        {
+          "ad": "1065to1066.exe",
+          "boyut_mb": 3.64,
+          "url": "https://github.com/JosefNemec/Playnite/releases/download/10.66/1065to1066.exe",
+          "sha256": "a3fcd4b82516123475a6815b08b06f5e756a3c3682527c9eb140cc929945252f",
+          "indirme": 19331
+        },
+        {
+          "ad": "Playnite1066.exe",
+          "boyut_mb": 151.22,
+          "url": "https://github.com/JosefNemec/Playnite/releases/download/10.66/Playnite1066.exe",
+          "sha256": "3af3eb1e85496b0ffda54b4286df7318f02a6957c23e02c8b2cb0ebb5a9b3310",
+          "indirme": 25057
+        }
+      ]
+    },
+    {
+      "repo": "Heroic-Games-Launcher/HeroicGamesLauncher",
+      "proje": "HeroicGamesLauncher",
+      "surum": "v2.22.4",
+      "yayin": "2026-10-15",
+      "platform": "ikisi",
+      "kategori": "OYUN",
+      "ne_ise_yarar": "Epic/GOG/Amazon oyunlari (Linux + Windows)",
+      "url_sayfa": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/tag/v2.22.4",
+      "asset_sayisi": 29,
+      "windows": {
+        "ad": "Heroic-2.22.4-Setup-x64.exe",
+        "boyut_mb": 147.66,
+        "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-Setup-x64.exe",
+        "sha256": "a0e26e782cb0d7afa7be6469c1d2d5502fc3b559a82f84a7e7dde934879a6810",
+        "indirme": 58061
+      },
+      "linux": {
+        "ad": "Heroic-2.22.4-linux-x86_64.AppImage",
+        "boyut_mb": 151.28,
+        "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-linux-x86_64.AppImage",
+        "sha256": "1664fc3c8e746325f049273272a0eae5a7f653bd3eb4534c2e2a26ef90086e99",
+        "indirme": 16237
+      },
+      "assetler": [
+        {
+          "ad": "Heroic-2.22.4-linux-aarch64.pacman",
+          "boyut_mb": 105.31,
+          "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-linux-aarch64.pacman",
+          "sha256": "26874afa36202fa1ecec1a288ee10233182d96b75792de0457175bcad9a3e6ff",
+          "indirme": 2183
+        },
+        {
+          "ad": "Heroic-2.22.4-linux-aarch64.rpm",
+          "boyut_mb": 102.95,
+          "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-linux-aarch64.rpm",
+          "sha256": "307e463dc5424779339619ee4af1cd6a0c4ba336f0355007b303afd2ecff9e9c",
+          "indirme": 341
+        },
+        {
+          "ad": "Heroic-2.22.4-linux-amd64.deb",
+          "boyut_mb": 121.66,
+          "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-linux-amd64.deb",
+          "sha256": "46aa36778f16d98a86823fc42fcb7ef47efab346ff19380165201aa373ebf70a",
+          "indirme": 19030
+        },
+        {
+          "ad": "Heroic-2.22.4-linux-arm64.AppImage",
+          "boyut_mb": 150.43,
+          "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-linux-arm64.AppImage",
+          "sha256": "a637b2a1351607a6d0b955954a832d964ba261c9460398ac7bb3589e047fb58e",
+          "indirme": 14107
+        },
+        {
+          "ad": "Heroic-2.22.4-linux-arm64.deb",
+          "boyut_mb": 115.32,
+          "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-linux-arm64.deb",
+          "sha256": "b6f7348a9ccc656a88009ae018fff1628afc64dd3b6326e6b6db1d32cdd2ea93",
+          "indirme": 1479
+        },
+        {
+          "ad": "Heroic-2.22.4-linux-arm64.tar.xz",
+          "boyut_mb": 102.2,
+          "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-linux-arm64.tar.xz",
+          "sha256": "f1129cb27f21337a2fc8dd24a0e849b133e5f6e2766aedcd9180f56a8675179c",
+          "indirme": 430
+        },
+        {
+          "ad": "Heroic-2.22.4-linux-x64.pacman",
+          "boyut_mb": 111.62,
+          "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-linux-x64.pacman",
+          "sha256": "a5a798ee49bb4a20d3d163f46f39382389974cf4f818b49aa715e1b74d2a0eb0",
+          "indirme": 27500
+        },
+        {
+          "ad": "Heroic-2.22.4-linux-x64.tar.xz",
+          "boyut_mb": 108.05,
+          "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-linux-x64.tar.xz",
+          "sha256": "81497c4e67d42905da5839a32be053c011eae35fb1fd5ec9441249b238d8f99b",
+          "indirme": 1929
+        },
+        {
+          "ad": "Heroic-2.22.4-linux-x86_64.AppImage",
+          "boyut_mb": 151.28,
+          "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-linux-x86_64.AppImage",
+          "sha256": "1664fc3c8e746325f049273272a0eae5a7f653bd3eb4534c2e2a26ef90086e99",
+          "indirme": 16237
+        },
+        {
+          "ad": "Heroic-2.22.4-linux-x86_64.rpm",
+          "boyut_mb": 108.95,
+          "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-linux-x86_64.rpm",
+          "sha256": "18627a88654a727f298c0342fc803cc783e27f467a097fc2b0db7ba1391dd16b",
+          "indirme": 1528
+        }
+      ]
+    },
+    {
+      "repo": "lutris/lutris",
+      "proje": "lutris",
+      "surum": "v0.5.23",
+      "yayin": "2026-11-26",
+      "platform": "linux",
+      "kategori": "OYUN",
+      "ne_ise_yarar": "Linux oyun yoneticisi (Wine/Proton)",
+      "url_sayfa": "https://github.com/lutris/lutris/releases/tag/v0.5.23",
+      "asset_sayisi": 2,
+      "windows": null,
+      "linux": {
+        "ad": "Lutris-0.5.23-x86_64.AppImage",
+        "boyut_mb": 131.38,
+        "url": "https://github.com/lutris/lutris/releases/download/v0.5.23/Lutris-0.5.23-x86_64.AppImage",
+        "sha256": "8c13069836dbffa4fc2b474f46dcfe9fc7d8279dbd6cbaf0e5c20854dba96128",
+        "indirme": 2509
+      },
+      "assetler": [
+        {
+          "ad": "Lutris-0.5.23-x86_64.AppImage",
+          "boyut_mb": 131.38,
+          "url": "https://github.com/lutris/lutris/releases/download/v0.5.23/Lutris-0.5.23-x86_64.AppImage",
+          "sha256": "8c13069836dbffa4fc2b474f46dcfe9fc7d8279dbd6cbaf0e5c20854dba96128",
+          "indirme": 2509
+        },
+        {
+          "ad": "lutris_0.5.23_all.deb",
+          "boyut_mb": 2.38,
+          "url": "https://github.com/lutris/lutris/releases/download/v0.5.23/lutris_0.5.23_all.deb",
+          "sha256": "6459e8a208053e5f9e5db24939e668356933b116e71ac37c22d3d773b00c5f13",
+          "indirme": 5168
+        }
+      ]
+    },
+    {
+      "repo": "doitsujin/dxvk",
+      "proje": "dxvk",
+      "surum": "v3.2",
+      "yayin": "2026-11-26",
+      "platform": "linux",
+      "kategori": "OYUN",
+      "ne_ise_yarar": "DirectX 9/10/11 -> Vulkan cevirici (Linux/Steam Deck)",
+      "url_sayfa": "https://github.com/doitsujin/dxvk/releases/tag/v3.2",
+      "asset_sayisi": 1,
+      "windows": null,
+      "linux": {
+        "ad": "dxvk-3.2.tar.gz",
+        "boyut_mb": 17.8,
+        "url": "https://github.com/doitsujin/dxvk/releases/download/v3.2/dxvk-3.2.tar.gz",
+        "sha256": "17449ed21602377971289eb2984750699825ac1bac3bbfa2426b2bba0f355692",
+        "indirme": 329586
+      },
+      "assetler": [
+        {
+          "ad": "dxvk-3.2.tar.gz",
+          "boyut_mb": 17.8,
+          "url": "https://github.com/doitsujin/dxvk/releases/download/v3.2/dxvk-3.2.tar.gz",
+          "sha256": "17449ed21602377971289eb2984750699825ac1bac3bbfa2426b2bba0f355692",
+          "indirme": 329586
+        }
+      ]
+    },
+    {
+      "repo": "notepad-plus-plus/notepad-plus-plus",
+      "proje": "notepad-plus-plus",
+      "surum": "v8.9.9.1",
+      "yayin": "2026-11-12",
+      "platform": "win",
+      "kategori": "ARAC",
+      "ne_ise_yarar": "Gelismis metin editoru",
+      "url_sayfa": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/tag/v8.9.9.1",
+      "asset_sayisi": 28,
+      "windows": {
+        "ad": "npp.8.9.9.1.Installer.x64.exe",
+        "boyut_mb": 6.72,
+        "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.x64.exe",
+        "sha256": "ce3267f5c4e7e42f847e00f4b20234da6150647203033cdde34a69593efc3152",
+        "indirme": 2921532
+      },
+      "linux": null,
+      "assetler": [
+        {
+          "ad": "npp.8.9.9.1.checksums.sha256",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.checksums.sha256",
+          "sha256": "98073fd1262249ec9f5bd3ba4cb987cd343b3545c0a502e2e117154af5938ddc",
+          "indirme": 168084
+        },
+        {
+          "ad": "npp.8.9.9.1.checksums.sha256.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.checksums.sha256.sig",
+          "sha256": "1d2d91ea0eee0f62e13efb40d91239c17615c9b658c162bff94bc4e95441698a",
+          "indirme": 1015
+        },
+        {
+          "ad": "npp.8.9.9.1.Installer.arm64.exe",
+          "boyut_mb": 6.41,
+          "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.arm64.exe",
+          "sha256": "e5ac20348d83693a2816f4ed8e4a3118d5759f258af07c8cec525d1e0cc026e9",
+          "indirme": 50958
+        },
+        {
+          "ad": "npp.8.9.9.1.Installer.arm64.exe.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.arm64.exe.sig",
+          "sha256": "a7bc018de84cfe72cbffd1b14e68462afffb1cb9b61abd20284eeea3be017e0d",
+          "indirme": 990
+        },
+        {
+          "ad": "npp.8.9.9.1.Installer.exe",
+          "boyut_mb": 6.58,
+          "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.exe",
+          "sha256": "8f6f564e628d35f20fdf0f38fa827f843c29b834c2e16f5e70091acac259df95",
+          "indirme": 523577
+        },
+        {
+          "ad": "npp.8.9.9.1.Installer.exe.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.exe.sig",
+          "sha256": "8fdcdd9f2ea240237fa23e918e9d849e38c8c2266fefc0ad40d8507146f8a853",
+          "indirme": 1461
+        },
+        {
+          "ad": "npp.8.9.9.1.Installer.x64.exe",
+          "boyut_mb": 6.72,
+          "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.x64.exe",
+          "sha256": "ce3267f5c4e7e42f847e00f4b20234da6150647203033cdde34a69593efc3152",
+          "indirme": 2921532
+        },
+        {
+          "ad": "npp.8.9.9.1.Installer.x64.exe.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.x64.exe.sig",
+          "sha256": "dbaabae37d10006b4d0db59453b407865284bdf9805619976762d3c73fbd60c8",
+          "indirme": 7233
+        },
+        {
+          "ad": "npp.8.9.9.1.Installer.x64.msi",
+          "boyut_mb": 7.57,
+          "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.x64.msi",
+          "sha256": "e3b0607a092ce2604fbdac027db2c94915995e8e568ebd226f8c5493c2f61a80",
+          "indirme": 491809
+        },
+        {
+          "ad": "npp.8.9.9.1.Installer.x64.msi.sig",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.x64.msi.sig",
+          "sha256": "9e2b2319d5c5dbef2c41ca21e33e066b8cf8983be7aed9b038a74b8a8494616b",
+          "indirme": 1058
+        }
+      ]
+    },
+    {
+      "repo": "microsoft/PowerToys",
+      "proje": "PowerToys",
+      "surum": "v0.102.3290",
+      "yayin": "2026-12-01",
+      "platform": "win",
+      "kategori": "ARAC",
+      "ne_ise_yarar": "Microsoft'un resmi uretkenlik araclari toplulugu",
+      "url_sayfa": "https://github.com/microsoft/PowerToys/releases/tag/v0.102.3290",
+      "asset_sayisi": 7,
+      "windows": {
+        "ad": "PowerToysUserSetup-0.102.3290.0-x64.exe",
+        "boyut_mb": 290.14,
+        "url": "https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysUserSetup-0.102.3290.0-x64.exe",
+        "sha256": "5b65a6711d21b3ad6b44d84fe7944e1b9cd605d95f4c1533049465d31431884f",
+        "indirme": 496913
+      },
+      "linux": null,
+      "assetler": [
+        {
+          "ad": "GroupPolicyObjectFiles-0.102.3290.0.zip",
+          "boyut_mb": 0.01,
+          "url": "https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/GroupPolicyObjectFiles-0.102.3290.0.zip",
+          "sha256": "bf2d1ade7c219e477181b72c24498bb0f4f4f0958cbc7cc3018fefec8d258670",
+          "indirme": 689
+        },
+        {
+          "ad": "PowerToysSetup-0.102.3290.0-arm64.exe",
+          "boyut_mb": 280.64,
+          "url": "https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysSetup-0.102.3290.0-arm64.exe",
+          "sha256": "540dacddc4c3ca21244798f3b8efb3d12b00f52520fc6f178eafced48d92e3ce",
+          "indirme": 7780
+        },
+        {
+          "ad": "PowerToysSetup-0.102.3290.0-x64.exe",
+          "boyut_mb": 290.18,
+          "url": "https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysSetup-0.102.3290.0-x64.exe",
+          "sha256": "7ec1e8a10b32f663cb665eee0ecacebefad06e45ec332ad77846e67dd298ac28",
+          "indirme": 376330
+        },
+        {
+          "ad": "PowerToysUserSetup-0.102.3290.0-arm64.exe",
+          "boyut_mb": 280.6,
+          "url": "https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysUserSetup-0.102.3290.0-arm64.exe",
+          "sha256": "ba50050d5b34ba86e5902debb76b7e536de8703d76656036af813a3ed859ddcf",
+          "indirme": 37428
+        },
+        {
+          "ad": "PowerToysUserSetup-0.102.3290.0-x64.exe",
+          "boyut_mb": 290.14,
+          "url": "https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysUserSetup-0.102.3290.0-x64.exe",
+          "sha256": "5b65a6711d21b3ad6b44d84fe7944e1b9cd605d95f4c1533049465d31431884f",
+          "indirme": 496913
+        },
+        {
+          "ad": "symbols-arm64.zip",
+          "boyut_mb": 581.52,
+          "url": "https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/symbols-arm64.zip",
+          "sha256": "f4f1ca71019c88432313628ae5759628cdb58a6dda31201546ecf94ce6ae149a",
+          "indirme": 315
+        },
+        {
+          "ad": "symbols-x64.zip",
+          "boyut_mb": 593.88,
+          "url": "https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/symbols-x64.zip",
+          "sha256": "13d804c22f9ebf17810ea69329775227425d8c58bc638e1d8bbb502abf5c0cfa",
+          "indirme": 646
+        }
+      ]
+    },
+    {
+      "repo": "ShareX/ShareX",
+      "proje": "ShareX",
+      "surum": "v22.5.0",
+      "yayin": "2026-11-26",
+      "platform": "win",
+      "kategori": "ARAC",
+      "ne_ise_yarar": "Ekran goruntusu/kayit + paylasim",
+      "url_sayfa": "https://github.com/ShareX/ShareX/releases/tag/v22.5.0",
+      "asset_sayisi": 2,
+      "windows": {
+        "ad": "ShareX-22.5.0-setup-x64.exe",
+        "boyut_mb": 160.42,
+        "url": "https://github.com/ShareX/ShareX/releases/download/v22.5.0/ShareX-22.5.0-setup-x64.exe",
+        "sha256": "0ac699fde6d29c53ec135864509a7b802fa2e9004484f34165095e5a744d4c0f",
+        "indirme": 306570
+      },
+      "linux": null,
+      "assetler": [
+        {
+          "ad": "ShareX-22.5.0-portable-x64.zip",
+          "boyut_mb": 221.81,
+          "url": "https://github.com/ShareX/ShareX/releases/download/v22.5.0/ShareX-22.5.0-portable-x64.zip",
+          "sha256": "52c398b3fc544c5ee37530f6272f52913aec0ea1dc7666ee50de2ab78bf0df4e",
+          "indirme": 20865
+        },
+        {
+          "ad": "ShareX-22.5.0-setup-x64.exe",
+          "boyut_mb": 160.42,
+          "url": "https://github.com/ShareX/ShareX/releases/download/v22.5.0/ShareX-22.5.0-setup-x64.exe",
+          "sha256": "0ac699fde6d29c53ec135864509a7b802fa2e9004484f34165095e5a744d4c0f",
+          "indirme": 306570
+        }
+      ]
+    },
+    {
+      "repo": "WerWolv/ImHex",
+      "proje": "ImHex",
+      "surum": "v1.38.1",
+      "yayin": "2025-12-21",
+      "platform": "ikisi",
+      "kategori": "ARAC",
+      "ne_ise_yarar": "Hex editor (buyuk dosya destekli)",
+      "url_sayfa": "https://github.com/WerWolv/ImHex/releases/tag/v1.38.1",
+      "asset_sayisi": 26,
+      "windows": {
+        "ad": "imhex-1.38.1-Windows-x86_64.msi",
+        "boyut_mb": 36.47,
+        "url": "https://github.com/WerWolv/ImHex/releases/download/v1.38.1/imhex-1.38.1-Windows-x86_64.msi",
+        "sha256": "f0be16446f546ade94e55c3626a67c831cc85c03965a9c12bacf0c076214851c",
+        "indirme": 102236
+      },
+      "linux": {
+        "ad": "imhex-1.38.1-x86_64.AppImage",
+        "boyut_mb": 180.89,
+        "url": "https://github.com/WerWolv/ImHex/releases/download/v1.38.1/imhex-1.38.1-x86_64.AppImage",
+        "sha256": "20417481f9c05f0f4f633f9cd590e53ab6596fd755cc5b4c53374e5ae198e864",
+        "indirme": 14042
+      },
+      "assetler": [
+        {
+          "ad": "Full.Sources.tar.gz",
+          "boyut_mb": 38.75,
+          "url": "https://github.com/WerWolv/ImHex/releases/download/v1.38.1/Full.Sources.tar.gz",
+          "sha256": "cd3531066a41dde1f0751e5d3146a936897df35ad5ba1fa49a9f3ace88e6901d",
+          "indirme": 11072
+        },
+        {
+          "ad": "imhex-1.38.1-ArchLinux-x86_64.pkg.tar.zst",
+          "boyut_mb": 13.88,
+          "url": "https://github.com/WerWolv/ImHex/releases/download/v1.38.1/imhex-1.38.1-ArchLinux-x86_64.pkg.tar.zst",
+          "sha256": "c667f5d7ce9754f9a90338967a3c6077c256d4a4acd25e76fb3027ba4290d39e",
+          "indirme": 12890
+        },
+        {
+          "ad": "imhex-1.38.1-arm64.AppImage",
+          "boyut_mb": 175.1,
+          "url": "https://github.com/WerWolv/ImHex/releases/download/v1.38.1/imhex-1.38.1-arm64.AppImage",
+          "sha256": "9a334bb59a825eb0b218c19ea3ca3f9c2d524957fa2de6a6feeb8f035a45acc3",
+          "indirme": 3787
+        },
+        {
+          "ad": "imhex-1.38.1-arm64.AppImage.zsync",
+          "boyut_mb": 0.3,
+          "url": "https://github.com/WerWolv/ImHex/releases/download/v1.38.1/imhex-1.38.1-arm64.AppImage.zsync",
+          "sha256": "aa52bc07208eff80c0fa1fedb4812d5ce14596ccf29b33ca74786066f9384828",
+          "indirme": 1658
+        },
+        {
+          "ad": "imhex-1.38.1-arm64.flatpak",
+          "boyut_mb": 12.2,
+          "url": "https://github.com/WerWolv/ImHex/releases/download/v1.38.1/imhex-1.38.1-arm64.flatpak",
+          "sha256": "cb23fb4687815411e10d83ab65858f77ed588bd5037d881e9a6787954fd52c3a",
+          "indirme": 1841
+        },
+        {
+          "ad": "imhex-1.38.1-arm64.snap",
+          "boyut_mb": 81.58,
+          "url": "https://github.com/WerWolv/ImHex/releases/download/v1.38.1/imhex-1.38.1-arm64.snap",
+          "sha256": "b8a02686689f6996124980568e1ec04f23babf3f622b0a1bc8cf415e6ab0dc65",
+          "indirme": 1766
+        },
+        {
+          "ad": "imhex-1.38.1-Fedora-41-x86_64.rpm",
+          "boyut_mb": 19.09,
+          "url": "https://github.com/WerWolv/ImHex/releases/download/v1.38.1/imhex-1.38.1-Fedora-41-x86_64.rpm",
+          "sha256": "7959ae2c83caf933c93f61c21aa13044b4ccdadc9886247625c97904fcd84e2c",
+          "indirme": 1856
+        },
+        {
+          "ad": "imhex-1.38.1-Fedora-42-x86_64.rpm",
+          "boyut_mb": 19.14,
+          "url": "https://github.com/WerWolv/ImHex/releases/download/v1.38.1/imhex-1.38.1-Fedora-42-x86_64.rpm",
+          "sha256": "d59c88b37810682b4a2a5f54b77a3cf786b8592492e3997267d0c365d10e76a6",
+          "indirme": 1646
+        },
+        {
+          "ad": "imhex-1.38.1-Fedora-43-x86_64.rpm",
+          "boyut_mb": 19.31,
+          "url": "https://github.com/WerWolv/ImHex/releases/download/v1.38.1/imhex-1.38.1-Fedora-43-x86_64.rpm",
+          "sha256": "79658c0b21bc176fb25d92d16e0e26b909cb8345f51c833ecab059ae2253a7dd",
+          "indirme": 2046
+        },
+        {
+          "ad": "imhex-1.38.1-Fedora-rawhide-x86_64.rpm",
+          "boyut_mb": 19.15,
+          "url": "https://github.com/WerWolv/ImHex/releases/download/v1.38.1/imhex-1.38.1-Fedora-rawhide-x86_64.rpm",
+          "sha256": "f66605f0837385ae672ab195acd63c6d4bcb55fae902a08caa458efcab61ec75",
+          "indirme": 1701
+        }
+      ]
+    },
+    {
+      "repo": "files-community/Files",
+      "proje": "Files",
+      "surum": "v4.3",
+      "yayin": "2026-10-11",
+      "platform": "win",
+      "kategori": "ARAC",
+      "ne_ise_yarar": "Modern dosya yoneticisi (sekmeli)",
+      "url_sayfa": "https://github.com/files-community/Files/releases/tag/v4.3",
+      "asset_sayisi": 0,
+      "windows": null,
+      "linux": null,
+      "sayfa": true,
+      "assetler": []
+    },
+    {
+      "repo": "DevToys-app/DevToys",
+      "proje": "DevToys",
+      "surum": "v1.0.13.0",
+      "yayin": "2023-07-25",
+      "platform": "win",
+      "kategori": "ARAC",
+      "ne_ise_yarar": "Gelistirici kucuk araclari (JSON, hash, base64)",
+      "url_sayfa": "https://github.com/DevToys-app/DevToys/releases/tag/v1.0.13.0",
+      "asset_sayisi": 1,
+      "windows": {
+        "ad": "64360VelerSoftware.DevToys_1.0.13.0_neutral_._j80j2txgjg9dj.msixbundle",
+        "boyut_mb": 158.85,
+        "url": "https://github.com/DevToys-app/DevToys/releases/download/v1.0.13.0/64360VelerSoftware.DevToys_1.0.13.0_neutral_._j80j2txgjg9dj.msixbundle",
+        "sha256": "",
+        "indirme": 58849
+      },
+      "linux": null,
+      "assetler": [
+        {
+          "ad": "64360VelerSoftware.DevToys_1.0.13.0_neutral_._j80j2txgjg9dj.msixbundle",
+          "boyut_mb": 158.85,
+          "url": "https://github.com/DevToys-app/DevToys/releases/download/v1.0.13.0/64360VelerSoftware.DevToys_1.0.13.0_neutral_._j80j2txgjg9dj.msixbundle",
+          "sha256": "",
+          "indirme": 58849
+        }
+      ]
+    },
+    {
+      "repo": "dbrgn/tealdeer",
+      "proje": "tealdeer",
+      "surum": "v1.9.1",
+      "yayin": "2026-10-24",
+      "platform": "linux",
+      "kategori": "ARAC",
+      "ne_ise_yarar": "Komut ornekleri (tldr) hizli basvuru",
+      "url_sayfa": "https://github.com/tealdeer-rs/tealdeer/releases/tag/v1.9.1",
+      "asset_sayisi": 25,
+      "windows": null,
+      "linux": {
+        "ad": "tealdeer-linux-x86_64-musl",
+        "boyut_mb": 3.49,
+        "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/tealdeer-linux-x86_64-musl",
+        "sha256": "5a9c3f0691b9cf375ee5c99de802885f3d50498cf686a539e2ddda028eb6b4f6",
+        "indirme": 11274
+      },
+      "assetler": [
+        {
+          "ad": "completions_bash",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/completions_bash",
+          "sha256": "3a14c45f758ce95ba088c79cd2c0a5b6890a8255d51af22028d4f3ebe977a656",
+          "indirme": 466
+        },
+        {
+          "ad": "completions_fish",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/completions_fish",
+          "sha256": "0a60756306afe412ee5fb604482e9edb14be7d38244ca067715404e2133fdc4c",
+          "indirme": 524
+        },
+        {
+          "ad": "completions_zsh",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/completions_zsh",
+          "sha256": "3ece1ec1b2ac801f38e403c2587c65935131549546ec229292b49de8cd35cb7c",
+          "indirme": 400
+        },
+        {
+          "ad": "LICENSE-APACHE.txt",
+          "boyut_mb": 0.01,
+          "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/LICENSE-APACHE.txt",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+          "indirme": 23
+        },
+        {
+          "ad": "LICENSE-MIT.txt",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/LICENSE-MIT.txt",
+          "sha256": "a313b5e62b80a08f3aae0fa62ff3de8482ef55247299eb352ab44f87ef456b1b",
+          "indirme": 15
+        },
+        {
+          "ad": "tealdeer-linux-aarch64-musl",
+          "boyut_mb": 2.88,
+          "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/tealdeer-linux-aarch64-musl",
+          "sha256": "247746dd2d18f0135da79b849bb6b49e45262e2fe4318adfc3082dc6ce3ee968",
+          "indirme": 2382
+        },
+        {
+          "ad": "tealdeer-linux-aarch64-musl.sha256",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/tealdeer-linux-aarch64-musl.sha256",
+          "sha256": "669883556c8a6dcdf21b1dab85a8e81e2f5743a07397b1e5e472f55f85d0b705",
+          "indirme": 233
+        },
+        {
+          "ad": "tealdeer-linux-arm-musleabi",
+          "boyut_mb": 2.78,
+          "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/tealdeer-linux-arm-musleabi",
+          "sha256": "8e7fe3a7f417b1b2b481e153d5082a7c237f38cd09898b94d9b20c1373b532de",
+          "indirme": 58
+        },
+        {
+          "ad": "tealdeer-linux-arm-musleabi.sha256",
+          "boyut_mb": 0.0,
+          "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/tealdeer-linux-arm-musleabi.sha256",
+          "sha256": "1571056b612ee3fa735152e05243654273591d6be552ea889470df11356db573",
+          "indirme": 119
+        },
+        {
+          "ad": "tealdeer-linux-arm-musleabihf",
+          "boyut_mb": 2.78,
+          "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/tealdeer-linux-arm-musleabihf",
+          "sha256": "89e3c93c448f9abfbcd84afcfdde111130986d6d453f646ee63aed9c43536434",
+          "indirme": 100
+        }
+      ]
+    }
+  ]
+}

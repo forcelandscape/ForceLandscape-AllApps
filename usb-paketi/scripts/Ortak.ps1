@@ -216,9 +216,11 @@ function Sync-UsbTemplates {
         New-Item -ItemType Directory -Path (Join-Path $UsbRoot "Programlar") -Force | Out-Null
         Copy-Item -Path (Join-Path $progSablon "*") -Destination (Join-Path $UsbRoot "Programlar") -Recurse -Force
     }
-    $anaMenu = Join-Path $sablon "0_BASLA_USB_ANA_MENU_YONETICI.bat"
-    if (Test-Path -LiteralPath $anaMenu) {
-        Copy-Item -LiteralPath $anaMenu -Destination (Join-Path $UsbRoot "0_BASLA_USB_ANA_MENU_YONETICI.bat") -Force
+    foreach ($kokBat in @("0_BASLA_USB_ANA_MENU_YONETICI.bat", "0_KURULUM_MERKEZI.bat")) {
+        $kaynakBat = Join-Path $sablon $kokBat
+        if (Test-Path -LiteralPath $kaynakBat) {
+            Copy-Item -LiteralPath $kaynakBat -Destination (Join-Path $UsbRoot $kokBat) -Force
+        }
     }
     foreach ($doc in @(
         @{ s = "AG_TALIMATI.md"; d = "AG_TALIMATI.md" },

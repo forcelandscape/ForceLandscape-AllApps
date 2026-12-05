@@ -14,6 +14,9 @@ echo
 echo "== 3b) cevrimdisi.json (indirici katalogu) =="
 python3 araclar/kontrol_cevrimdisi.py
 echo
+echo "== 3c) kurulum_katalogu.json + hazir_araclar.json (GUI verisi) =="
+python3 araclar/kontrol_kurulum.py
+echo
 echo "== 4) kodlama/satir sonu =="
 python3 - <<'PY'
 import glob, os

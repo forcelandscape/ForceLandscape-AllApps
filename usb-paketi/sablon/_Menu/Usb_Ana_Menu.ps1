@@ -46,6 +46,10 @@ while ($true) {
     Write-Host "  Kullanim: Sadece istedigin NUMARAYI yaz ve ENTER'a bas." -ForegroundColor Gray
     Write-Host "======================================================================" -ForegroundColor Cyan
     Write-Host ""
+    Write-Host "  ######################################################################" -ForegroundColor Green
+    Write-Host "  #  [K]  KURULUM MERKEZI  -  ACILAN PENCERE, TIK AT, KUR (onerilir)  #" -ForegroundColor Green
+    Write-Host "  ######################################################################" -ForegroundColor Green
+    Write-Host ""
     Write-Host "  A) FORMAT ONCESI — Windows henuz acikken once bunlari yap!" -ForegroundColor Yellow
     Write-Host "   [1] Dijital Hayat Yedegi (Wi-Fi sifreleri, BitLocker 48 hane, lisans, BCD...)"
     Write-Host "   [2] Oyun Kayitlarini (Save) Yedekle — Ludusavi [ACIK KAYNAK]"
@@ -75,7 +79,7 @@ while ($true) {
     Write-Host ""
     Write-Host "  S) SURUCU EKOSISTEMI - 24 kategori, 254 resmi kayit, kapsam matrisi" -ForegroundColor Magenta
     Write-Host "   [0] Cikis" -ForegroundColor DarkGray
-    $sec = (Read-Host "`n Secimin (0-18 veya S)").Trim()
+    $sec = (Read-Host "`n Secimin (K, 0-18 veya S)").Trim()
     switch ($sec) {
         "1"  { Start-RelBat "Yedekler\0_FORMAT_ONCESI_TAM_HAZIRLIK_YONETICI.bat" }
         "2"  {
@@ -114,6 +118,11 @@ while ($true) {
         "16" { Open-Doc "BENI_OKU.txt" }
         "17" { Open-Doc "OKU_V5_YENI_SENARYOLAR_VE_WINUTIL.txt" }
         "18" { Start-RelBat "Suruculer\5_MSI_B550_Cevrimdisi_Suruculer_Indir_YONETICI.bat" }
+        "K"  {
+            $km = Join-Path $usbRoot "Suruculer\0_KURULUM_MERKEZI.bat"
+            if (Test-Path -LiteralPath $km) { Start-RelBat "Suruculer\0_KURULUM_MERKEZI.bat" }
+            else { Write-Host " [HATA] 0_KURULUM_MERKEZI.bat bulunamadi: $km" -ForegroundColor Red; Start-Sleep -Seconds 2 }
+        }
         "S"  {
             $merkez = Join-Path $usbRoot "Suruculer\0_SURUCU_MERKEZI.bat"
             if (Test-Path -LiteralPath $merkez) { Start-RelBat "Suruculer\0_SURUCU_MERKEZI.bat" }

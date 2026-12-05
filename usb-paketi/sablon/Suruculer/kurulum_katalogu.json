@@ -1,0 +1,930 @@
+{
+  "schema": "kurulum-katalogu/v1",
+  "surum": "7.0.0",
+  "tarih": "2026-12-05",
+  "kaynak": "winget-pkgs deposu (GitHub Contents API ile dogrulandi)",
+  "kural": "Yalnizca manifest yolu VAR olan kimlikler listelenir. Yoksa listeye girmez; uydurma kimlik yok. Kurulum: winget install --id <id> --silent",
+  "guncelleme": "python3 araclar/winget_dogrula.py",
+  "istatistik": {
+    "var": 89,
+    "yok": 6
+  },
+  "yoklar": [
+    {
+      "id": "Microsoft.OpenAL",
+      "neden": "manifest yok"
+    },
+    {
+      "id": "HWiNFO.HWiNFO",
+      "neden": "manifest yok"
+    },
+    {
+      "id": "REWSoftware.AIDA64Extreme",
+      "neden": "manifest yok"
+    },
+    {
+      "id": "GenDigital.Norton.SecureVPN",
+      "neden": "manifest yok"
+    },
+    {
+      "id": "Nvidia.GeForceExperience",
+      "neden": "manifest yok"
+    },
+    {
+      "id": "ButterProject.Butter",
+      "neden": "manifest yok"
+    }
+  ],
+  "programlar": [
+    {
+      "id": "Microsoft.DirectX",
+      "ad": "DirectX End-User Runtime",
+      "kategori": "RUNTIME",
+      "aciklama": "DX9/10/11 oyunlarinin istedigi d3dx9_*.dll ve XAudio",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/DirectX"
+    },
+    {
+      "id": "Microsoft.VCRedist.2015+.x64",
+      "ad": "Visual C++ 2015-2026 (x64)",
+      "kategori": "RUNTIME",
+      "aciklama": "Cogu programin ihtiyac duydugu VC++ runtime (64-bit)",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/VCRedist/2015+"
+    },
+    {
+      "id": "Microsoft.VCRedist.2015+.x86",
+      "ad": "Visual C++ 2015-2026 (x86)",
+      "kategori": "RUNTIME",
+      "aciklama": "32-bit programlar icin VC++ runtime",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/VCRedist/2015+"
+    },
+    {
+      "id": "Microsoft.VCRedist.2013.x64",
+      "ad": "Visual C++ 2013 (x64)",
+      "kategori": "RUNTIME",
+      "aciklama": "Eski oyun ve programlar icin",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/VCRedist/2013"
+    },
+    {
+      "id": "Microsoft.VCRedist.2013.x86",
+      "ad": "Visual C++ 2013 (x86)",
+      "kategori": "RUNTIME",
+      "aciklama": "Eski 32-bit programlar icin",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/VCRedist/2013"
+    },
+    {
+      "id": "Microsoft.VCRedist.2012.x64",
+      "ad": "Visual C++ 2012 (x64)",
+      "kategori": "RUNTIME",
+      "aciklama": "Eski uygulamalar",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/VCRedist/2012"
+    },
+    {
+      "id": "Microsoft.VCRedist.2010.x64",
+      "ad": "Visual C++ 2010 (x64)",
+      "kategori": "RUNTIME",
+      "aciklama": "Eski oyunlar (DX9 donemi)",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/VCRedist/2010"
+    },
+    {
+      "id": "Microsoft.VCRedist.2008.x86",
+      "ad": "Visual C++ 2008 (x86)",
+      "kategori": "RUNTIME",
+      "aciklama": "Cok eski uygulamalar",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/VCRedist/2008"
+    },
+    {
+      "id": "Microsoft.DotNet.DesktopRuntime.8",
+      "ad": ".NET 8 Desktop Runtime",
+      "kategori": "RUNTIME",
+      "aciklama": "Modern .NET uygulamalari icin",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/DotNet/DesktopRuntime"
+    },
+    {
+      "id": "Microsoft.DotNet.DesktopRuntime.9",
+      "ad": ".NET 9 Desktop Runtime",
+      "kategori": "RUNTIME",
+      "aciklama": "Yeni .NET uygulamalari icin",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/DotNet/DesktopRuntime"
+    },
+    {
+      "id": "Microsoft.DotNet.DesktopRuntime.6",
+      "ad": ".NET 6 Desktop Runtime",
+      "kategori": "RUNTIME",
+      "aciklama": "Eski .NET uygulamalari",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/DotNet/DesktopRuntime"
+    },
+    {
+      "id": "Microsoft.EdgeWebView2Runtime",
+      "ad": "WebView2 Runtime",
+      "kategori": "RUNTIME",
+      "aciklama": "Windows'a gomulu tarayici motoru (cogu uygulama ister)",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/EdgeWebView2Runtime"
+    },
+    {
+      "id": "Microsoft.XNARedist",
+      "ad": "XNA Framework",
+      "kategori": "RUNTIME",
+      "aciklama": "Cok eski XNA oyunlari",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/XNARedist"
+    },
+    {
+      "id": "Oracle.JavaRuntimeEnvironment",
+      "ad": "Java Runtime (JRE)",
+      "kategori": "RUNTIME",
+      "aciklama": "Java uygulamalari",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/o/Oracle/JavaRuntimeEnvironment"
+    },
+    {
+      "id": "7zip.7zip",
+      "ad": "7-Zip",
+      "kategori": "ARAC",
+      "aciklama": "Arsiv acma/paketleme (zip, rar, 7z)",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/7/7zip/7zip"
+    },
+    {
+      "id": "RARLab.WinRAR",
+      "ad": "WinRAR",
+      "kategori": "ARAC",
+      "aciklama": "RAR arsivleri (paylasimli, lisansli)",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/r/RARLab/WinRAR"
+    },
+    {
+      "id": "Notepad++.Notepad++",
+      "ad": "Notepad++",
+      "kategori": "ARAC",
+      "aciklama": "Gelismis metin/kod editoru",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/n/Notepad++/Notepad++"
+    },
+    {
+      "id": "Microsoft.PowerToys",
+      "ad": "PowerToys",
+      "kategori": "ARAC",
+      "aciklama": "Microsoft'un uretkenlik araclari (FancyZones, PowerRename...)",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/PowerToys"
+    },
+    {
+      "id": "ShareX.ShareX",
+      "ad": "ShareX",
+      "kategori": "ARAC",
+      "aciklama": "Ekran goruntusu, kayit, paylasim",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/s/ShareX/ShareX"
+    },
+    {
+      "id": "voidtools.Everything",
+      "ad": "Everything",
+      "kategori": "ARAC",
+      "aciklama": "Aninda dosya arama (NTFS indeksi)",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/v/voidtools/Everything"
+    },
+    {
+      "id": "BitSum.ProcessLasso",
+      "ad": "Process Lasso",
+      "kategori": "ARAC",
+      "aciklama": "Islem onceligi ve CPU yonetimi",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/b/BitSum/ProcessLasso"
+    },
+    {
+      "id": "CPUID.CPU-Z",
+      "ad": "CPU-Z",
+      "kategori": "ARAC",
+      "aciklama": "Islemci/anakart/RAM bilgisi",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/c/CPUID/CPU-Z"
+    },
+    {
+      "id": "TechPowerUp.GPU-Z",
+      "ad": "GPU-Z",
+      "kategori": "ARAC",
+      "aciklama": "Ekran karti bilgisi ve sensorler",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/t/TechPowerUp/GPU-Z"
+    },
+    {
+      "id": "CrystalDewWorld.CrystalDiskInfo",
+      "ad": "CrystalDiskInfo",
+      "kategori": "ARAC",
+      "aciklama": "Disk sagligi (SMART)",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/c/CrystalDewWorld/CrystalDiskInfo"
+    },
+    {
+      "id": "CrystalDewWorld.CrystalDiskMark",
+      "ad": "CrystalDiskMark",
+      "kategori": "ARAC",
+      "aciklama": "Disk hiz testi",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/c/CrystalDewWorld/CrystalDiskMark"
+    },
+    {
+      "id": "Microsoft.Sysinternals",
+      "ad": "Sysinternals Suite",
+      "kategori": "ARAC",
+      "aciklama": "Microsoft'un sistem araclari (Process Explorer...)",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/Sysinternals"
+    },
+    {
+      "id": "glzr-io.glazewm",
+      "ad": "GlazeWM",
+      "kategori": "ARAC",
+      "aciklama": "Klavye odakli pencere yonetimi (Windows icin tiling)",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/g/glzr-io/glazewm"
+    },
+    {
+      "id": "Microsoft.WindowsTerminal",
+      "ad": "Windows Terminal",
+      "kategori": "ARAC",
+      "aciklama": "Modern terminal (sekme, profil)",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/WindowsTerminal"
+    },
+    {
+      "id": "Git.Git",
+      "ad": "Git",
+      "kategori": "ARAC",
+      "aciklama": "Surum kontrolu (gelistiriciler)",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/g/Git/Git"
+    },
+    {
+      "id": "Microsoft.VisualStudioCode",
+      "ad": "VS Code",
+      "kategori": "ARAC",
+      "aciklama": "Kod editoru",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/VisualStudioCode"
+    },
+    {
+      "id": "Rufus.Rufus",
+      "ad": "Rufus",
+      "kategori": "ARAC",
+      "aciklama": "ISO -> USB yazma",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/r/Rufus/Rufus"
+    },
+    {
+      "id": "Ventoy.Ventoy",
+      "ad": "Ventoy",
+      "kategori": "ARAC",
+      "aciklama": "Coklu ISO USB",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/v/Ventoy/Ventoy"
+    },
+    {
+      "id": "Balena.Etcher",
+      "ad": "balenaEtcher",
+      "kategori": "ARAC",
+      "aciklama": "ISO/SD karta yazma (dogrulamali)",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/b/Balena/Etcher"
+    },
+    {
+      "id": "OBSProject.OBSStudio",
+      "ad": "OBS Studio",
+      "kategori": "ARAC",
+      "aciklama": "Ekran kaydi ve canli yayin",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/o/OBSProject/OBSStudio"
+    },
+    {
+      "id": "HandBrake.HandBrake",
+      "ad": "HandBrake",
+      "kategori": "ARAC",
+      "aciklama": "Video donusturme/sikistirma",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/h/HandBrake/HandBrake"
+    },
+    {
+      "id": "VideoLAN.VLC",
+      "ad": "VLC",
+      "kategori": "ARAC",
+      "aciklama": "Her formati acan oynatici",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/v/VideoLAN/VLC"
+    },
+    {
+      "id": "mpv.net",
+      "ad": "mpv.net",
+      "kategori": "ARAC",
+      "aciklama": "mpv tabanli hafif oynatici (Windows)",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/mpv/net"
+    },
+    {
+      "id": "Spotify.Spotify",
+      "ad": "Spotify",
+      "kategori": "ARAC",
+      "aciklama": "Muzik akisi",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/s/Spotify/Spotify"
+    },
+    {
+      "id": "Discord.Discord",
+      "ad": "Discord",
+      "kategori": "ARAC",
+      "aciklama": "Sesli sohbet/topluluk",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/d/Discord/Discord"
+    },
+    {
+      "id": "Zoom.Zoom",
+      "ad": "Zoom",
+      "kategori": "ARAC",
+      "aciklama": "Goruntulu toplanti",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/z/Zoom/Zoom"
+    },
+    {
+      "id": "Mozilla.Firefox",
+      "ad": "Firefox",
+      "kategori": "ARAC",
+      "aciklama": "Tarayici",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Mozilla/Firefox"
+    },
+    {
+      "id": "Google.Chrome",
+      "ad": "Google Chrome",
+      "kategori": "ARAC",
+      "aciklama": "Tarayici",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/g/Google/Chrome"
+    },
+    {
+      "id": "Brave.Brave",
+      "ad": "Brave",
+      "kategori": "ARAC",
+      "aciklama": "Reklam engelli tarayici",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/b/Brave/Brave"
+    },
+    {
+      "id": "Microsoft.PowerShell",
+      "ad": "PowerShell 7",
+      "kategori": "ARAC",
+      "aciklama": "Modern PowerShell (Windows 5.1'in yerine)",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/PowerShell"
+    },
+    {
+      "id": "JanDeDobbeleer.OhMyPosh",
+      "ad": "Oh My Posh",
+      "kategori": "ARAC",
+      "aciklama": "Terminal temasi",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/j/JanDeDobbeleer/OhMyPosh"
+    },
+    {
+      "id": "KeePassXCTeam.KeePassXC",
+      "ad": "KeePassXC",
+      "kategori": "GUVENLIK",
+      "aciklama": "Sifre kasasi (yerel, bulut yok)",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/k/KeePassXCTeam/KeePassXC"
+    },
+    {
+      "id": "Bitwarden.Bitwarden",
+      "ad": "Bitwarden",
+      "kategori": "GUVENLIK",
+      "aciklama": "Sifre yoneticisi (bulut senkron)",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/b/Bitwarden/Bitwarden"
+    },
+    {
+      "id": "Malwarebytes.Malwarebytes",
+      "ad": "Malwarebytes",
+      "kategori": "GUVENLIK",
+      "aciklama": "Kotu amacli yazilim tarayici",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Malwarebytes/Malwarebytes"
+    },
+    {
+      "id": "WireGuard.WireGuard",
+      "ad": "WireGuard",
+      "kategori": "GUVENLIK",
+      "aciklama": "Modern VPN protokolu",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/w/WireGuard/WireGuard"
+    },
+    {
+      "id": "Proton.ProtonVPN",
+      "ad": "Proton VPN",
+      "kategori": "GUVENLIK",
+      "aciklama": "Ucretsiz katmani olan VPN",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/p/Proton/ProtonVPN"
+    },
+    {
+      "id": "Tailscale.Tailscale",
+      "ad": "Tailscale",
+      "kategori": "GUVENLIK",
+      "aciklama": "Sifir kurulum ozel ag (WireGuard)",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/t/Tailscale/Tailscale"
+    },
+    {
+      "id": "Cisco.ClamAV",
+      "ad": "ClamAV",
+      "kategori": "GUVENLIK",
+      "aciklama": "Acik kaynak antivirus (tarama)",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/c/Cisco/ClamAV"
+    },
+    {
+      "id": "Yubico.YubikeyManager",
+      "ad": "YubiKey Manager",
+      "kategori": "GUVENLIK",
+      "aciklama": "Donanim anahtar yonetimi",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/y/Yubico/YubikeyManager"
+    },
+    {
+      "id": "Duplicati.Duplicati",
+      "ad": "Duplicati",
+      "kategori": "YEDEK",
+      "aciklama": "Sifreli yedek (bulut + yerel)",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/d/Duplicati/Duplicati"
+    },
+    {
+      "id": "restic.restic",
+      "ad": "restic",
+      "kategori": "YEDEK",
+      "aciklama": "Hizli sifreli yedek (CLI)",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/r/restic/restic"
+    },
+    {
+      "id": "Kopia.KopiaUI",
+      "ad": "Kopia",
+      "kategori": "YEDEK",
+      "aciklama": "Artimli sifreli yedek (GUI + CLI)",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/k/Kopia/KopiaUI"
+    },
+    {
+      "id": "Syncthing.Syncthing",
+      "ad": "Syncthing",
+      "kategori": "YEDEK",
+      "aciklama": "Cihazlar arasi surekli senkron",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/s/Syncthing/Syncthing"
+    },
+    {
+      "id": "qBittorrent.qBittorrent",
+      "ad": "qBittorrent",
+      "kategori": "YEDEK",
+      "aciklama": "Torrent istemcisi (reklamsiz)",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/q/qBittorrent/qBittorrent"
+    },
+    {
+      "id": "LocalSend.LocalSend",
+      "ad": "LocalSend",
+      "kategori": "AG",
+      "aciklama": "Ayni agda dosya gonderme (AirDrop benzeri)",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/l/LocalSend/LocalSend"
+    },
+    {
+      "id": "WinSCP.WinSCP",
+      "ad": "WinSCP",
+      "kategori": "AG",
+      "aciklama": "SFTP/FTP istemcisi",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/w/WinSCP/WinSCP"
+    },
+    {
+      "id": "PuTTY.PuTTY",
+      "ad": "PuTTY",
+      "kategori": "AG",
+      "aciklama": "SSH/telnet istemcisi",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/p/PuTTY/PuTTY"
+    },
+    {
+      "id": "Mobatek.MobaXterm",
+      "ad": "MobaXterm",
+      "kategori": "AG",
+      "aciklama": "SSH/X sunucu hepsi bir arada",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Mobatek/MobaXterm"
+    },
+    {
+      "id": "WiresharkFoundation.Wireshark",
+      "ad": "Wireshark",
+      "kategori": "AG",
+      "aciklama": "Ag trafigi analizi",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/w/WiresharkFoundation/Wireshark"
+    },
+    {
+      "id": "Insecure.Nmap",
+      "ad": "Nmap",
+      "kategori": "AG",
+      "aciklama": "Ag tarama ve port tespiti",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/i/Insecure/Nmap"
+    },
+    {
+      "id": "Valve.Steam",
+      "ad": "Steam",
+      "kategori": "OYUN",
+      "aciklama": "Oyun magazasi",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/v/Valve/Steam"
+    },
+    {
+      "id": "EpicGames.EpicGamesLauncher",
+      "ad": "Epic Games Launcher",
+      "kategori": "OYUN",
+      "aciklama": "Epic oyunlari",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/e/EpicGames/EpicGamesLauncher"
+    },
+    {
+      "id": "GOG.Galaxy",
+      "ad": "GOG Galaxy",
+      "kategori": "OYUN",
+      "aciklama": "GOG oyunlari",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/g/GOG/Galaxy"
+    },
+    {
+      "id": "Playnite.Playnite",
+      "ad": "Playnite",
+      "kategori": "OYUN",
+      "aciklama": "Tum oyun kutuphanelerini tek arayuzde toplar",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/p/Playnite/Playnite"
+    },
+    {
+      "id": "Guru3D.Afterburner",
+      "ad": "MSI Afterburner",
+      "kategori": "OYUN",
+      "aciklama": "GPU hiz asirtma ve FPS izleme",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/g/Guru3D/Afterburner"
+    },
+    {
+      "id": "Ubisoft.Connect",
+      "ad": "Ubisoft Connect",
+      "kategori": "OYUN",
+      "aciklama": "Ubisoft oyunlari",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/u/Ubisoft/Connect"
+    },
+    {
+      "id": "ElectronicArts.EADesktop",
+      "ad": "EA app",
+      "kategori": "OYUN",
+      "aciklama": "EA oyunlari",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/e/ElectronicArts/EADesktop"
+    },
+    {
+      "id": "CodecGuide.K-LiteCodecPack.Full",
+      "ad": "K-Lite Codec Pack",
+      "kategori": "MEDYA",
+      "aciklama": "Tum medya formatlari icin codec",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/c/CodecGuide/K-LiteCodecPack/Full"
+    },
+    {
+      "id": "Audacity.Audacity",
+      "ad": "Audacity",
+      "kategori": "MEDYA",
+      "aciklama": "Ses kaydi ve duzenleme",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/a/Audacity/Audacity"
+    },
+    {
+      "id": "Microsoft.Office",
+      "ad": "Microsoft Office",
+      "kategori": "OFIS",
+      "aciklama": "Ofis paketi (lisans gerekir)",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/Office"
+    },
+    {
+      "id": "TheDocumentFoundation.LibreOffice",
+      "ad": "LibreOffice",
+      "kategori": "OFIS",
+      "aciklama": "Ucretsiz ofis paketi",
+      "oncelik": "cekirdek",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/t/TheDocumentFoundation/LibreOffice"
+    },
+    {
+      "id": "Adobe.Acrobat.Reader.64-bit",
+      "ad": "Adobe Acrobat Reader",
+      "kategori": "OFIS",
+      "aciklama": "PDF okuyucu",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/a/Adobe/Acrobat/Reader"
+    },
+    {
+      "id": "SumatraPDF.SumatraPDF",
+      "ad": "SumatraPDF",
+      "kategori": "OFIS",
+      "aciklama": "Hafif PDF okuyucu",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/s/SumatraPDF/SumatraPDF"
+    },
+    {
+      "id": "Notion.Notion",
+      "ad": "Notion",
+      "kategori": "OFIS",
+      "aciklama": "Notlar ve wiki",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/n/Notion/Notion"
+    },
+    {
+      "id": "Obsidian.Obsidian",
+      "ad": "Obsidian",
+      "kategori": "OFIS",
+      "aciklama": "Yerel Markdown notlar",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/o/Obsidian/Obsidian"
+    },
+    {
+      "id": "Docker.DockerDesktop",
+      "ad": "Docker Desktop",
+      "kategori": "GELISTIRICI",
+      "aciklama": "Konteyner (WSL2 gerekir)",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/d/Docker/DockerDesktop"
+    },
+    {
+      "id": "Python.Python.3.12",
+      "ad": "Python 3.12",
+      "kategori": "GELISTIRICI",
+      "aciklama": "Python yorumlayici",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/p/Python/Python/3"
+    },
+    {
+      "id": "OpenJS.NodeJS.LTS",
+      "ad": "Node.js LTS",
+      "kategori": "GELISTIRICI",
+      "aciklama": "JavaScript calisma ortami",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/o/OpenJS/NodeJS/LTS"
+    },
+    {
+      "id": "Postman.Postman",
+      "ad": "Postman",
+      "kategori": "GELISTIRICI",
+      "aciklama": "API test araci",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/p/Postman/Postman"
+    },
+    {
+      "id": "DBeaver.DBeaver",
+      "ad": "DBeaver",
+      "kategori": "GELISTIRICI",
+      "aciklama": "Veritabani istemcisi",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/d/DBeaver/DBeaver"
+    },
+    {
+      "id": "Microsoft.VisualStudio.2022.Community",
+      "ad": "Visual Studio 2022",
+      "kategori": "GELISTIRICI",
+      "aciklama": "Tam IDE (buyuk kurulum)",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/VisualStudio/2022"
+    },
+    {
+      "id": "JetBrains.Toolbox",
+      "ad": "JetBrains Toolbox",
+      "kategori": "GELISTIRICI",
+      "aciklama": "JetBrains IDE yoneticisi",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/j/JetBrains/Toolbox"
+    },
+    {
+      "id": "WinMerge.WinMerge",
+      "ad": "WinMerge",
+      "kategori": "GELISTIRICI",
+      "aciklama": "Dosya karsilastirma",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/w/WinMerge/WinMerge"
+    },
+    {
+      "id": "Microsoft.WSL",
+      "ad": "WSL",
+      "kategori": "GELISTIRICI",
+      "aciklama": "Windows icinde Linux",
+      "oncelik": "yaygin",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/m/Microsoft/WSL"
+    },
+    {
+      "id": "GNU.Nano",
+      "ad": "nano",
+      "kategori": "LINUX",
+      "aciklama": "Linux metin editoru (apt/pacman)",
+      "oncelik": "uzman",
+      "platform": "windows",
+      "kaynak": "winget",
+      "dogrulama": "winget-pkgs/manifests/g/GNU/Nano"
+    }
+  ]
+}

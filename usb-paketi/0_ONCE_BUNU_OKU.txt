@@ -1,5 +1,5 @@
-﻿HAZIR COK YONLU KURULUM & KURTARMA USB PAKETI — v5.1 (Cift Tikla & Komutsuz Surum)
-Dogrulama tarihi: 04.12.2026
+HAZIR COK YONLU KURULUM & KURTARMA USB PAKETI — v7.0 (Kurulum Merkezi + Cift Tikla)
+Dogrulama tarihi: 05.12.2026
 ======================================================================
 
 ★ ANA FIKIR: HIC KOMUT YAZMAYACAKSIN!
@@ -52,6 +52,12 @@ ADIM 2 — BUNDAN SONRA TEK GIRECEGIN YER: USB KOKUNDEKI ANA MENU!
       [12] WinPE / Siyah Ekran Kurtarma Sihirbazi (PowerShell gerekmez: RevertPendingActions,
            ExplorerPatcher dxgi.dll yedekleme/geri alma, bcdboot UEFI onarimi, cevrimdisi SFC/CHKDSK)
       [13] Dosya SHA-256/MD5 dogrulama
+  [K]  KURULUM MERKEZI v7.0 — ★ ACILAN PENCERE, TIK AT, KUR ★ (en kolay yol)
+       USB kokunde 0_KURULUM_MERKEZI.bat  VEYA  ana menude [K]
+       89 dogrulanmis program + 254 surucu + 46 cevrimdisi dosya + 38 GitHub projesi
+       Internet varsa winget ile kurar; yoksa USB'deki dosyayi acar.
+       WINUTIL / UNIGETUI / WIN11DEBLOAT gibi hazir projeler de icinden acilir.
+       -> KURULUM_MERKEZI.md
   [C]  CEVRIMDISI INDIRICI — USB'yi GERCEK surucu dosyalariyla doldurur
        (Kuru kosu / Cekirdek ~1.2 GB / Hepsi ~3.7 GB)  -> CEVRIMDISI_LISTE.md
   [S]  SURUCU EKOSISTEMI v6.0 — 24 kategori / 254 resmi surucu kaydi
@@ -63,6 +69,9 @@ ADIM 2 — BUNDAN SONRA TEK GIRECEGIN YER: USB KOKUNDEKI ANA MENU!
 LINUX TARAFI — YINE KOMUT YOK, CIFT TIKLA!
 ======================================================================
   1) Linux'ta (canli oturumda veya kurduktan sonra) USB > Linux_Kurulum_Sonrasi ac.
+  0) TEK KOMUT (Linux icin de merkez):  bash kurulum-merkezi.sh
+     -> 18 GitHub projesini listeler, paket yoneticisinden kurar, yoksa
+        resmi GitHub asset'ini indirip sha256 ile dogrular.
   2) `00_BASLA_LINUX_ANA_MENU.sh` dosyasina CIFT TIKLA:
      - Mint (Nemo): "Terminalde Calistir / Calistir" de.
      - Ubuntu (Dosyalar): Metin editortu acarsa sag tikla -> "Program Olarak Calistir"
