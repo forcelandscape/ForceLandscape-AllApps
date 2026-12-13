@@ -20,14 +20,11 @@ say() { echo "[$(date '+%H:%M:%S')] izleyici: $*" >> "$FL_LOG" 2>/dev/null; }
 
 w_save_dark() {
     [ -f "$WATCH_DARK_BASE" ] && return 0
-    _di=$(settings get secure accessibility_display_inversion_enabled 2>/dev/null | tr -d '\r')
-    case "$_di" in 0|1) : ;; *) _di=0 ;; esac
     _dd=$(settings get secure reduce_bright_colors_activated 2>/dev/null | tr -d '\r')
     case "$_dd" in 0|1) : ;; *) _dd=0 ;; esac
     _dl=$(settings get secure reduce_bright_colors_level 2>/dev/null | tr -d '\r')
     case "$_dl" in ''|*[!0-9]*) _dl=50 ;; esac
     {
-        echo "BASE_INV=$_di"
         echo "BASE_DIM=$_dd"
         echo "BASE_DIM_LVL=$_dl"
     } > "$WATCH_DARK_BASE" 2>/dev/null
@@ -36,10 +33,9 @@ w_save_dark() {
 
 w_restore_dark() {
     [ -f "$WATCH_DARK_BASE" ] || return 0
-    BASE_INV=0; BASE_DIM=0; BASE_DIM_LVL=50
+    BASE_DIM=0; BASE_DIM_LVL=50
     . "$WATCH_DARK_BASE" 2>/dev/null
     rm -f "$WATCH_DARK_BASE" 2>/dev/null
-    settings put secure accessibility_display_inversion_enabled "${BASE_INV:-0}" >/dev/null 2>&1
     settings put secure reduce_bright_colors_level "${BASE_DIM_LVL:-50}" >/dev/null 2>&1
     settings put secure reduce_bright_colors_activated "${BASE_DIM:-0}" >/dev/null 2>&1
     setprop debug.hwui.force_dark false >/dev/null 2>&1
@@ -93,6 +89,7 @@ done
 # Onceki oturumdan yarim kalmis per-app yon veya karanlik kilidi varsa temizle
 w_restore_base
 w_restore_dark
+fl_dark_miui_sync >/dev/null 2>&1 || :
 
 echo $$ > "$FL_DIR/watch.pid" 2>/dev/null
 
@@ -203,37 +200,31 @@ while :; do
         fi
     fi
 
-    # ---- 1b) Uygulama bazli CANLI karanlik mod (siyah | karart | miui) ----
+    # ---- 1b) Uygulama bazli CANLI goz koruma / akilli karanlik (karart | miui) ----
     _want_dk="none"
     if [ ! -f "$FL_PAUSE" ] && [ -s "$FL_DARK_LIST" ]; then
         _dko=$(fl_dark_get "$_fg")
         case "$_dko" in
-            siyah|karart|miui) _want_dk="$_dko" ;;
+            karart|miui) _want_dk="$_dko" ;;
         esac
     fi
     if [ "$_want_dk" != "$_dk_mode" ] || { [ "$_want_dk" != "none" ] && [ "$_fg" != "$_dk_pkg" ]; }; then
         if [ "$_want_dk" = "none" ]; then
             w_restore_dark
-            say "$_dk_pkg cikildi -> karanlik mod geri yuklendi"
+            say "$_dk_pkg cikildi -> goz koruma/karanlik geri yuklendi"
             _dk_mode="none"
             _dk_pkg=""
         else
             w_save_dark
             case "$_want_dk" in
-                siyah)
-                    settings put secure reduce_bright_colors_activated 0 >/dev/null 2>&1
-                    settings put secure accessibility_display_inversion_enabled 1 >/dev/null 2>&1
-                    say "$_fg -> ZORLA SIYAH (GPU ters cevirme acildi)" ;;
                 karart)
-                    settings put secure accessibility_display_inversion_enabled 0 >/dev/null 2>&1
                     settings put secure reduce_bright_colors_level 75 >/dev/null 2>&1
                     settings put secure reduce_bright_colors_activated 1 >/dev/null 2>&1
-                    say "$_fg -> GOZ KARARTMA (%75 Extra Dim acildi)" ;;
+                    say "$_fg -> GOZ KARARTMA (%75 Extra Dim acildi, renkler normal)" ;;
                 miui)
-                    settings put secure accessibility_display_inversion_enabled 0 >/dev/null 2>&1
                     settings put secure reduce_bright_colors_activated 0 >/dev/null 2>&1
                     setprop debug.hwui.force_dark true >/dev/null 2>&1
-                    say "$_fg -> MIUI/HWUI zorla karanlik acildi" ;;
+                    say "$_fg -> MIUI akilli karanlik acildi" ;;
             esac
             _dk_mode="$_want_dk"
             _dk_pkg="$_fg"

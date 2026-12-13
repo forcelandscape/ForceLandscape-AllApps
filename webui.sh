@@ -340,7 +340,7 @@ yon-list)   # secili yonler (pkg<TAB>dikey|ortada|yatay|serbest)
     ;;
 
 # ------------------------------------------------------------
-dark)  # dark <paket> siyah|karart|miui|kapali|durum
+dark)  # dark <paket> karart|miui|kapali|durum
     _dp=$2; _dv=$3
     [ -n "$_dp" ] || { echo "HATA|paket yok"; exit 1; }
     case "$_dv" in
@@ -348,11 +348,12 @@ dark)  # dark <paket> siyah|karart|miui|kapali|durum
             echo "paket|$_dp"
             echo "secim|$(fl_dark_get "$_dp")"
             ;;
-        siyah|karart|miui)
+        karart|miui)
             fl_pkg_installed "$_dp" >/dev/null 2>&1
             if [ "$?" = "1" ]; then echo "HATA|paket-kurulu-degil: $_dp"; exit 1; fi
             fl_dark_set "$_dp" "$_dv"
             fl_dark_miui_flag "$_dp" true
+            fl_dark_miui_sync >/dev/null 2>&1 || :
             if [ "$(fl_watch_on)" != "acik" ]; then
                 cfg_set WATCH_FULLSCREEN true
                 rm -f "$FL_DIR/watch.pid" 2>/dev/null
@@ -370,14 +371,14 @@ dark)  # dark <paket> siyah|karart|miui|kapali|durum
         kapali|off|0)
             fl_dark_del "$_dp"
             fl_dark_miui_flag "$_dp" false
-            settings put secure accessibility_display_inversion_enabled 0 >/dev/null 2>&1
+            fl_dark_miui_sync >/dev/null 2>&1 || :
             settings put secure reduce_bright_colors_activated 0 >/dev/null 2>&1
             setprop debug.hwui.force_dark false >/dev/null 2>&1
             rm -f "$FL_DIR/watch_dark.state" 2>/dev/null
             fl_log "webui: dark $_dp -> kapali"
             echo "OK|$_dp|dark=kapali"
             ;;
-        *) echo "HATA|gecersiz deger: $_dv (siyah|karart|miui|kapali|durum)"; exit 1 ;;
+        *) echo "HATA|gecersiz deger: $_dv (karart|miui|kapali|durum)"; exit 1 ;;
     esac
     ;;
 
@@ -492,8 +493,8 @@ revert-all)   # her seyi geri al + dogrula (tek dugme)
     : > "$FL_ORIENT_LIST" 2>/dev/null
     : > "$FL_ORIENT_BAK" 2>/dev/null
     : > "$FL_DARK_LIST" 2>/dev/null
+    fl_dark_miui_sync >/dev/null 2>&1 || :
     rm -f "$FL_DIR/watch_base.state" "$FL_DIR/watch_dark.state" 2>/dev/null
-    settings put secure accessibility_display_inversion_enabled 0 >/dev/null 2>&1
     settings put secure reduce_bright_colors_activated 0 >/dev/null 2>&1
     setprop debug.hwui.force_dark false >/dev/null 2>&1
     : > "$FL_WANT" 2>/dev/null

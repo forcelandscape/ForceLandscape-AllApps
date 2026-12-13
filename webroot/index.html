@@ -551,7 +551,7 @@ let MG = {};          // pkg -> {label, versionName, versionCode, isSystem}
 let UI_VER = "v2.24.0";       // bu sayfanın sürümü (arka uçla karşılaştırılır)
 /* v2.23: uygulama bazli yon kilidi (dikey / yatay / serbest) */
 let YON = {};          // pkg -> "dikey" | "ortada" | "yatay"
-let DARK = {};         // pkg -> "siyah" | "karart" | "miui"  (uygulama bazli karanlik mod)
+let DARK = {};         // pkg -> "karart" | "miui"  (uygulama bazli goz koruma / akilli karanlik)
 let YON_OK = false;    // arka uc hala eski surum mu? (ozellik kapaliysa uyari) 
 let LAST_OP = "";          // son işlemin DOĞRULANMIŞ sonucu
 /* v2.23: yedek metni render() sonrası kaybolmasın (textarea yeniden çiziliyor) */
@@ -1144,7 +1144,7 @@ function appRow(a){
   const badges = [];
   badges.push(a.dec === "force" ? `<span class="b force">yatay zorlanır</span>` : `<span class="b skip">dokunulmaz</span>`);
   if(YON[a.pkg]) badges.push(`<span class="b ok">özel yön: ${esc(YON[a.pkg])}</span>`);
-  if(DARK[a.pkg]) badges.push(`<span class="b ok">${DARK[a.pkg]==="siyah"?"🌑 zorla siyah":DARK[a.pkg]==="karart"?"🌘 göz karart":"🌙 MIUI karanlık"}</span>`);
+  if(DARK[a.pkg]) badges.push(`<span class="b ok">${DARK[a.pkg]==="karart"?"🌘 göz karart":"🌙 MIUI karanlık"}</span>`);
   if(a.applied) badges.push(`<span class="b ok">uygulandı</span>`);
   if(a.am){
     const ok = (a.amst === "ok" || a.amst === "");
@@ -1781,9 +1781,8 @@ async function setDark(pkg, val){
   const nm = appName(pkg);
   const eski = DARK[pkg] || "kapali";
   darkPaint(pkg, val);
-  busyStart((val === "siyah" ? "zorla siyah açılıyor: "
-           : val === "karart" ? "göz karartma açılıyor: "
-           : val === "miui" ? "MIUI karanlık açılıyor: "
+  busyStart((val === "karart" ? "göz karartma açılıyor: "
+           : val === "miui" ? "MIUI akıllı karanlık açılıyor: "
            : "karanlık mod kapatılıyor: ") + nm);
   let hata = "";
   try{
@@ -1792,9 +1791,8 @@ async function setDark(pkg, val){
     if(bad) hata = bad.replace(/^HATA\|?/, "").replace(/\|/g, " · ");
     else {
       LAST_OP = "karanlık: " + pkg + " -> " + val + " · " + new Date().toLocaleTimeString("tr-TR");
-      toast(nm + " → " + (val === "siyah" ? "🌑 zorla siyah ✓ (uygulama açılınca aktif olur)"
-        : val === "karart" ? "🌘 göz karartma %75 ✓ (renkler bozulmaz)"
-        : val === "miui" ? "🌙 MIUI zorla karanlık ✓"
+      toast(nm + " → " + (val === "karart" ? "🌘 göz karartma %75 ✓ (renkler bozulmaz)"
+        : val === "miui" ? "🌙 MIUI akıllı karanlık ✓ (uygulama yeniden başlatılınca uygulanır)"
         : "karanlık mod kapalı ✓"));
     }
   }catch(e){ hata = (e && e.message) || String(e); }
@@ -1951,16 +1949,14 @@ async function openAppSheet(pkg){
       <span class="hint" style="flex-basis:100%"><b>özel yön</b> uygulamanın yönünü/sütununu seçer (<code>serbest</code> = özel kilit yok); <b>ekrana yay</b> ise oyun/uygulamanın en-boy oranı kısıtını kaldırıp siyah kenar boşluklarını yok eder.</span>
     </div>
     <div class="row" style="margin-top:8px">
-      <span class="hint" style="align-self:center">karanlık mod:</span>
-      <button class="sm act ${DARK[pkg]==="siyah"?"on":""}" data-dark="${esc(pkg)}" data-darkval="siyah"
-        title="Uygulama açılınca ekranı GPU ile tam siyaha çevirir (Trendyol/Sahibinden/TurkNet dahil %100 tüm beyaz uygulamalarda çalışır; çıkınca otomatik kapanır)">🌑 zorla siyah</button>
-      <button class="sm act ${DARK[pkg]==="karart"?"on":""}" data-dark="${esc(pkg)}" data-darkval="karart"
-        title="Fotoğrafların rengini bozmadan beyaz parlamayı %75 kısar (Extra Dim; çıkınca otomatik kapanır)">🌘 göz karart</button>
+      <span class="hint" style="align-self:center">karanlık / göz koruma:</span>
       <button class="sm act ${DARK[pkg]==="miui"?"on":""}" data-dark="${esc(pkg)}" data-darkval="miui"
-        title="MIUI + Android HWUI karanlık modunu zorlar (uygulamanın izin verdiği ekranlarda)">🌙 MIUI zorla</button>
+        title="MIUI 14 WhiteAppDarkMode (fotoğraf renklerini bozmadan akıllı karanlık; destekleyen uygulamalarda çalışır)">🌙 MIUI akıllı karanlık</button>
+      <button class="sm act ${DARK[pkg]==="karart"?"on":""}" data-dark="${esc(pkg)}" data-darkval="karart"
+        title="Fotoğrafların rengini hiç bozmadan beyaz parlamayı %75 kısar (Extra Dim; çıkınca otomatik kapanır)">🌘 göz karart (%75)</button>
       <button class="sm act ${(!DARK[pkg]||DARK[pkg]==="kapali")?"on":""}" data-dark="${esc(pkg)}" data-darkval="kapali"
-        title="Bu uygulama için özel karanlık mod kapalı">○ kapalı</button>
-      <span class="hint" style="flex-basis:100%"><b>zorla siyah</b> beyaz arka planlı tüm uygulamaları (Trendyol, Sahibinden, TurkNet) açıldığı anda tam siyah yapar, çıkınca otomatik kapanır. Fotoğraf renkleri bozulmasın istersen <b>göz karart (%75)</b> seç.</span>
+        title="Bu uygulama için özel karanlık / göz koruma kapalı">○ kapalı</button>
+      <span class="hint" style="flex-basis:100%">Renk ters çevirme YOKTUR — fotoğraflar doğal kalır. <b>MIUI akıllı karanlık</b> uygulamanın kendi izin verdiği ekranları karartır; <b>göz karart (%75)</b> ise beyaz parlamayı renkleri bozmadan kısar (çıkınca otomatik kapanır).</span>
     </div>
     <div class="sep"></div>
     <div class="row">

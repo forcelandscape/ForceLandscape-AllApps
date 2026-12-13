@@ -2149,6 +2149,51 @@ fl_dark_miui_flag() {   # $1 paket  $2 true|false
     fi
 }
 
+# v2.24.0: MIUI 14 WhiteAppDarkMode (/system_ext/etc/forcedarkconfig/<pkg>.json)
+# Fotoğrafların rengini bozmadan MIUI'nin akilli karanlik motorunu paket bazinda
+# (forceDark:true, mainRule:0) etkinlestirir; hem canli (system_server mount ns)
+# hem acilis sonrasi kalici olacak sekilde esitler.
+fl_dark_miui_sync() {
+    FL_CTX=fl_dark_miui_sync; FL_LINE=${LINENO:-0}
+    [ -d /system_ext/etc/forcedarkconfig ] || return 0
+    _fdd="$FL_DIR/forcedarkconfig"
+    _has=0
+    if [ -s "$FL_DARK_LIST" ]; then
+        grep -q '	miui$' "$FL_DARK_LIST" 2>/dev/null && _has=1
+    fi
+    _ss=$(pidof system_server 2>/dev/null | head -n 1)
+    if [ "$_has" = "0" ]; then
+        [ -n "$_ss" ] && nsenter -t "$_ss" -m -- umount /system_ext/etc/forcedarkconfig >/dev/null 2>&1 || :
+        rm -rf "$_fdd" 2>/dev/null
+        return 0
+    fi
+    if [ ! -d "$_fdd" ]; then
+        mkdir -p "$_fdd" 2>/dev/null
+        cp -a /system_ext/etc/forcedarkconfig/. "$_fdd/" 2>/dev/null
+    fi
+    # Eski eklediklerimizden listeden cikanlari sil (ROM'da yoksa)
+    for _jf in "$_fdd"/*.json; do
+        [ -f "$_jf" ] || continue
+        _bn=${_jf##*/}
+        _pk=${_bn%.json}
+        if [ ! -f "/system_ext/etc/forcedarkconfig/$_bn" ]; then
+            grep -q "^${_pk}	miui$" "$FL_DARK_LIST" 2>/dev/null || rm -f "$_jf" 2>/dev/null
+        fi
+    done
+    while IFS=$FL_TAB read -r _pk _md; do
+        [ "$_md" = "miui" ] || continue
+        [ -n "$_pk" ] || continue
+        printf '{\n  "packageName": "%s",\n  "forceDark": true,\n  "mainRule": 0,\n  "secondaryRule": 0\n}\n' "$_pk" > "$_fdd/${_pk}.json" 2>/dev/null
+        chmod 0644 "$_fdd/${_pk}.json" 2>/dev/null
+        chcon u:object_r:system_file:s0 "$_fdd/${_pk}.json" >/dev/null 2>&1 || :
+    done < "$FL_DARK_LIST"
+    chcon u:object_r:system_file:s0 "$_fdd" >/dev/null 2>&1 || :
+    if [ -n "$_ss" ]; then
+        nsenter -t "$_ss" -m -- mountpoint -q /system_ext/etc/forcedarkconfig 2>/dev/null || \
+            nsenter -t "$_ss" -m -- mount --bind "$_fdd" /system_ext/etc/forcedarkconfig >/dev/null 2>&1 || :
+    fi
+}
+
 fl_mb_line_build() {   # $1 paket  $2 disable(true|false)  $3 allPortrait(true|false)
     FL_CTX=fl_mb_line_build; FL_LINE=${LINENO:-0}
     printf '  <package name="%s" disable="%s" allPortrait="%s" isScale="false" relaunch="false" />' \
