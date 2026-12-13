@@ -328,11 +328,55 @@ yon)  # yon <paket> dikey|yatay|serbest
     ;;
 
 # ------------------------------------------------------------
-yon-list)   # secili yonler (pkg<TAB>dikey|yatay|serbest)
-    # v2.23: dosya var ama bos olabilir (tum kayitlar "serbest" yapilinca).
-    # Eskiden bos cikti donuyordu; arayuz "kayit yok" ile bos listeyi ayirt
-    # edemiyordu.
+yon-list)   # secili yonler (pkg<TAB>dikey|ortada|yatay|serbest)
     if [ -s "$FL_ORIENT_LIST" ]; then cat "$FL_ORIENT_LIST"; else echo "# kayit yok"; fi
+    ;;
+
+# ------------------------------------------------------------
+dark)  # dark <paket> siyah|karart|miui|kapali|durum
+    _dp=$2; _dv=$3
+    [ -n "$_dp" ] || { echo "HATA|paket yok"; exit 1; }
+    case "$_dv" in
+        durum|"")
+            echo "paket|$_dp"
+            echo "secim|$(fl_dark_get "$_dp")"
+            ;;
+        siyah|karart|miui)
+            fl_pkg_installed "$_dp" >/dev/null 2>&1
+            if [ "$?" = "1" ]; then echo "HATA|paket-kurulu-degil: $_dp"; exit 1; fi
+            fl_dark_set "$_dp" "$_dv"
+            fl_dark_miui_flag "$_dp" true
+            if [ "$(fl_watch_on)" != "acik" ]; then
+                cfg_set WATCH_FULLSCREEN true
+                rm -f "$FL_DIR/watch.pid" 2>/dev/null
+                [ -x "$MODDIR/watch.sh" ] || chmod 0755 "$MODDIR/watch.sh" 2>/dev/null
+                if command -v setsid >/dev/null 2>&1; then
+                    setsid sh "$MODDIR/watch.sh" >/dev/null 2>&1 < /dev/null &
+                else
+                    ( trap "" HUP; sh "$MODDIR/watch.sh" >/dev/null 2>&1 < /dev/null & )
+                fi
+            fi
+            [ "$_dv" = "miui" ] && am force-stop "$_dp" >/dev/null 2>&1
+            fl_log "webui: dark $_dp -> $_dv"
+            echo "OK|$_dp|dark=$_dv"
+            ;;
+        kapali|off|0)
+            fl_dark_del "$_dp"
+            fl_dark_miui_flag "$_dp" false
+            settings put secure accessibility_display_inversion_enabled 0 >/dev/null 2>&1
+            settings put secure reduce_bright_colors_activated 0 >/dev/null 2>&1
+            setprop debug.hwui.force_dark false >/dev/null 2>&1
+            rm -f "$FL_DIR/watch_dark.state" 2>/dev/null
+            fl_log "webui: dark $_dp -> kapali"
+            echo "OK|$_dp|dark=kapali"
+            ;;
+        *) echo "HATA|gecersiz deger: $_dv (siyah|karart|miui|kapali|durum)"; exit 1 ;;
+    esac
+    ;;
+
+# ------------------------------------------------------------
+dark-list)  # secili karanlik modlar (pkg<TAB>siyah|karart|miui)
+    if [ -s "$FL_DARK_LIST" ]; then cat "$FL_DARK_LIST"; else echo "# kayit yok"; fi
     ;;
 
 # ------------------------------------------------------------
@@ -440,7 +484,11 @@ revert-all)   # her seyi geri al + dogrula (tek dugme)
     fl_list_clear "$FL_MB_LIST" 2>/dev/null
     : > "$FL_ORIENT_LIST" 2>/dev/null
     : > "$FL_ORIENT_BAK" 2>/dev/null
-    rm -f "$FL_DIR/watch_base.state" 2>/dev/null
+    : > "$FL_DARK_LIST" 2>/dev/null
+    rm -f "$FL_DIR/watch_base.state" "$FL_DIR/watch_dark.state" 2>/dev/null
+    settings put secure accessibility_display_inversion_enabled 0 >/dev/null 2>&1
+    settings put secure reduce_bright_colors_activated 0 >/dev/null 2>&1
+    setprop debug.hwui.force_dark false >/dev/null 2>&1
     : > "$FL_WANT" 2>/dev/null
     _x=/data/misc/appcompat/compat_framework_overrides.xml
     # v2.14: overrides XML'i sifirdan YAZILMAZ; kurulumda yedeği alinmis

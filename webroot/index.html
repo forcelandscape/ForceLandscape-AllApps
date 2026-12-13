@@ -550,7 +550,8 @@ function appName(pkg){
 let MG = {};          // pkg -> {label, versionName, versionCode, isSystem}
 let UI_VER = "v2.24.0";       // bu sayfanın sürümü (arka uçla karşılaştırılır)
 /* v2.23: uygulama bazli yon kilidi (dikey / yatay / serbest) */
-let YON = {};          // pkg -> "dikey" | "yatay" | "serbest"
+let YON = {};          // pkg -> "dikey" | "ortada" | "yatay"
+let DARK = {};         // pkg -> "siyah" | "karart" | "miui"  (uygulama bazli karanlik mod)
 let YON_OK = false;    // arka uc hala eski surum mu? (ozellik kapaliysa uyari) 
 let LAST_OP = "";          // son işlemin DOĞRULANMIŞ sonucu
 /* v2.23: yedek metni render() sonrası kaybolmasın (textarea yeniden çiziliyor) */
@@ -785,6 +786,15 @@ async function loadApps(){
     YON_OK = !/^\s*HATA/m.test(String(ytxt||"")) ||
             !/gecersiz|bilinmeyen komut/i.test(String(ytxt||""));
   }catch(e){ YON_OK = false; }
+  try{
+    const dtxt = await out("dark-list");
+    DARK = {};
+    String(dtxt||"").split("\n").forEach(l=>{
+      if(!l || l[0] === "#") return;
+      const p = l.split("\t");
+      if(p[0] && p[1]) DARK[p[0]] = p[1];
+    });
+  }catch(e){}
 }
 
 async function loadCstat(){
@@ -1072,6 +1082,7 @@ function filteredApps(){
   else if(FILTER === "applied") a = a.filter(x => x.applied);
   else if(FILTER === "degil") a = a.filter(x => !x.applied);
   else if(FILTER === "am") a = a.filter(x => x.am);
+  else if(FILTER === "dark") a = a.filter(x => !!DARK[x.pkg]);
   const rank = x => x.dec === "force" ? 0 : 1;
   a.sort((x,y)=>{
     if(SORT === "boyut") return (y.size||0) - (x.size||0);
@@ -1096,6 +1107,7 @@ function appRow(a){
   const badges = [];
   badges.push(a.dec === "force" ? `<span class="b force">yatay zorlanır</span>` : `<span class="b skip">dokunulmaz</span>`);
   if(YON[a.pkg]) badges.push(`<span class="b ok">özel yön: ${esc(YON[a.pkg])}</span>`);
+  if(DARK[a.pkg]) badges.push(`<span class="b ok">${DARK[a.pkg]==="siyah"?"🌑 zorla siyah":DARK[a.pkg]==="karart"?"🌘 göz karart":"🌙 MIUI karanlık"}</span>`);
   if(a.applied) badges.push(`<span class="b ok">uygulandı</span>`);
   if(a.am){
     const ok = (a.amst === "ok" || a.amst === "");
@@ -1136,7 +1148,7 @@ function viewApps(){
       <div class="row"><button class="primary" data-act="appsRefresh">Yeniden oluştur</button>
       <button class="ghost" data-act="appsLazy">Şimdi oluştur</button></div>`;
   }
-  const chips = [["hepsi","Tümü"],["force","Zorlanan"],["am","Ekrana yayılan"],["skip","Dokunulmaz"],["applied","Uygulanmış"],["degil","Uygulanmamış"]];
+  const chips = [["hepsi","Tümü"],["force","Zorlanan"],["am","Ekrana yayılan"],["dark","Karanlık mod"],["skip","Dokunulmaz"],["applied","Uygulanmış"],["degil","Uygulanmamış"]];
   return `
   <div class="row" style="margin-bottom:8px">
     <input type="search" id="q" placeholder="Uygulama ara (ad veya paket)" value="${esc(Q)}" style="flex:1;min-width:180px">
@@ -1719,6 +1731,43 @@ async function setAppMode(pkg, on){
   await refreshOpenSheet(pkg, true);
 }
 
+function darkPaint(pkg, val){
+  const eff = val || "kapali";
+  document.querySelectorAll(`[data-dark="${(window.CSS && CSS.escape) ? CSS.escape(pkg) : pkg}"]`)
+    .forEach(b=>{
+      b.classList.toggle("on", b.dataset.darkval === eff);
+    });
+  if(val && val !== "kapali") DARK[pkg] = val; else delete DARK[pkg];
+}
+
+async function setDark(pkg, val){
+  const nm = appName(pkg);
+  const eski = DARK[pkg] || "kapali";
+  darkPaint(pkg, val);
+  busyStart((val === "siyah" ? "zorla siyah açılıyor: "
+           : val === "karart" ? "göz karartma açılıyor: "
+           : val === "miui" ? "MIUI karanlık açılıyor: "
+           : "karanlık mod kapatılıyor: ") + nm);
+  let hata = "";
+  try{
+    const r = await out("dark " + sq(pkg) + " " + val);
+    const bad = String(r||"").split("\n").find(l => /^HATA/.test(l));
+    if(bad) hata = bad.replace(/^HATA\|?/, "").replace(/\|/g, " · ");
+    else {
+      LAST_OP = "karanlık: " + pkg + " -> " + val + " · " + new Date().toLocaleTimeString("tr-TR");
+      toast(nm + " → " + (val === "siyah" ? "🌑 zorla siyah ✓ (uygulama açılınca aktif olur)"
+        : val === "karart" ? "🌘 göz karartma %75 ✓ (renkler bozulmaz)"
+        : val === "miui" ? "🌙 MIUI zorla karanlık ✓"
+        : "karanlık mod kapalı ✓"));
+    }
+  }catch(e){ hata = (e && e.message) || String(e); }
+  if(hata){ darkPaint(pkg, eski); toast("olmadı: " + hata); }
+  busyEnd();
+  try{ await loadApps(); await loadStatus(); }catch(e){}
+  await render();
+  await refreshOpenSheet(pkg, false);
+}
+
 let OPEN_SHEET_PKG = "";
 async function refreshOpenSheet(pkg, reloadReal){
   if(!OPEN_SHEET_PKG || OPEN_SHEET_PKG !== pkg) return;
@@ -1734,6 +1783,7 @@ async function refreshOpenSheet(pkg, reloadReal){
     if(ba){ ba.classList.toggle("on", !!a.am); ba.dataset.am = a.am ? "1" : "0"; }
   }
   yonPaint(pkg, YON[pkg] || "serbest");
+  darkPaint(pkg, DARK[pkg] || "kapali");
   if(reloadReal){
     const el = $("sheetReal");
     if(el){
@@ -1862,6 +1912,18 @@ async function openAppSheet(pkg){
         data-appmode="${esc(pkg)}" data-am="${(APPS.find(x=>x.pkg===pkg)||{}).am?"1":"0"}"
         title="Ekrana yay: 16:9 / sadece dikey oran kısıtını kaldırır, siyah bantları yok eder"><span class="ic">⤢</span><span class="cap">ekrana yay (siyah bantları kaldır)</span></button>
       <span class="hint" style="flex-basis:100%"><b>özel yön</b> uygulamanın yönünü/sütununu seçer (<code>serbest</code> = özel kilit yok); <b>ekrana yay</b> ise oyun/uygulamanın en-boy oranı kısıtını kaldırıp siyah kenar boşluklarını yok eder.</span>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="hint" style="align-self:center">karanlık mod:</span>
+      <button class="sm act ${DARK[pkg]==="siyah"?"on":""}" data-dark="${esc(pkg)}" data-darkval="siyah"
+        title="Uygulama açılınca ekranı GPU ile tam siyaha çevirir (Trendyol/Sahibinden/TurkNet dahil %100 tüm beyaz uygulamalarda çalışır; çıkınca otomatik kapanır)">🌑 zorla siyah</button>
+      <button class="sm act ${DARK[pkg]==="karart"?"on":""}" data-dark="${esc(pkg)}" data-darkval="karart"
+        title="Fotoğrafların rengini bozmadan beyaz parlamayı %75 kısar (Extra Dim; çıkınca otomatik kapanır)">🌘 göz karart</button>
+      <button class="sm act ${DARK[pkg]==="miui"?"on":""}" data-dark="${esc(pkg)}" data-darkval="miui"
+        title="MIUI + Android HWUI karanlık modunu zorlar (uygulamanın izin verdiği ekranlarda)">🌙 MIUI zorla</button>
+      <button class="sm act ${(!DARK[pkg]||DARK[pkg]==="kapali")?"on":""}" data-dark="${esc(pkg)}" data-darkval="kapali"
+        title="Bu uygulama için özel karanlık mod kapalı">○ kapalı</button>
+      <span class="hint" style="flex-basis:100%"><b>zorla siyah</b> beyaz arka planlı tüm uygulamaları (Trendyol, Sahibinden, TurkNet) açıldığı anda tam siyah yapar, çıkınca otomatik kapanır. Fotoğraf renkleri bozulmasın istersen <b>göz karart (%75)</b> seç.</span>
     </div>
     <div class="sep"></div>
     <div class="row">
@@ -2393,7 +2455,7 @@ Object.keys(ACT).forEach(k => {
    OLAYLAR
    ============================================================ */
 document.addEventListener("click", async ev=>{
-  const t = ev.target.closest("[data-tab],[data-act],[data-filter],[data-sort],[data-logsrc],[data-logn],[data-mode],[data-rotate],[data-force],[data-never],[data-auto],[data-appmode],[data-detail],[data-open],[data-stop],[data-restart],[data-copy],[data-close],[data-live],[data-fullscreen],[data-mailbox],[data-kesin],[data-ctl],[data-hepsi],[data-hepsikapat],[data-proof],[data-softreboot],[data-yon]");
+  const t = ev.target.closest("[data-tab],[data-act],[data-filter],[data-sort],[data-logsrc],[data-logn],[data-mode],[data-rotate],[data-force],[data-never],[data-auto],[data-appmode],[data-detail],[data-open],[data-stop],[data-restart],[data-copy],[data-close],[data-live],[data-fullscreen],[data-mailbox],[data-kesin],[data-ctl],[data-hepsi],[data-hepsikapat],[data-proof],[data-softreboot],[data-yon],[data-dark]");
   if(!t) return;
   const d = t.dataset;
 
@@ -2445,6 +2507,10 @@ document.addEventListener("click", async ev=>{
      hissi biter. Komut HATA derse durum ESKI HALINE geri alinir. */
   if(d.yon){
     await setYon(d.yon, d.yonval);
+    return;
+  }
+  if(d.dark){
+    await setDark(d.dark, d.darkval);
     return;
   }
   if(d.appmode){ await setAppMode(d.appmode, d.am !== "1"); return; }

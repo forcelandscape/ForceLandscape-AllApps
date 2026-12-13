@@ -2113,9 +2113,41 @@ fl_mb_unsave() { fl_list_del "$FL_MB_LIST" "$1"; }
 #    yon=yatay   -> fixed: disable=true, allPortrait=false; embedded: fullRule=yatay
 #    yon=serbest -> iki dosyadan da bizim satirlarimiz SILINIR
 # ============================================================
-FL_ORIENT_LIST="$FL_DIR/yon.txt"      # pkg<TAB>dikey|yatay|serbest  (kalici secim)
+FL_ORIENT_LIST="$FL_DIR/yon.txt"      # pkg<TAB>dikey|ortada|yatay|serbest  (kalici secim)
 FL_ORIENT_BAK="$FL_DIR/yon.bak"       # v2.23.4: ikinci kopya (kendini onarma)
+FL_DARK_LIST="$FL_DIR/dark.txt"       # v2.24.0: pkg<TAB>siyah|karart|miui (uygulama bazli karanlik mod)
 FL_RULE_PORTRAIT="nra:cr:rcr:nr"      # yatay kural (mevcut sabit)
+
+fl_dark_get() {
+    FL_CTX=fl_dark_get; FL_LINE=${LINENO:-0}
+    [ -f "$FL_DARK_LIST" ] || { echo ""; return; }
+    awk -F'\t' -v p="$1" '$1==p { print $2; exit }' "$FL_DARK_LIST" 2>/dev/null
+}
+fl_dark_set() {   # $1 paket  $2 siyah|karart|miui
+    FL_CTX=fl_dark_set; FL_LINE=${LINENO:-0}
+    [ -f "$FL_DARK_LIST" ] || : > "$FL_DARK_LIST" 2>/dev/null
+    awk -F'\t' -v p="$1" '$1 != p' "$FL_DARK_LIST" 2>/dev/null > "$FL_DARK_LIST.t"
+    printf '%s\t%s\n' "$1" "$2" >> "$FL_DARK_LIST.t"
+    mv -f "$FL_DARK_LIST.t" "$FL_DARK_LIST" 2>/dev/null
+    chmod 0644 "$FL_DARK_LIST" 2>/dev/null
+}
+fl_dark_del() {   # $1 paket
+    FL_CTX=fl_dark_del; FL_LINE=${LINENO:-0}
+    [ -f "$FL_DARK_LIST" ] || return 0
+    awk -F'\t' -v p="$1" '$1 != p' "$FL_DARK_LIST" 2>/dev/null > "$FL_DARK_LIST.t"
+    mv -f "$FL_DARK_LIST.t" "$FL_DARK_LIST" 2>/dev/null
+    chmod 0644 "$FL_DARK_LIST" 2>/dev/null
+}
+fl_dark_miui_flag() {   # $1 paket  $2 true|false
+    FL_CTX=fl_dark_miui_flag; FL_LINE=${LINENO:-0}
+    _dp=$1; _dv=$2
+    [ -n "$_dp" ] || return 0
+    settings put system last_app_dark_mode_pkg "${_dp}:${_dv}" >/dev/null 2>&1
+    if [ "$_dv" = "true" ]; then
+        settings put system dark_mode_enable 1 >/dev/null 2>&1
+        cmd uimode night yes >/dev/null 2>&1
+    fi
+}
 
 fl_mb_line_build() {   # $1 paket  $2 disable(true|false)  $3 allPortrait(true|false)
     FL_CTX=fl_mb_line_build; FL_LINE=${LINENO:-0}

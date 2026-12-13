@@ -15,7 +15,35 @@ MODDIR=${0%/*}
 . "$MODDIR/landscape.sh"
 
 WATCH_BASE="$FL_DIR/watch_base.state"
+WATCH_DARK_BASE="$FL_DIR/watch_dark.state"
 say() { echo "[$(date '+%H:%M:%S')] izleyici: $*" >> "$FL_LOG" 2>/dev/null; }
+
+w_save_dark() {
+    [ -f "$WATCH_DARK_BASE" ] && return 0
+    _di=$(settings get secure accessibility_display_inversion_enabled 2>/dev/null | tr -d '\r')
+    case "$_di" in 0|1) : ;; *) _di=0 ;; esac
+    _dd=$(settings get secure reduce_bright_colors_activated 2>/dev/null | tr -d '\r')
+    case "$_dd" in 0|1) : ;; *) _dd=0 ;; esac
+    _dl=$(settings get secure reduce_bright_colors_level 2>/dev/null | tr -d '\r')
+    case "$_dl" in ''|*[!0-9]*) _dl=50 ;; esac
+    {
+        echo "BASE_INV=$_di"
+        echo "BASE_DIM=$_dd"
+        echo "BASE_DIM_LVL=$_dl"
+    } > "$WATCH_DARK_BASE" 2>/dev/null
+    chmod 0644 "$WATCH_DARK_BASE" 2>/dev/null
+}
+
+w_restore_dark() {
+    [ -f "$WATCH_DARK_BASE" ] || return 0
+    BASE_INV=0; BASE_DIM=0; BASE_DIM_LVL=50
+    . "$WATCH_DARK_BASE" 2>/dev/null
+    rm -f "$WATCH_DARK_BASE" 2>/dev/null
+    settings put secure accessibility_display_inversion_enabled "${BASE_INV:-0}" >/dev/null 2>&1
+    settings put secure reduce_bright_colors_level "${BASE_DIM_LVL:-50}" >/dev/null 2>&1
+    settings put secure reduce_bright_colors_activated "${BASE_DIM:-0}" >/dev/null 2>&1
+    setprop debug.hwui.force_dark false >/dev/null 2>&1
+}
 
 w_save_base() {
     [ -f "$WATCH_BASE" ] && return 0
@@ -54,16 +82,17 @@ w_restore_base() {
     settings put system accelerometer_rotation "${BASE_ACC:-1}" >/dev/null 2>&1
 }
 
-# landscape.sh TERM tuzagini ez: kapanirken onceki yonu geri yukle ve temiz cik
-trap 'w_restore_base; rm -f "$FL_DIR/watch.pid" 2>/dev/null; exit 0' TERM INT
+# landscape.sh TERM tuzagini ez: kapanirken onceki yonu ve karanlik ayarini geri yukle
+trap 'w_restore_base; w_restore_dark; rm -f "$FL_DIR/watch.pid" 2>/dev/null; exit 0' TERM INT
 
 fl_prepare
 # Eski / cift watch.sh orneklerini temizle (asla duplicate surec calismasin)
 for _pp in $(ps -ef 2>/dev/null | awk -v me="$$" -v par="$PPID" '/force_landscape_all\/watch\.sh/ && !/awk/ && !/webui\.sh/ && !/ -c / { if ($2 != me && $2 != par) print $2 }'); do
     kill -9 "$_pp" 2>/dev/null
 done
-# Onceki oturumdan yarim kalmis per-app yon kilidi varsa temizle
+# Onceki oturumdan yarim kalmis per-app yon veya karanlik kilidi varsa temizle
 w_restore_base
+w_restore_dark
 
 echo $$ > "$FL_DIR/watch.pid" 2>/dev/null
 
@@ -83,10 +112,12 @@ _n=0
 _ign_t=0
 _ov_mode="none"
 _ov_pkg=""
+_dk_mode="none"
+_dk_pkg=""
 
 while :; do
     # modul devre disi birakildiysa temizle ve cik
-    [ -f "$MODDIR/disable" ] && { w_restore_base; say "modul devre disi -> cikiliyor"; break; }
+    [ -f "$MODDIR/disable" ] && { w_restore_base; w_restore_dark; say "modul devre disi -> cikiliyor"; break; }
 
     # v2.24.0: MIUI belirli araliklarla ignoreOrientationRequest'i false'a ceker.
     # Yalnizca aktif bir dikey/birak gecersiz kilmasi YOKKEN (none) 30 sn'de bir koru.
@@ -172,6 +203,43 @@ while :; do
         fi
     fi
 
+    # ---- 1b) Uygulama bazli CANLI karanlik mod (siyah | karart | miui) ----
+    _want_dk="none"
+    if [ ! -f "$FL_PAUSE" ] && [ -s "$FL_DARK_LIST" ]; then
+        _dko=$(fl_dark_get "$_fg")
+        case "$_dko" in
+            siyah|karart|miui) _want_dk="$_dko" ;;
+        esac
+    fi
+    if [ "$_want_dk" != "$_dk_mode" ] || { [ "$_want_dk" != "none" ] && [ "$_fg" != "$_dk_pkg" ]; }; then
+        if [ "$_want_dk" = "none" ]; then
+            w_restore_dark
+            say "$_dk_pkg cikildi -> karanlik mod geri yuklendi"
+            _dk_mode="none"
+            _dk_pkg=""
+        else
+            w_save_dark
+            case "$_want_dk" in
+                siyah)
+                    settings put secure reduce_bright_colors_activated 0 >/dev/null 2>&1
+                    settings put secure accessibility_display_inversion_enabled 1 >/dev/null 2>&1
+                    say "$_fg -> ZORLA SIYAH (GPU ters cevirme acildi)" ;;
+                karart)
+                    settings put secure accessibility_display_inversion_enabled 0 >/dev/null 2>&1
+                    settings put secure reduce_bright_colors_level 75 >/dev/null 2>&1
+                    settings put secure reduce_bright_colors_activated 1 >/dev/null 2>&1
+                    say "$_fg -> GOZ KARARTMA (%75 Extra Dim acildi)" ;;
+                miui)
+                    settings put secure accessibility_display_inversion_enabled 0 >/dev/null 2>&1
+                    settings put secure reduce_bright_colors_activated 0 >/dev/null 2>&1
+                    setprop debug.hwui.force_dark true >/dev/null 2>&1
+                    say "$_fg -> MIUI/HWUI zorla karanlik acildi" ;;
+            esac
+            _dk_mode="$_want_dk"
+            _dk_pkg="$_fg"
+        fi
+    fi
+
     # ---- 2) Tam ekran (MIUI orta-pencere ezici) ----
     if [ "$_want_ov" != "dikey" ] && [ "$_want_ov" != "ortada" ] && [ "$_want_ov" != "never" ]; then
         _need=no
@@ -194,6 +262,7 @@ while :; do
     sleep 1
 done
 w_restore_base
+w_restore_dark
 rm -f "$FL_DIR/watch.pid" 2>/dev/null
 say "bitti (toplam $_n tam ekran)"
 exit 0
