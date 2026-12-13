@@ -858,10 +858,11 @@ const TABS = [
    durumu SISTEMDEN okunur, ac/kapa dogrulanir. */
 let KONTROL = [];        // [id, etiket, durum, acCmd, kapaCmd, kapsam]
 let ONDEKI = "-";
+let LAST_TAM_HTML = "";
 function kontrolParse(txt){
   const rows = [], on = {};
   String(txt||"").split("\n").forEach(l => {
-    if(l.indexOf("#ondeki|") === 0){ on.ondeki = l.slice(9); return; }
+    if(l.indexOf("#ondeki|") === 0){ on.ondeki = l.slice(8).trim(); return; }
     if(l.charAt(0) === "#" || !l.trim()) return;
     const a = l.split("|");
     if(a.length >= 6) rows.push(a);
@@ -880,7 +881,7 @@ function durumPill(id, d){
   }
   if(id === "yatay-kilit") ok = (d2 === "acik");
   else if(id === "izleyici") ok = (d2 === "acik");
-  else if(id === "orta-pencere") ok = (d2 === "kapali");
+  else if(id === "orta-pencere") ok = (d2 === "acik");
   else if(id === "modul") ok = (d2 === "etkin");
   else if(id === "resizable") ok = (d2 === "1");
   else if(id === "letterbox") ok = (d2 !== "off");
@@ -956,7 +957,7 @@ function viewKontrol(){
     const d = (dur||"").trim();
     const isOn = (id === "yatay-kilit") ? d === "acik"
       : (id === "izleyici") ? d === "acik"
-      : (id === "orta-pencere") ? d === "kapali"
+      : (id === "orta-pencere") ? d === "acik"
       : (id === "modul") ? d === "etkin"
       : (id === "resizable") ? d === "1"
       : (id === "letterbox") ? d !== "off"
@@ -966,8 +967,8 @@ function viewKontrol(){
     if(kapsam === "uygulama"){
       btns = `<button class="sm ghost" data-tab="uygulamalar">Uygulamalardan seç</button>`;
     }else{
-      btns = `<button class="sm ${isOn ? "" : "on"}" data-ctl="${esc(acCmd)}" data-ctlname="${esc(label)}">Aç</button>
-              <button class="sm ${isOn ? "on" : ""}" data-ctl="${esc(kapaCmd)}" data-ctlname="${esc(label)}">Kapat</button>`;
+      btns = `<button class="sm ${isOn ? "on" : ""}" data-ctl="${esc(acCmd)}" data-ctlname="${esc(label)}">Aç</button>
+              <button class="sm ${isOn ? "" : "on"}" data-ctl="${esc(kapaCmd)}" data-ctlname="${esc(label)}">Kapat</button>`;
     }
     return `<div class="card" style="padding:12px">
       <div class="row" style="align-items:center;gap:10px;flex-wrap:wrap">
@@ -990,7 +991,7 @@ function viewKontrol(){
     <button class="sm ghost" data-act="rulesReload">🔄 MIUI kurallarını yeniden yükle</button>
     <span class="hint">öndeki uygulama: <b class="mono">${esc(ONDEKI)}</b></span>
   </div>
-  <div id="tamHost"></div>
+  <div id="tamHost">${LAST_TAM_HTML}</div>
   <div class="grid" style="grid-template-columns:1fr">${rows}</div>
   <div class="hint" style="margin-top:12px">
     Kural: bir anahtar “Açık ✓” görünüyorsa sistemde etkin demektir. “Kapalı” ise gerçekten kapalıdır —
@@ -2077,6 +2078,7 @@ const ACT = {
 
   /* v2.11.2: Kontrol paneli */
   async kontrolReload(){
+    LAST_TAM_HTML = "";
     busyStart("anahtarlar okunuyor…");
     try{ await loadKontrol(); }catch(e){}
     busyEnd(); await render();
@@ -2098,8 +2100,7 @@ const ACT = {
     const hukum = sp[1], sebep = sp.slice(2).join(" ");
     const iyi = (kHa === 0 && hukum === "CALISIYOR");
     const renk = iyi ? "okbox" : "warnbox";
-    const host = $("tamHost");
-    if(host) host.innerHTML = `
+    LAST_TAM_HTML = `
       <div class="${renk}" style="margin-bottom:12px">
         <b>TAM KONTROL sonucu:</b> ${kontrol} anahtar · tanı ${kOk} OK / ${kUy} uyarı / ${kHa} hata ·
         öndeki uygulama hükmü <b>${esc(hukum)}</b>${sebep ? " — " + esc(sebep) : ""}
@@ -2415,27 +2416,25 @@ const ACT = {
 
   async pause(){
     if(!await askConfirm("Modül duraklatılsın mı?",
-        "Yön ve letterbox ayarları geri alınır, modül açılışta hiçbir şey yapmaz. Geri açmak için Ayarlar → Devam et.")) return;
+        "Yön ve letterbox ayarları anında geri alınır, izleyici durdurulur ve modül açılışta hiçbir şey yapmaz. Geri açmak için Ayarlar → Devam et.")) return;
     busyStart("duraklatılıyor…");
     try{ await out("pause"); }catch(e){}
+    KONTROL = [];
     try{ await loadStatus(); }catch(e){}
-    busyEnd(); await render(); toast("duraklatıldı — yeniden başlat");
+    busyEnd(); await render(); toast("modül duraklatıldı ✓");
   },
 
   async resume(){
     busyStart("devam ettiriliyor…");
     try{ await out("resume"); }catch(e){}
+    KONTROL = [];
     try{ await loadStatus(); }catch(e){}
-    busyEnd(); await render(); toast("etkin — yeniden başlat");
+    busyEnd(); await render(); toast("modül tekrar etkin ✓");
   },
 
   async restore(){
-    if(!await askConfirm("Her şey geri alınsın mı?",
-        "Letterbox düzeltmeleri ve yön ayarları tamamen kaldırılır. Tablet fabrika davranışına döner.")) return;
-    busyStart("geri alınıyor…");
-    try{ await out("restore"); }catch(e){}
-    busyEnd(); await loadStatus(); await loadApps(); CSTAT = [];
-    await render(); toast("her şey geri alındı");
+    KONTROL = [];
+    await ACT.revertAll();
   },
 
   async backup(){
@@ -2512,11 +2511,13 @@ document.addEventListener("click", async ev=>{
   if(d.logn){ LOGN = parseInt(d.logn,10) || 300; await render(); return; }
   if(d.mode){
     busyStart("mod değiştiriliyor…");
+    KONTROL = [];
     try{ await out("mode " + d.mode); await loadStatus(); await loadApps(); }catch(e){ toast(e.message||e); }
     busyEnd(); await render(); toast("mod: " + d.mode); return;
   }
   if(d.rotate){
     busyStart("yön uygulanıyor…");
+    KONTROL = [];
     let sonuc = "";
     try{
       const r = await out("rotate " + d.rotate);

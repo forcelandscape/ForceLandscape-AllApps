@@ -1153,18 +1153,25 @@ reboot)
     ;;
 
 # ------------------------------------------------------------
-pause)   # modulu gecici devre disi birak (acilista hicbir sey yapmaz)
-    # v2.11.2: MODDIR sabit yaziliyordu + izleyici durdurulmuyordu + sonuc
-    # dogrulanmiyordu. Artik: dogru dizin, izleyici kapatilir, DOGRULANIR.
+pause)   # modulu gecici devre disi birak (aninda etkili + acilista hicbir sey yapmaz)
     _pd="$(fl_moddir)/disable"
     touch "$_pd" 2>/dev/null
     _wp=$(cat "$FL_DIR/watch.pid" 2>/dev/null)
-    [ -n "$_wp" ] && kill "$_wp" 2>/dev/null
-    rm -f "$FL_DIR/watch.pid" 2>/dev/null
+    if [ -n "$_wp" ] && [ -r "/proc/$_wp/cmdline" ] && tr '\0' ' ' < "/proc/$_wp/cmdline" 2>/dev/null | grep -q "watch.sh"; then
+        kill "$_wp" 2>/dev/null
+        sleep 0.2 2>/dev/null || :
+        kill -9 "$_wp" 2>/dev/null
+    fi
+    for _pp in $(ps -ef 2>/dev/null | awk -v me="$$" -v par="$PPID" '/force_landscape_all\/watch\.sh/ && !/awk/ && !/webui\.sh/ && !/ -c / { if ($2 != me && $2 != par) print $2 }'); do
+        kill -9 "$_pp" 2>/dev/null
+    done
+    rm -f "$FL_DIR/watch.pid" "$FL_DIR/watch_base.state" "$FL_DIR/watch_dark.state" 2>/dev/null
+    settings put secure reduce_bright_colors_activated 0 >/dev/null 2>&1
+    setprop debug.hwui.force_dark false >/dev/null 2>&1
     fl_restore > /dev/null 2>&1
     if [ -f "$_pd" ]; then
-        echo "OK|modul|duraklatildi|$_pd|yeniden baslatin"
-        fl_log "webui: modul duraklatildi (disable dosyasi + izleyici durduruldu)"
+        echo "OK|modul|duraklatildi|$_pd"
+        fl_log "webui: modul duraklatildi (disable + izleyici durduruldu + ayarlar geri alindi)"
     else
         echo "HATA|disable dosyasi olusturulamadi: $_pd"; exit 1
     fi
@@ -1177,7 +1184,19 @@ resume)
     if [ -f "$_pd" ]; then
         echo "HATA|disable dosyasi silinemedi: $_pd"; exit 1
     fi
-    echo "OK|modul|etkin|$([ -f "$_pd" ] && echo hayir || echo evet)|yeniden baslatin"
+    [ -f "$FL_CFG" ] && . "$FL_CFG"
+    fl_apply_orientation "${ROTATION_MODE:-auto}" >/dev/null 2>&1 || :
+    if [ "${WATCH_FULLSCREEN:-true}" = "true" ] && [ "$(fl_watch_on)" != "acik" ]; then
+        rm -f "$FL_DIR/watch.pid" 2>/dev/null
+        [ -x "$MODDIR/watch.sh" ] || chmod 0755 "$MODDIR/watch.sh" 2>/dev/null
+        if command -v setsid >/dev/null 2>&1; then
+            setsid sh "$MODDIR/watch.sh" >/dev/null 2>&1 < /dev/null &
+        else
+            ( trap "" HUP; sh "$MODDIR/watch.sh" >/dev/null 2>&1 < /dev/null & )
+        fi
+    fi
+    fl_log "webui: modul devam ettirildi (yon + izleyici canli acildi)"
+    echo "OK|modul|etkin|evet"
     ;;
 
 # ------------------------------------------------------------
@@ -1217,14 +1236,14 @@ kontrol)  # TUM anahtarlar: durum + ac/kapa komutu (tek panel)
     _ym=$(sed -n 's/^ROTATION_MODE=//p' "$FL_CFG" 2>/dev/null | head -n 1)
     [ -n "$_ym" ] || _ym="${ROTATION_MODE:-auto}"
     case "$FL_MODE" in ""|unknown|"") : ;; *) _ym="$FL_MODE" ;; esac
-    echo "yon-modu|Yön modu|$_ym|rotate sensor|rotate off|cihaz"
+    echo "yon-modu|Yön modu|$_ym|rotate auto|rotate off|cihaz"
 
     _cm=$(sed -n 's/^COMPAT_MODE=//p' "$FL_CFG" 2>/dev/null | head -n 1)
     [ -n "$_cm" ] || _cm="$COMPAT_MODE"
     echo "letterbox|Letterbox (resize) katmanı|$_cm|mode smart|mode off|cihaz"
 
     echo "resizable|Etkinlikleri boyutlandırılabilir yap|$(settings get global force_resizable_activities 2>/dev/null)|resizable acik|resizable kapali|cihaz"
-    echo "orta-pencere|MIUI orta pencere (prop)|$(fl_miui_embed_state)|miui-embed off|miui-embed on|cihaz"
+    echo "orta-pencere|MIUI kural motoru (embedding)|$(fl_miui_embed_state)|miui-embed on|miui-embed off|cihaz"
     echo "izleyici|Tam ekran izleyicisi|$(fl_watch_on)|watch acik|watch kapali|cihaz"
 
     _amn=$(fl_appmode_count)
@@ -1362,12 +1381,16 @@ tani)   # yapilandirilmis tani: her satir KONTROL|OK|HATA|<aciklama>
            grep -m1 -E 'topResumedActivity|mResumedActivity' | \
            grep -oE '[a-zA-Z][a-zA-Z0-9_.]*/[a-zA-Z0-9_.$]+' | head -n 1 | cut -d/ -f1)
     if [ -n "$_fgp" ]; then
-        case "$(fl_mb_state "$_fgp")" in
-            kapali)   echo "KONTROL|OK|mailbox_ondeki|$_fgp -> kapali" ;;
-            aktif|varsayilan)
-                      echo "UYARI|mailbox_ondeki|$_fgp -> ACIK (uygulama ortada kalir; ekrana yay)" ;;
-            *)        echo "UYARI|mailbox_ondeki|$_fgp -> kural dosyasi yok" ;;
-        esac
+        if [ "$(fl_embed_check "$_fgp" 2>/dev/null)" = "tam" ]; then
+            echo "KONTROL|OK|mailbox_ondeki|$_fgp -> tam ekran"
+        else
+            case "$(fl_mb_state "$_fgp")" in
+                kapali)   echo "KONTROL|OK|mailbox_ondeki|$_fgp -> kapali" ;;
+                aktif|varsayilan)
+                          echo "UYARI|mailbox_ondeki|$_fgp -> ACIK (uygulama ortada kalir; ekrana yay)" ;;
+                *)        echo "UYARI|mailbox_ondeki|$_fgp -> kural dosyasi yok" ;;
+            esac
+        fi
     fi
     # v2.7.1: ekrana-yay katmani
     _amn=$(fl_appmode_count)
@@ -1403,6 +1426,7 @@ backup)   # secimleri JSON-ish duz metin olarak ver (disa aktar)
     # v2.23: uygulama bazli yon secimleri de yedege girer (yoksa geri
     # yuklemede "dikey sectigim uygulama yatay oldu" oluyordu)
     [ -f "$FL_ORIENT_LIST" ] && awk -F'\t' 'NF>=2{print "uygulamayon|" $1 "|" $2}' "$FL_ORIENT_LIST" 2>/dev/null
+    [ -f "$FL_DARK_LIST" ] && awk -F'\t' 'NF>=2{print "dark|" $1 "|" $2}' "$FL_DARK_LIST" 2>/dev/null
     ;;
 
 restore-backup)   # stdin'den yedek okur + hepsini UYGULAR
@@ -1433,10 +1457,19 @@ restore-backup)   # stdin'den yedek okur + hepsini UYGULAR
     [ -f "$FL_CFG" ] && . "$FL_CFG"
     for _rs_v in $_rs_n; do fl_revert_pkg "$_rs_v" never >/dev/null 2>&1; done
     for _rs_v in $_rs_f; do fl_force_apply "$_rs_v" >/dev/null 2>&1; done
+    for _rs_v in $_rs_a; do fl_appmode_apply "$_rs_v" >/dev/null 2>&1; done
     for _rs_v in $_rs_b; do
         fl_list_has "$FL_FORCE" "$_rs_v" || fl_mb_save "$_rs_v"
         fl_mb_write2 "$_rs_v" true >/dev/null 2>&1 && fl_mb_save "$_rs_v"
     done
+    # v2.24.0: karanlik / goz koruma secimlerini de geri yukle
+    _rs_dk=$(printf '%s\n' "$_rs_in" | awk -F'|' '$1=="dark"&&$2!=""&&$3!=""{print $2"\t"$3}')
+    : > "$FL_DARK_LIST" 2>/dev/null
+    if [ -n "$_rs_dk" ]; then
+        printf '%s\n' "$_rs_dk" > "$FL_DARK_LIST" 2>/dev/null
+        chmod 0644 "$FL_DARK_LIST" 2>/dev/null
+    fi
+    fl_dark_miui_sync >/dev/null 2>&1 || :
     # v2.23: uygulama bazli yon secimlerini geri yukle
     _rs_yz=$(printf '%s\n' "$_rs_in" | awk -F'|' '$1=="uygulamayon"&&$2!=""{print $2"\t"$3}')
     if [ -n "$_rs_yz" ]; then
