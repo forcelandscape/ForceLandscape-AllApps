@@ -334,11 +334,18 @@ watch)   # izleyici ac/kapa/durum
         kapali|off|0)
             cfg_set WATCH_FULLSCREEN false
             _wp=$(cat "$FL_DIR/watch.pid" 2>/dev/null)
-            # v2.14: PID dogrulanmadan kill edilmez (PID baska surece
-            # verilmis olabilir) ve oldugu DOGrulanmadan 'kapali' denmez.
+            # v2.24.0: hem watch.pid'deki sureci hem de olasi yetim/cift watch.sh
+            # sureclerini /proc uzerinden dogrulayarak temizle (duplicate birakma).
             if [ -n "$_wp" ] && [ -r "/proc/$_wp/cmdline" ] && tr '\0' ' ' < "/proc/$_wp/cmdline" 2>/dev/null | grep -q "watch.sh"; then
                 kill "$_wp" 2>/dev/null
             fi
+            for _pd in /proc/[0-9]*; do
+                _pp=${_pd#/proc/}
+                [ "$_pp" = "$$" ] && continue
+                if [ -r "$_pd/cmdline" ] && tr '\0' ' ' < "$_pd/cmdline" 2>/dev/null | grep -q "force_landscape_all/watch.sh"; then
+                    kill "$_pp" 2>/dev/null
+                fi
+            done
             rm -f "$FL_DIR/watch.pid" 2>/dev/null
             if [ "$(fl_watch_on)" = "acik" ]; then
                 echo "HATA|izleyici hala calisiyor"; exit 1

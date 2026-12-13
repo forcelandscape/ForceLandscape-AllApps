@@ -12,11 +12,14 @@ MODDIR=${0%/*}
 . "$MODDIR/landscape.sh"
 
 fl_prepare
-# Eski watch.sh orneklerini temizle (cift surec calismasin)
-if [ -f "$FL_DIR/watch.pid" ]; then
-    _oldpid=$(cat "$FL_DIR/watch.pid" 2>/dev/null)
-    case "$_oldpid" in ''|*[!0-9]*) ;; *) [ "$_oldpid" != "$$" ] && kill "$_oldpid" 2>/dev/null ;; esac
-fi
+# Eski / cift watch.sh orneklerini temizle (asla duplicate surec calismasin)
+for _pd in /proc/[0-9]*; do
+    _pp=${_pd#/proc/}
+    [ "$_pp" = "$$" ] && continue
+    if [ -r "$_pd/cmdline" ] && tr '\0' ' ' < "$_pd/cmdline" 2>/dev/null | grep -q "force_landscape_all/watch.sh"; then
+        kill "$_pp" 2>/dev/null
+    fi
+done
 echo $$ > "$FL_DIR/watch.pid" 2>/dev/null
 LOG="$FL_LOG"
 say() { echo "[$(date '+%H:%M:%S')] izleyici: $*" >> "$LOG" 2>/dev/null; }
