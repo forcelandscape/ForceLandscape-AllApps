@@ -558,27 +558,64 @@ let LAST_OP = "";          // son işlemin DOĞRULANMIŞ sonucu
 let LAST_BACKUP = "";
 let ICONS = false;    // ksu://icon destekleniyor mu (denenir)
 async function enrichFromManager(){
-  if(!hasKsu() || typeof ksu.getPackagesInfo !== "function") return;
+  /* 1) KernelSU/SukiSU yerlesik API (varsa) */
+  if(hasKsu() && typeof ksu.getPackagesInfo === "function"){
+    try{
+      const names = APPS.map(a=>a.pkg);
+      for(let i=0;i<names.length;i+=150){
+        const part = names.slice(i, i+150);
+        let arr = null;
+        try{ arr = JSON.parse(ksu.getPackagesInfo(JSON.stringify(part))); }
+        catch(e){ break; }
+        if(!Array.isArray(arr)) break;
+        arr.forEach(o=>{
+          if(!o || o.error || !o.packageName) return;
+          MG[o.packageName] = {
+            label: o.appLabel || "",
+            versionName: o.versionName || "",
+            versionCode: o.versionCode || "",
+            isSystem: !!o.isSystem
+          };
+        });
+      }
+      ICONS = (typeof ksu.listPackages === "function");
+    }catch(e){}
+  }
+  /* 2) v2.24.0: Android PackageManager'dan cikarilan GERCEK uygulama adlari
+        (icons/labels.json -> yedek: webui.sh labels). SukiSU getPackagesInfo
+        bos/eksik donse bile Gemini, Bionluk, MX Player, Brave, Trendyol Go
+        gibi gercek baslatici adlarini gosterir. */
+  let gotLabels = false;
   try{
-    const names = APPS.map(a=>a.pkg);
-    for(let i=0;i<names.length;i+=150){
-      const part = names.slice(i, i+150);
-      let arr = null;
-      try{ arr = JSON.parse(ksu.getPackagesInfo(JSON.stringify(part))); }
-      catch(e){ return; }
-      if(!Array.isArray(arr)) return;
-      arr.forEach(o=>{
-        if(!o || o.error || !o.packageName) return;
-        MG[o.packageName] = {
-          label: o.appLabel || "",
-          versionName: o.versionName || "",
-          versionCode: o.versionCode || "",
-          isSystem: !!o.isSystem
-        };
-      });
+    const resp = await fetch("icons/labels.json?t=" + Date.now());
+    if(resp && resp.ok){
+      const obj = await resp.json();
+      if(obj && typeof obj === "object"){
+        Object.keys(obj).forEach(p=>{
+          const lb = String(obj[p] || "").trim();
+          if(!lb) return;
+          if(!MG[p]) MG[p] = { label: lb, versionName: "", versionCode: "", isSystem: false };
+          else if(!MG[p].label || MG[p].label === p) MG[p].label = lb;
+        });
+        gotLabels = Object.keys(obj).length > 0;
+      }
     }
-    ICONS = (typeof ksu.listPackages === "function");
-  }catch(e){ /* yonetici desteklemiyor -> yedek yol */ }
+  }catch(e){}
+  if(!gotLabels){
+    try{
+      const txt = await out("labels");
+      String(txt || "").split("\n").forEach(l=>{
+        if(!l || l[0] === "#") return;
+        const tab = l.indexOf("\t");
+        if(tab <= 0) return;
+        const p = l.slice(0, tab).trim();
+        const lb = l.slice(tab + 1).trim();
+        if(!p || !lb) return;
+        if(!MG[p]) MG[p] = { label: lb, versionName: "", versionCode: "", isSystem: false };
+        else if(!MG[p].label || MG[p].label === p) MG[p].label = lb;
+      });
+    }catch(e){}
+  }
 }
 function appColor(pkg){
   let h = 0;

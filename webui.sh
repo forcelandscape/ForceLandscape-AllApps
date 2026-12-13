@@ -179,8 +179,15 @@ apps-refresh)   # listeyi simdi yeniden hesapla (secim/mod degisince)
     ;;
 
 # ------------------------------------------------------------
-icons)   # icons [force] : webroot/icons/<pkg>.png gercek logolari cikar
+icons)   # icons [force] : webroot/icons/<pkg>.png gercek logolari + labels.txt cikar
     fl_dump_icons "$2"
+    ;;
+
+# ------------------------------------------------------------
+labels)  # labels : gercek Android uygulama adlari (pkg<TAB>Ad)
+    _lf="$MODDIR/webroot/icons/labels.txt"
+    [ -s "$_lf" ] || fl_dump_icons >/dev/null 2>&1 || :
+    if [ -s "$_lf" ]; then cat "$_lf"; else echo "# kayit yok"; fi
     ;;
 
 # ------------------------------------------------------------
