@@ -29,7 +29,7 @@ fl_prepare
 _WC_CMD=$1
 _WC_ARGS=$*
 case "$_WC_CMD" in
-    status|status-full|ping|apps|verify|appinfo|sysinfo|appmode-list|errors|cstat|diag|log|logs|logstat|logsize|cat-report|progress|export|backup|proof|bundle) : ;;
+    status|status-full|ping|apps|icons|verify|appinfo|sysinfo|appmode-list|errors|cstat|diag|log|logs|logstat|logsize|cat-report|progress|export|backup|proof|bundle) : ;;
     *) fl_log "webui-cmd: $_WC_ARGS" ;;
 esac
 trap '_wc_rc=$?; if [ "$_wc_rc" != "0" ]; then case "$_WC_CMD:$_wc_rc" in kesin:2) : ;; *) fl_log "webui-cmd HATA rc=$_wc_rc: $_WC_ARGS" ;; esac; fi' EXIT
@@ -171,10 +171,16 @@ apps)   # ONBELLEKTEN okur (cihazda <0.1 s). Yoksa olusturur.
 # ------------------------------------------------------------
 apps-refresh)   # listeyi simdi yeniden hesapla (secim/mod degisince)
     if fl_apps_cache_build > /dev/null 2>&1; then
+        fl_dump_icons >/dev/null 2>&1 || :
         echo "OK|$(grep -vc '^#' "$FL_APPS")"
     else
         echo "HATA|liste olusmadi"
     fi
+    ;;
+
+# ------------------------------------------------------------
+icons)   # icons [force] : webroot/icons/<pkg>.png gercek logolari cikar
+    fl_dump_icons "$2"
     ;;
 
 # ------------------------------------------------------------
@@ -1354,7 +1360,7 @@ restore-backup)   # stdin'den yedek okur + hepsini UYGULAR
     # "basarili" sayiyor ve yazim hatali dugmeler sessizce bos donuyordu.
     echo "HATA|bilinmeyen-komut: $1"
     echo "Force Landscape $FL_MODVER webui.sh"
-    echo "komutlar: ping status status-full sysinfo apps apps-refresh appinfo"
+    echo "komutlar: ping status status-full sysinfo apps apps-refresh icons appinfo"
     echo "          set setmany mode rotate apply apply-chunk progress"
     echo "          yon yon-list appmode appmode-list verify revert revert-all"
     echo "          apply-one app-start app-stop app-restart stop repair"

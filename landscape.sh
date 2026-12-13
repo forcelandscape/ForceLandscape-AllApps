@@ -1176,6 +1176,22 @@ fl_apps_cache_build() {
     return 0
 }
 
+fl_dump_icons() {   # [$1 = force] -> gercek uygulama logolarini webroot/icons/<pkg>.png olarak cikar
+    FL_CTX=fl_dump_icons; FL_LINE=${LINENO:-0}
+    _di_jar="$MODDIR/bin/icon-dumper.jar"
+    [ -f "$_di_jar" ] || { echo "HATA|icon-dumper.jar yok"; return 1; }
+    _di_out="$MODDIR/webroot/icons"
+    mkdir -p "$_di_out" 2>/dev/null
+    chmod 0755 "$_di_out" 2>/dev/null
+    _di_arg=""
+    [ "$1" = "force" ] && _di_arg="--force"
+    _di_res=$(CLASSPATH="$_di_jar" /system/bin/app_process /system/bin fl.IconDumper "$_di_out" $_di_arg 2>/dev/null | grep -m1 '^OK|')
+    [ -n "$_di_res" ] || { echo "HATA|icon-dumper basarisiz"; return 1; }
+    chmod 0755 "$_di_out" 2>/dev/null
+    echo "$_di_res"
+    return 0
+}
+
 fl_compat_status_get() {   # pkg -> ok|fail|-
     FL_CTX=fl_compat_status_get; FL_LINE=${LINENO:-0}
     [ -f "$FL_CSTAT" ] || { echo "-"; return 0; }

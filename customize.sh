@@ -93,6 +93,13 @@ ui_print "  Uygulama secimi, Letterbox onarimi, canli log, rapor indirme."
 ui_print "- Action dugmesi sadece kisa ozet verir; asil is WebUI'de."
 chmod -R 0755 "$MODPATH/webroot" 2>/dev/null
 chmod 0644 "$MODPATH/webroot/index.html" 2>/dev/null
+chmod 0755 "$MODPATH/bin" 2>/dev/null
+[ -f "$MODPATH/bin/icon-dumper.jar" ] && chmod 0644 "$MODPATH/bin/icon-dumper.jar" 2>/dev/null
+mkdir -p "$MODPATH/webroot/icons" 2>/dev/null
+chmod 0755 "$MODPATH/webroot/icons" 2>/dev/null
+if [ -f "$MODPATH/bin/icon-dumper.jar" ] && [ -x /system/bin/app_process ]; then
+    CLASSPATH="$MODPATH/bin/icon-dumper.jar" /system/bin/app_process /system/bin fl.IconDumper "$MODPATH/webroot/icons" >/dev/null 2>&1 &
+fi
 ui_print "- Yatay olmayan uygulama varsa: modulun Action dugmesine basin."
 ui_print "- Tani raporu: /sdcard/force_landscape_rapor.txt"
 ui_print " "

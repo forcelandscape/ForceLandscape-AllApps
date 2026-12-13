@@ -600,12 +600,16 @@ function appColor(pkg){
    hangisi çalışıyorsa o kullanılır, ölçüm sonucu Durum sekmesinde ve
    "logo testi" düğmesinde gösterilir. Hiçbiri çalışmazsa harf kutusu.
    ============================================================ */
-const ICON_SCHEMES = ["ksu://icon/", "mui://icon/"];
-let ICON_BASE = "ksu://icon/";     // kazanan şema
+const ICON_SCHEMES = ["icons/", "ksu://icon/", "mui://icon/"];
+let ICON_BASE = "icons/";          // kazanan şema
 let ICON_PROBED = false;           // prob koştu mu
 let ICON_STATE = {                 // Durum sekmesinde gösterilir
-  ksu: "denenmedi", mui: "denenmedi", ok: 0, bad: 0
+  local: "denenmedi", ksu: "denenmedi", mui: "denenmedi", ok: 0, bad: 0
 };
+
+function schemeUrl(base, pkg){
+  return base === "icons/" ? ("icons/" + pkg + ".png") : (base + pkg);
+}
 
 /* tek şemayı görünmez bir Image ile dene (1.2 sn süre sınırı) */
 function probeScheme(base, pkg){
@@ -617,17 +621,29 @@ function probeScheme(base, pkg){
     const to = setTimeout(()=>fin(false), 1200);
     img.onload  = () => { clearTimeout(to); fin(img.naturalWidth > 1); };
     img.onerror = () => { clearTimeout(to); fin(false); };
-    img.src = base + (pkg || "com.android.settings");
+    img.src = schemeUrl(base, pkg || "com.android.settings");
   });
 }
 
-/* ikon motorunu seç: sırayla dene, ilk çalışan kazanır */
+/* ikon motorunu seç: önce yerel webroot/icons PNG, yoksa webui.sh icons çıkarıp tekrar dene, yoksa ksu/mui */
 async function initIcons(force){
   if(ICON_PROBED && !force) return ICON_BASE;
   ICON_PROBED = true;
-  for(const base of ICON_SCHEMES){
+  const samplePkg = (APPS && APPS.length && APPS[0].pkg) ? APPS[0].pkg : "com.android.settings";
+  let localOk = await probeScheme("icons/", samplePkg);
+  if(!localOk){
+    try{
+      const r = await out("icons" + (force ? " force" : ""));
+      if(/^OK\|/m.test(String(r||""))){
+        localOk = await probeScheme("icons/", samplePkg);
+      }
+    }catch(e){}
+  }
+  ICON_STATE.local = localOk ? "çalışıyor" : "yok";
+  if(localOk){ ICON_BASE = "icons/"; return ICON_BASE; }
+  for(const base of ["ksu://icon/", "mui://icon/"]){
     const key = base === "ksu://icon/" ? "ksu" : "mui";
-    const ok = await probeScheme(base);
+    const ok = await probeScheme(base, samplePkg);
     ICON_STATE[key] = ok ? "çalışıyor" : "yok";
     if(ok){ ICON_BASE = base; return ICON_BASE; }
   }
@@ -635,21 +651,22 @@ async function initIcons(force){
   return ICON_BASE;
 }
 function iconURL(pkg){
-  return ICON_BASE + pkg;
+  return schemeUrl(ICON_BASE, pkg);
 }
 function appColor(pkg){
   let h = 0;
   for(let i=0;i<pkg.length;i++) h = (h*31 + pkg.charCodeAt(i)) % 360;
   return "hsl(" + h + " 58% 42%)";
 }
-/* logo: base şema -> diğer şema -> harf. lazy YOK (yuklenmesin diye bekliyordu). */
+/* logo: kazanan şema -> diğer şemalar -> harf. lazy YOK (yuklenmesin diye bekliyordu). */
 function avatar(pkg){
   const raw = (appName(pkg) || "?");
   const ch = esc((raw.trim()[0] || "?").toUpperCase());
-  const alt = ICON_BASE === "ksu://icon/" ? "mui://icon/" : "ksu://icon/";
+  const ep = esc(pkg);
+  const alts = ICON_SCHEMES.filter(s => s !== ICON_BASE).map(s => schemeUrl(s, ep));
   return `<div class="ava" style="background:${appColor(pkg)}">
-    <img class="avimg" src="${iconURL(esc(pkg))}" alt="" decoding="async"
-         data-alt="${alt}${esc(pkg)}" onerror="avFallback(this)">
+    <img class="avimg" src="${iconURL(ep)}" alt="" decoding="async"
+         data-alt="${alts[0]||""}" data-alt2="${alts[1]||""}" onerror="avFallback(this)">
     <span class="avtxt" style="display:none">${ch}</span></div>`;
 }
 let ICON_OK = 0, ICON_BAD = 0;   // kaç logo yüklendi / kaç tanesi harfe düştü
@@ -666,9 +683,15 @@ document.addEventListener("error", function(ev){
 
 function avFallback(img){
   try{
-    if(img.dataset.step === "1"){ throw 0; }         // 2. şema da olmadı
-    const alt = img.getAttribute("data-alt");
-    if(alt){ img.dataset.step = "1"; img.src = alt; return; }
+    const step = Number(img.dataset.step || "0");
+    if(step === 0){
+      const a1 = img.getAttribute("data-alt");
+      if(a1){ img.dataset.step = "1"; img.src = a1; return; }
+    }
+    if(step <= 1){
+      const a2 = img.getAttribute("data-alt2");
+      if(a2){ img.dataset.step = "2"; img.src = a2; return; }
+    }
     throw 0;
   }catch(e){
     ICON_BAD++;
@@ -1020,8 +1043,8 @@ function viewDurum(){
     ${ST.miui_embed === "acik" ? `<div class="row" style="margin-top:8px">
         <button class="primary" data-act="miuiEmbedOff">MIUI orta pencereyi kapat (tam ekran için şart)</button>
       </div>` : ""}
-    ${kv("Logo motoru", "ksu://icon: " + ICON_STATE.ksu + " · mui://icon: " + ICON_STATE.mui
-        + " · kullanılan: " + (ICON_BASE === "ksu://icon/" ? "ksu" : "mui"))}
+    ${kv("Logo motoru", "yerel PNG (icons/): " + ICON_STATE.local + " · ksu://icon: " + ICON_STATE.ksu + " · mui://icon: " + ICON_STATE.mui
+        + " · kullanılan: " + (ICON_BASE === "icons/" ? "yerel PNG" : ICON_BASE === "ksu://icon/" ? "ksu" : "mui"))}
     ${kv("Logolar (bu liste)", (ICON_OK + ICON_BAD === 0)
         ? "henüz yüklenmedi (liste çizilince sayılır)"
         : ICON_OK + " logo yüklendi · " + ICON_BAD + " harfe düştü")}
@@ -1957,18 +1980,19 @@ const ACT = {
     await render();
   },
 
-  /* v2.8.1: logolar gelmiyorsa SEBEBİNİ söyler (şema şema ölçüm) */
+  /* v2.24: önce eksik logoları yerel webroot/icons/ içine çıkar, sonra tüm şemaları ölç */
   async logoTest(){
-    busyStart("logo şemaları deneniyor…");
+    busyStart("gerçek logolar çıkarılıyor ve şemalar deneniyor…");
     try{
-      const r = {};
-      for(const base of ICON_SCHEMES){
-        r[base] = await probeScheme(base) ? "çalışıyor" : "yok";
-      }
       await initIcons(true);
+      const r = {};
+      const samplePkg = (APPS && APPS.length && APPS[0].pkg) ? APPS[0].pkg : "com.android.settings";
+      for(const base of ICON_SCHEMES){
+        r[base] = await probeScheme(base, samplePkg) ? "çalışıyor" : "yok";
+      }
       const k = s => (s === "çalışıyor" ? "✓ çalışıyor" : "✗ yok");
-      toast("ksu://icon " + k(r["ksu://icon/"]) + "  ·  mui://icon " + k(r["mui://icon/"])
-        + "  ·  kullanılan: " + (ICON_BASE === "ksu://icon/" ? "ksu" : "mui"));
+      toast("yerel PNG " + k(r["icons/"]) + "  ·  ksu://icon " + k(r["ksu://icon/"]) + "  ·  mui://icon " + k(r["mui://icon/"])
+        + "  ·  kullanılan: " + (ICON_BASE === "icons/" ? "yerel PNG" : ICON_BASE === "ksu://icon/" ? "ksu" : "mui"));
       await loadApps();     // sayaclar sifirlanip yeniden dolsun
     }catch(e){ toast("logo testi: " + (e.message||e)); }
     busyEnd();
@@ -2585,10 +2609,9 @@ $("btnRefresh").addEventListener("click", async ()=>{
       Tarayıcıda açtıysan köprü çalışmaz.</div></div>`;
     return;
   }
-  /* v2.8.1: logo motorunu AÇILIŞTA ölç (ksu://icon vs mui://icon).
-     Ölçüm yapılmadan liste çizilirse logolar harfe düşebiliyordu. */
-  try{ await initIcons(); }catch(e){}
   try{ await loadApps(); }catch(e){ APP_ERR = e.message || String(e); }
+  /* v2.24.0: APPS yüklendikten sonra gerçek ikonları kontrol et (eksikse çıkar) */
+  try{ await initIcons(); }catch(e){}
   /* v2.7 DUZELTME: v2.6'da cihaz bilgisi hic yuklenmiyordu (SYS bos kaliyor,
      "Cihaz" sekmesi —/NaN dolu goruluyordu). Artik acilista okunur. */
   try{ await loadSys(); }catch(e){ SYS = {}; }

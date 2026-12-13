@@ -52,5 +52,10 @@ if [ -f "$MODDIR/watch.sh" ]; then
     fi
 fi
 
+# v2.24.0: eksik/guncellenmis uygulama logolarini arka planda tazele (WebUI icin)
+if [ -f "$MODDIR/bin/icon-dumper.jar" ]; then
+    ( fl_dump_icons >/dev/null 2>&1 ) &
+fi
+
 fl_log "service.sh bitti"
 exit 0
