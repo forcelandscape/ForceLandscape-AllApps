@@ -662,6 +662,11 @@ FL_BUILTIN_SKIP="com.supercell.clashroyale com.supercell.clashofclans com.superc
 # sistem/hariç paketler (config: COMPAT_EXCLUDE)
 fl_pkg_excluded() {
     FL_CTX=fl_pkg_excluded; FL_LINE=${LINENO:-0}
+    # v2.24.0: WebUI'yi barindiran root yoneticileri asla am compat ile oldurulmemeli
+    case "$1" in
+        com.sukisu.ultra|me.weishu.kernelsu|com.rifsxd.ksunext|me.bmax.apatch|com.topjohnwu.magisk|io.github.a13e300.ksuwebui|com.dergoogler.mmrl|com.dergoogler.mmrl.wx)
+            return 0 ;;
+    esac
     case " $COMPAT_EXCLUDE " in
         *" $1 "*) return 0 ;;
     esac
@@ -3563,9 +3568,10 @@ fl_am_cmd() {   # $1 enable|disable|reset  $2 id  $3 paket ; basarili -> stdout:
         esac
     }
     _ap_evt="$3"
-    _ac_try am am compat "$1" "$_an" "$3" && return 0
+    # v2.24.0: once --no-kill dene ki acik uygulamalar (ozellikle WebUI/yonetici) durduk yere oldurulmesin
     _ac_try am-nokill-son am compat "$1" --no-kill "$_an" "$3" && return 0
     _ac_try am-nokill am compat --no-kill "$1" "$_an" "$3" && return 0
+    _ac_try am am compat "$1" "$_an" "$3" && return 0
     _ac_try cmd cmd platform_compat "$1" "$_an" "$3" && return 0
     fl_evt DENY "am compat $1 $_ac_id $3" 1 "4 yontemin tamami basarisiz | son cikti: $_at_o" "$3" "change-id ROM'da gecerli degil olabilir"
     return 1
