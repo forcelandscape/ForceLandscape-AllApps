@@ -193,8 +193,8 @@ set)  # set <paket> <force|never|auto>
     case "$_v" in
         force)
             fl_list_add "$FL_FORCE" "$_p"; fl_list_del "$FL_NEVER" "$_p"
-            # v2.24.0: yatay zorlaninca eski "dikey" ozel yon kilidi varsa temizle (catismasin)
-            [ "$(fl_yon_get "$_p")" = "dikey" ] && fl_yon_del "$_p" ;;
+            # v2.24.0: yatay zorlaninca eski "dikey/ortada" ozel yon kilidi varsa temizle
+            case "$(fl_yon_get "$_p")" in dikey|ortada) fl_yon_del "$_p" ;; esac ;;
         never)
             fl_list_add "$FL_NEVER" "$_p"; fl_list_del "$FL_FORCE" "$_p"
             fl_yon_del "$_p" ;;
@@ -285,7 +285,7 @@ yon)  # yon <paket> dikey|yatay|serbest
             _ye=$(fl_emb_cloud); [ -n "$_ye" ] || _ye=$(fl_emb_rom)
             echo "yatay_kural|$(fl_xml_attr "$_ye" "$_yp" fullRule)"
             ;;
-        dikey|yatay|serbest)
+        dikey|ortada|yatay|serbest)
             # v2.23: kurulu olmayan paket icin kural yazma (dosya kirlenmesin)
             _pi_chk=$(fl_pkg_installed "$_yp"); _pic=$?
             if [ "$_pic" = "1" ]; then
@@ -308,7 +308,7 @@ yon)  # yon <paket> dikey|yatay|serbest
             fl_cache_update_one "$_yp"
             [ "$_yrc" = "0" ] || exit 1
             ;;
-        *) echo "HATA|gecersiz deger: $_yv (dikey|yatay|serbest|durum)"; exit 1 ;;
+        *) echo "HATA|gecersiz deger: $_yv (dikey|ortada|yatay|serbest|durum)"; exit 1 ;;
     esac
     ;;
 
@@ -647,7 +647,7 @@ appmode)  # appmode <paket> <on|off>   -> "ekrana yay" (komple yatay/tam ekran)
     case "$_v" in
         on|1|true)
             fl_list_del "$FL_NEVER" "$_p"
-            [ "$(fl_yon_get "$_p")" = "dikey" ] && fl_yon_del "$_p"
+            case "$(fl_yon_get "$_p")" in dikey|ortada) fl_yon_del "$_p" ;; esac
             fl_appmode_add "$_p"
             _r=$(fl_appmode_apply "$_p" 2>/dev/null)
             case "$_r" in

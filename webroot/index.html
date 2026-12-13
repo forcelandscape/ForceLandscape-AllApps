@@ -1087,7 +1087,8 @@ function yonBtns(a){
   const b = (v, ic, cap, tip) =>
     `<button class="sm act ${y===v?"on":""}" data-yon="${esc(a.pkg)}" data-yonval="${v}"
       title="${esc(tip)}"><span class="ic">${ic}</span><span class="cap">${cap}</span></button>`;
-  return b("dikey","▮","dikey","Bu uygulamayı açıldığında GERÇEKTEN DİKEYE kilitle")
+  return b("ortada","▯","ortada","Yatay tablette ekranın TAM ORTASINDA telefon sütunu olarak aç (MIUI orta sütun)")
+       + b("dikey","▮","dikey","Bu uygulamayı açıldığında ekranı GERÇEKTEN DİKEYE döndür")
        + b("yatay","▬","yatay kilit","Bu uygulamayı açıldığında GERÇEKTEN YATAYA kilitle")
        + b("serbest","⤢","serbest","Özel yön kilidi yok; tabletin genel yön ayarını takip eder");
 }
@@ -1637,7 +1638,8 @@ async function setYon(pkg, val){
   const nm = appName(pkg);
   const eski = YON[pkg] || "";
   yonPaint(pkg, val);                      // ANINDA gorsel tepki
-  busyStart((val === "dikey" ? "dikeye kilitleniyor: "
+  busyStart((val === "ortada" ? "yatayda ortada sütuna alınıyor: "
+           : val === "dikey" ? "dikeye kilitleniyor: "
            : val === "yatay" ? "yataya kilitleniyor: "
            : "serbest bırakılıyor: ") + nm);
   let hata = "";
@@ -1811,6 +1813,8 @@ async function openAppSheet(pkg){
     </div>
     <div class="row" style="margin-top:8px">
       <span class="hint" style="align-self:center">özel yön:</span>
+      <button class="sm act ${YON[pkg]==="ortada"?"on":""}" data-yon="${esc(pkg)}" data-yonval="ortada"
+        title="Yatay tablette ekranın TAM ORTASINDA telefon sütunu olarak aç">▯ ortada</button>
       <button class="sm act ${YON[pkg]==="dikey"?"on":""}" data-yon="${esc(pkg)}" data-yonval="dikey"
         title="Bu uygulamayı DİKEYE kilitle">▮ dikey</button>
       <button class="sm act ${YON[pkg]==="yatay"?"on":""}" data-yon="${esc(pkg)}" data-yonval="yatay"

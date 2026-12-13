@@ -126,8 +126,9 @@ while :; do
     if [ ! -f "$FL_PAUSE" ]; then
         _yo=$(fl_yon_get "$_fg")
         case "$_yo" in
-            dikey) _want_ov="dikey" ;;
-            yatay) _want_ov="yatay" ;;
+            dikey)  _want_ov="dikey" ;;
+            ortada) _want_ov="ortada" ;;
+            yatay)  _want_ov="yatay" ;;
             *)
                 if [ -s "$FL_NEVER" ] && grep -qx "$_fg" "$FL_NEVER" 2>/dev/null; then
                     _want_ov="never"
@@ -136,11 +137,12 @@ while :; do
     fi
 
     if [ "$_want_ov" != "$_ov_mode" ] || { [ "$_want_ov" != "none" ] && [ "$_fg" != "$_ov_pkg" ]; }; then
-        if [ "$_want_ov" = "none" ]; then
+        if [ "$_want_ov" = "none" ] || [ "$_want_ov" = "ortada" ]; then
             w_restore_base
-            say "$_ov_pkg cikildi -> genel yon geri yuklendi"
-            _ov_mode="none"
+            [ "$_ov_mode" != "none" ] && [ "$_ov_mode" != "ortada" ] && say "$_ov_pkg cikildi -> genel yon geri yuklendi"
+            _ov_mode="$_want_ov"
             _ov_pkg=""
+            [ "$_want_ov" = "ortada" ] && _ov_pkg="$_fg"
         else
             w_save_base
             case "$_want_ov" in
@@ -171,7 +173,7 @@ while :; do
     fi
 
     # ---- 2) Tam ekran (MIUI orta-pencere ezici) ----
-    if [ "$_want_ov" != "dikey" ] && [ "$_want_ov" != "never" ]; then
+    if [ "$_want_ov" != "dikey" ] && [ "$_want_ov" != "ortada" ] && [ "$_want_ov" != "never" ]; then
         _need=no
         if [ -s "$FL_FORCE" ] && grep -qx "$_fg" "$FL_FORCE" 2>/dev/null; then _need=yes; fi
         if [ "$_need" = "no" ] && [ -s "$FL_APPMODE" ] && grep -qx "$_fg" "$FL_APPMODE" 2>/dev/null; then _need=yes; fi

@@ -2207,11 +2207,11 @@ fl_xml_attr() {   # $1 dosya  $2 paket  $3 alan -> deger | (bos)
     printf '%s' "$_xa" | sed -n "s/.*$3=\"\([^\"]*\)\".*/\1/p" | head -n 1
 }
 
-fl_yon_write() {   # $1 paket  $2 dikey|yatay|serbest -> "ok|<aciklama>" | "HATA|<sebep>"
+fl_yon_write() {   # $1 paket  $2 dikey|ortada|yatay|serbest -> "ok|<aciklama>" | "HATA|<sebep>"
     FL_CTX=fl_yon_write; FL_LINE=${LINENO:-0}
     _yp=$1; _yv=$2
     [ -n "$_yp" ] || { echo "HATA|paket-yok"; return 1; }
-    case "$_yv" in dikey|yatay|serbest) : ;; *) echo "HATA|gecersiz-yon:$_yv"; return 1 ;; esac
+    case "$_yv" in dikey|ortada|yatay|serbest) : ;; *) echo "HATA|gecersiz-yon:$_yv"; return 1 ;; esac
     fl_miui_var || { echo "HATA|miui-degil (bu ROM'da MIUI kural dosyasi yok)"; return 1; }
 
     _yfix=$(fl_mb_ensure 2>/dev/null)          # fixed_orientation dosyasi (yoksa olustur)
@@ -2219,9 +2219,12 @@ fl_yon_write() {   # $1 paket  $2 dikey|yatay|serbest -> "ok|<aciklama>" | "HATA
     _yemb=$(fl_emb_cloud 2>/dev/null); [ -n "$_yemb" ] || _yemb=$(fl_emb_rom)
 
     case "$_yv" in
-        dikey)
-            # v2.24.0: dikey kilidi yatay/ekrana-yay kurallariyla catismasin
+        dikey|ortada)
+            # v2.24.0: once apps_orient.txt'ye yaz ki watch.sh yaris durumuna dusup
+            # gecici "never" uygulamasin; sonra yatay/ekrana-yay ve repair kurallarini kaldir.
+            fl_yon_set "$_yp" "$_yv"
             fl_list_del "$FL_FORCE" "$_yp"
+            fl_list_add "$FL_NEVER" "$_yp"
             fl_appmode_del "$_yp"
             fl_appmode_clear "$_yp" >/dev/null 2>&1
             am compat reset --no-kill "$COMPAT_ID" "$_yp" >/dev/null 2>&1
@@ -2230,12 +2233,14 @@ fl_yon_write() {   # $1 paket  $2 dikey|yatay|serbest -> "ok|<aciklama>" | "HATA
                 mv -f "$FL_DONE.tmp" "$FL_DONE" 2>/dev/null
             fi
             fl_compat_status_set "$_yp" fail "geri-alindi"
-            # 1) fixed_orientation aktif + TUM sayfalar dikey (disable="false" allPortrait="true")
-            case "$(fl_xml_upsert "$_yfix" "$_yp" "$(fl_mb_line_build "$_yp" false true)")" in
+            # 1) fixed_orientation aktif + TUM sayfalar dikey sutun (ortada icin ratio=1.778)
+            _yline=$(fl_mb_line_build "$_yp" false true)
+            [ "$_yv" = "ortada" ] && _yline="  <package name=\"$_yp\" disable=\"false\" allPortrait=\"true\" ratio=\"1.778\" isScale=\"false\" relaunch=\"false\" />"
+            case "$(fl_xml_upsert "$_yfix" "$_yp" "$_yline")" in
                 ok*) : ;;
                 *)   echo "HATA|fixed-yazilamadi"; return 1 ;;
             esac
-            # 2) yatay kurali varsa SIL (yoksa dikey ile savasir)
+            # 2) yatay kurali varsa SIL (yoksa dikey/ortada ile savasir)
             [ -n "$_yemb" ] && fl_xml_drop "$_yemb" "$_yp" >/dev/null 2>&1
             ;;
         yatay)
@@ -2256,6 +2261,7 @@ fl_yon_write() {   # $1 paket  $2 dikey|yatay|serbest -> "ok|<aciklama>" | "HATA
             fi
             ;;
         serbest)
+            fl_list_del "$FL_NEVER" "$_yp"
             fl_xml_drop "$_yfix" "$_yp" >/dev/null 2>&1
             [ -n "$_yemb" ] && fl_xml_drop "$_yemb" "$_yp" >/dev/null 2>&1
             ;;
@@ -2268,7 +2274,7 @@ fl_yon_write() {   # $1 paket  $2 dikey|yatay|serbest -> "ok|<aciklama>" | "HATA
     [ -n "$_yemb" ] && _r_rule=$(fl_xml_attr "$_yemb" "$_yp" "fullRule")
     _r_prob=""
     case "$_yv" in
-        dikey)
+        dikey|ortada)
             [ "$_r_por" = "true" ] || _r_prob="allPortrait=$_r_por (true olmali)"
             [ -z "$_r_rule" ]      || _r_prob="${_r_prob:+$_r_prob,}yatay-kural-hala-var" ;;
         yatay)
@@ -2284,31 +2290,38 @@ fl_yon_write() {   # $1 paket  $2 dikey|yatay|serbest -> "ok|<aciklama>" | "HATA
     fi
 
     case "$_yv" in serbest) fl_yon_del "$_yp" ;; *) fl_yon_set "$_yp" "$_yv" ;; esac
-    # dikey'de mailbox listesine de yaz (acilista tekrar uygulanmasi icin)
+    # dikey/ortada/yatay'da mailbox listesine de yaz (acilista tekrar uygulanmasi icin)
     case "$_yv" in
-        dikey|yatay) fl_mb_save "$_yp" ;;
-        serbest)     fl_mb_unsave "$_yp" ;;
+        dikey|ortada|yatay) fl_mb_save "$_yp" ;;
+        serbest)            fl_mb_unsave "$_yp" ;;
     esac
     # canli servis:
-    #   dikey   -> fixedOri aktif (disable::false + allPortrait::true) + yatay kurali default
-    #   yatay   -> fixedOri kapali (disable::true) + fullRule yatay
-    #   serbest -> clear-fixedOri + fullRule::default (sahte mailbox acma!)
+    #   ortada  -> embedding DISABLE + fixedOri disable::false + allPortrait::true + fullRule::default
+    #              (MIUI 14'te yatay tabletin TAM ORTASINDA telefon sutunu [854,0][2027,1800] acilir!)
+    #   dikey   -> ayni MIUI kurali + watch.sh on planda gercek ROTATION_0 dikeye cevirir
+    #   yatay   -> embedding ENABLE + fixedOri disable::true + fullRule yatay
+    #   serbest -> embedding DISABLE + clear-fixedOri + fullRule::default
     if fl_miui_cmd_avail 2>/dev/null; then
         case "$_yv" in
             yatay)
+                fl_miui_cmd_run enable "$_yp" >/dev/null 2>&1
                 fl_miui_cmd_run set-fixedOri "$_yp" "disable::true" >/dev/null 2>&1
                 fl_miui_cmd_run update-rule "$_yp" "fullRule::$FL_RULE_PORTRAIT" >/dev/null 2>&1 ;;
-            dikey)
+            dikey|ortada)
+                fl_miui_cmd_run disable "$_yp" >/dev/null 2>&1
+                fl_miui_cmd_run update-rule "$_yp" "fullRule::default" >/dev/null 2>&1
                 fl_miui_cmd_run clear-fixedOri "$_yp" >/dev/null 2>&1
                 fl_miui_cmd_run set-fixedOri "$_yp" "disable::false" >/dev/null 2>&1
                 fl_miui_cmd_run set-fixedOri "$_yp" "allPortrait::true" >/dev/null 2>&1
-                fl_miui_cmd_run update-rule "$_yp" "fullRule::default" >/dev/null 2>&1 ;;
+                [ "$_yv" = "ortada" ] && fl_miui_cmd_run set-fixedOri "$_yp" "ratio::1.778" >/dev/null 2>&1 ;;
             serbest)
+                fl_miui_cmd_run disable "$_yp" >/dev/null 2>&1
                 fl_miui_cmd_run clear-fixedOri "$_yp" >/dev/null 2>&1
                 fl_miui_cmd_run update-rule "$_yp" "fullRule::default" >/dev/null 2>&1 ;;
         esac
     fi
     am force-stop "$_yp" >/dev/null 2>&1
+    [ -s "$FL_QUEUE" ] && fl_compat_targets 2>/dev/null
     fl_log "yon: $_yp -> $_yv (dosyadan dogrulandi: disable=$_r_dis allPortrait=$_r_por kural=$_r_rule)"
     echo "ok|yon=$_yv|disable=$_r_dis|allPortrait=$_r_por|kural=${_r_rule:-yok}"
     return 0
@@ -2378,9 +2391,9 @@ fl_miui_cmd_run() {   # cmd miui_embedding_window <args> -> 0 ok | 1 fail
 fl_miui_cmd_apply() {   # $1 paket -> ok|yok : canli yatay + mailbox kapat
     FL_CTX=fl_miui_cmd_apply; FL_LINE=${LINENO:-0}
     fl_miui_cmd_avail || { echo yok; return 1; }
-    # v2.24.0: MIUI 14'te update-rule ve set-fixedOri dogrudan paket config'ini
-    # olusturabilir; once hafifce ensure denenir, sonra yazilip dump-rule ile dogrulanir.
+    # v2.24.0: onceki "ortada/dikey" seciminden kalma EmbeddedEnable=false durumunu da ac!
     fl_miui_ensure_pkg "$1" >/dev/null 2>&1 || :
+    fl_miui_cmd_run enable "$1" >/dev/null 2>&1
     _rule="${FL_RULE_LANDSCAPE:-nra:cr:rcr:nr}"
     fl_miui_cmd_run update-rule "$1" "fullRule::$_rule" >/dev/null 2>&1
     fl_miui_cmd_run set-fixedOri "$1" "disable::true" >/dev/null 2>&1
@@ -2510,7 +2523,8 @@ fl_miui_cmd_revert() {   # $1 paket : canli kurallari geri al -> "tam|kismi|fail
     FL_CTX=fl_miui_cmd_revert; FL_LINE=${LINENO:-0}
     fl_miui_cmd_avail || { echo "fail"; return 1; }
     _r1=fail
-    # v2.24.0: MIUI 14 clear-fixedOri kurali tamamen kaldirir ("No fixed-orientation rules").
+    # v2.24.0: MIUI 14'te EmbeddedEnable=true kalirsa uygulama hep tam ekrana yayilir -> disable da cagir.
+    fl_miui_cmd_run disable "$1" >/dev/null 2>&1
     if fl_miui_cmd_run clear-fixedOri "$1" >/dev/null 2>&1; then
         _r1=ok
     elif fl_miui_cmd_run set-fixedOri "$1" "disable::false" >/dev/null 2>&1; then
