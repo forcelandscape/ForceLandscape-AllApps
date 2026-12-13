@@ -1083,13 +1083,13 @@ function filteredApps(){
 /* v2.23: uygulama bazli yon secimi (dikey / yatay / serbest).
    Uc dugme tek "seç-bırak" grubu: ayni anda yalnizca biri acik olabilir. */
 function yonBtns(a){
-  const y = YON[a.pkg] || "";
+  const y = YON[a.pkg] || "serbest";
   const b = (v, ic, cap, tip) =>
     `<button class="sm act ${y===v?"on":""}" data-yon="${esc(a.pkg)}" data-yonval="${v}"
       title="${esc(tip)}"><span class="ic">${ic}</span><span class="cap">${cap}</span></button>`;
-  return b("dikey","▮","dikey","Bu uygulamayı DİKEYE kilitle (tüm sayfalar dikey, orta sütun kapalı)")
-       + b("yatay","▬","yatay kilit","Bu uygulamayı YATAYA kilitle (MIUI kuralı + orta sütun kapalı)")
-       + b("serbest","⤢","serbest","Hiçbir yön kuralı bırakma; uygulama kendi yönünü seçsin");
+  return b("dikey","▮","dikey","Bu uygulamayı açıldığında GERÇEKTEN DİKEYE kilitle")
+       + b("yatay","▬","yatay kilit","Bu uygulamayı açıldığında GERÇEKTEN YATAYA kilitle")
+       + b("serbest","⤢","serbest","Özel yön kilidi yok; tabletin genel yön ayarını takip eder");
 }
 function appRow(a){
   const badges = [];
@@ -1624,12 +1624,13 @@ async function doApply(){
    tikladigi anda arayuzun tepki verdigini gorur; yalan soylenmez
    cunku komut donunce durum DOGRULANIR. */
 function yonPaint(pkg, val){
+  const eff = val || "serbest";
   document.querySelectorAll(`[data-yon="${(window.CSS && CSS.escape) ? CSS.escape(pkg) : pkg}"]`)
     .forEach(b=>{
-      const on = (b.dataset.yonval === val);
+      const on = (b.dataset.yonval === eff);
       b.classList.toggle("on", on);
     });
-  if(val) YON[pkg] = val; else delete YON[pkg];
+  if(val && val !== "serbest") YON[pkg] = val; else delete YON[pkg];
 }
 
 async function setYon(pkg, val){
@@ -1656,7 +1657,7 @@ async function setYon(pkg, val){
     toast("olmadı: " + hata);
   }
   busyEnd();
-  try{ await loadApps(); }catch(e){}
+  try{ await loadYon(); await loadApps(); }catch(e){}
   await render();
 }
 
@@ -1679,6 +1680,7 @@ async function setApp(pkg, val){
     } else {
       sonuc = (val === "never" ? "dokunma — katman geri alındı" : "otomatik");
     }
+    await loadYon();
     await loadApps();
   }catch(e){ sonuc = "hata: " + (e.message || e); }
   busyEnd();
@@ -1694,6 +1696,7 @@ async function setAppMode(pkg, on){
     const r = await out("appmode " + sq(pkg) + " " + (on ? "on" : "off"));
     const bad = String(r||"").split("\n").find(l => l.startsWith("HATA"));
     if(bad) throw new Error(bad.replace("HATA|",""));
+    await loadYon();
     await loadApps();
     let gercek = "";
     try{ const v = kvParse(await out("verify " + sq(pkg))); gercek = v.pencere || ""; }catch(e){}
@@ -1714,11 +1717,12 @@ async function setAppMode(pkg, on){
 /* v2.8: "gerçek durum" satırları — sistemden okunan değerleri Türkçeye çevirir.
    Ayrı fonksiyon: test edilebilir, tek yerde mantık. */
 function stTR(s){
-  if(s === "enabled") return "açık ✓";
-  if(s === "disabled") return "kapalı ✗";
+  const v = String(s||"").split("|")[0].trim();
+  if(v === "enabled") return "açık ✓";
+  if(v === "disabled") return "kapalı ✗";
   /* v2.13: "unknown" artik "kayıt yok" demek — uygulanmamış olabilir,
      ama "okunamadı" demek yanlıştı: komut calisti, kayit yoktu. */
-  if(s === "unknown" || s === "uygulanmadi") return "kayıt yok";
+  if(v === "unknown" || v === "uygulanmadi") return "kayıt yok";
   return "okunamadı";
 }
 function winTR(w){
@@ -1748,10 +1752,15 @@ function krTR(s){
 function realStateRows(real){
   const r = real || {};
   const lbk = r.letterbox_kaynak ? ` · kaynak: ${r.letterbox_kaynak}` : "";
+  const med = r.yay_OVERRIDE_MIN_ASPECT_RATIO_MEDIUM;
+  const lrg = r.yay_OVERRIDE_MIN_ASPECT_RATIO_LARGE;
+  const oranVal = (med === "enabled") ? "açık ✓ (3:2 / 16:10 uyumlu)"
+                : (lrg === "enabled") ? "açık ✓ (16:9)"
+                : stTR(med || lrg);
   return [
     ["letterbox (resize)", stTR(r.letterbox) + lbk],
     ["ekrana yay · kapıcı", stTR(r.yay_OVERRIDE_MIN_ASPECT_RATIO)],
-    ["ekrana yay · 16:9", stTR(r.yay_OVERRIDE_MIN_ASPECT_RATIO_LARGE)],
+    ["ekrana yay · oran", oranVal],
     ["pencere", winTR(r.pencere)],
     ["MIUI motoru (kural servisi)", r.miui_embed === "acik" ? "AÇIK ✓ (kurallar işlenir)" : (r.miui_embed === "kapali" ? "KAPALI ✗ — uygulamaya özel kurallar işlenmez, yeniden başlat" : "bilinmiyor")],
     ["MIUI mailbox (orta sütun)", mbTR(r.mailbox)],
@@ -1806,8 +1815,8 @@ async function openAppSheet(pkg){
         title="Bu uygulamayı DİKEYE kilitle">▮ dikey</button>
       <button class="sm act ${YON[pkg]==="yatay"?"on":""}" data-yon="${esc(pkg)}" data-yonval="yatay"
         title="Bu uygulamayı YATAYA kilitle">▬ yatay kilit</button>
-      <button class="sm act ${YON[pkg]==="serbest"?"on":""}" data-yon="${esc(pkg)}" data-yonval="serbest"
-        title="Yön kuralı bırakma; uygulama kendi seçsin">⤢ serbest</button>
+      <button class="sm act ${(!YON[pkg]||YON[pkg]==="serbest")?"on":""}" data-yon="${esc(pkg)}" data-yonval="serbest"
+        title="Özel yön kilidi yok; tabletin genel yön ayarını takip eder">⤢ serbest</button>
       <button class="sm act ${(APPS.find(x=>x.pkg===pkg)||{}).am?"on":""}"
         data-appmode="${esc(pkg)}" data-am="${(APPS.find(x=>x.pkg===pkg)||{}).am?"1":"0"}"
         title="Ekrana yay: sağ-sol bantları kaldırır, tam ekran"><span class="ic">⤢</span><span class="cap">ekrana yay</span></button>

@@ -2220,8 +2220,18 @@ fl_yon_write() {   # $1 paket  $2 dikey|yatay|serbest -> "ok|<aciklama>" | "HATA
 
     case "$_yv" in
         dikey)
-            # 1) mailbox/orta sutun kapali + TUM sayfalar dikey
-            case "$(fl_xml_upsert "$_yfix" "$_yp" "$(fl_mb_line_build "$_yp" true true)")" in
+            # v2.24.0: dikey kilidi yatay/ekrana-yay kurallariyla catismasin
+            fl_list_del "$FL_FORCE" "$_yp"
+            fl_appmode_del "$_yp"
+            fl_appmode_clear "$_yp" >/dev/null 2>&1
+            am compat reset --no-kill "$COMPAT_ID" "$_yp" >/dev/null 2>&1
+            if [ -f "$FL_DONE" ]; then
+                grep -vx "$_yp" "$FL_DONE" > "$FL_DONE.tmp" 2>/dev/null
+                mv -f "$FL_DONE.tmp" "$FL_DONE" 2>/dev/null
+            fi
+            fl_compat_status_set "$_yp" fail "geri-alindi"
+            # 1) fixed_orientation aktif + TUM sayfalar dikey (disable="false" allPortrait="true")
+            case "$(fl_xml_upsert "$_yfix" "$_yp" "$(fl_mb_line_build "$_yp" false true)")" in
                 ok*) : ;;
                 *)   echo "HATA|fixed-yazilamadi"; return 1 ;;
             esac
@@ -2229,6 +2239,8 @@ fl_yon_write() {   # $1 paket  $2 dikey|yatay|serbest -> "ok|<aciklama>" | "HATA
             [ -n "$_yemb" ] && fl_xml_drop "$_yemb" "$_yp" >/dev/null 2>&1
             ;;
         yatay)
+            fl_list_del "$FL_NEVER" "$_yp"
+            fl_list_add "$FL_FORCE" "$_yp"
             case "$(fl_xml_upsert "$_yfix" "$_yp" "$(fl_mb_line_build "$_yp" true false)")" in
                 ok*) : ;;
                 *)   echo "HATA|fixed-yazilamadi"; return 1 ;;
@@ -2238,6 +2250,9 @@ fl_yon_write() {   # $1 paket  $2 dikey|yatay|serbest -> "ok|<aciklama>" | "HATA
                     ok*) : ;;
                     *)   echo "HATA|embedded-yazilamadi"; return 1 ;;
                 esac
+            fi
+            if [ "${COMPAT_MODE:-smart}" != "off" ] && [ "$COMPAT_FORCE_RESIZE" = "true" ]; then
+                fl_compat_one "$_yp" no >/dev/null 2>&1
             fi
             ;;
         serbest)
@@ -2274,15 +2289,23 @@ fl_yon_write() {   # $1 paket  $2 dikey|yatay|serbest -> "ok|<aciklama>" | "HATA
         dikey|yatay) fl_mb_save "$_yp" ;;
         serbest)     fl_mb_unsave "$_yp" ;;
     esac
-    # canli servis: dikey -> fixedOri disable + yatay kurali default
-    #               yatay -> fixedOri disable + fullRule yatay
+    # canli servis:
+    #   dikey   -> fixedOri aktif (disable::false + allPortrait::true) + yatay kurali default
+    #   yatay   -> fixedOri kapali (disable::true) + fullRule yatay
+    #   serbest -> clear-fixedOri + fullRule::default (sahte mailbox acma!)
     if fl_miui_cmd_avail 2>/dev/null; then
-        fl_miui_cmd_run set-fixedOri "$_yp" "disable::true" >/dev/null 2>&1
         case "$_yv" in
-            yatay)  fl_miui_cmd_run update-rule "$_yp" "fullRule::$FL_RULE_PORTRAIT" >/dev/null 2>&1 ;;
-            dikey)  fl_miui_cmd_run update-rule "$_yp" "fullRule::default" >/dev/null 2>&1 ;;
-            serbest) fl_miui_cmd_run set-fixedOri "$_yp" "disable::false" >/dev/null 2>&1
-                     fl_miui_cmd_run update-rule "$_yp" "fullRule::default" >/dev/null 2>&1 ;;
+            yatay)
+                fl_miui_cmd_run set-fixedOri "$_yp" "disable::true" >/dev/null 2>&1
+                fl_miui_cmd_run update-rule "$_yp" "fullRule::$FL_RULE_PORTRAIT" >/dev/null 2>&1 ;;
+            dikey)
+                fl_miui_cmd_run clear-fixedOri "$_yp" >/dev/null 2>&1
+                fl_miui_cmd_run set-fixedOri "$_yp" "disable::false" >/dev/null 2>&1
+                fl_miui_cmd_run set-fixedOri "$_yp" "allPortrait::true" >/dev/null 2>&1
+                fl_miui_cmd_run update-rule "$_yp" "fullRule::default" >/dev/null 2>&1 ;;
+            serbest)
+                fl_miui_cmd_run clear-fixedOri "$_yp" >/dev/null 2>&1
+                fl_miui_cmd_run update-rule "$_yp" "fullRule::default" >/dev/null 2>&1 ;;
         esac
     fi
     am force-stop "$_yp" >/dev/null 2>&1
@@ -3255,12 +3278,14 @@ fl_embed_check() {   # $1 = paket  -> "orta|<gen>x<yuk>" | "tam" | "?"
             blk { print }' | head -n 60)
     fi
     if [ -z "$_blk" ]; then
+        # Surec calismiyorsa dogrudan kapali don (cached task sinirlari yaniltmasin)
+        if [ -z "$(pidof "$_p" 2>/dev/null)" ]; then
+            echo "kapali"; return
+        fi
         _ad=$(dumpsys activity activities 2>/dev/null)
         if [ -n "$_ad" ]; then
             if ! printf '%s\n' "$_ad" | grep -qF "$_p"; then
-                # surec yasiyor ama aktivite gorunmuyorsa "kapali" DEME
-                if [ -n "$(pidof "$_p" 2>/dev/null)" ]; then echo "?" ; return; fi
-                echo "kapali"; return
+                echo "?" ; return
             fi
             _ab=$(printf '%s\n' "$_ad" | grep -F "$_p" -A 15 | grep -E 'bounds=\[|mBounds=' | head -n 1)
             _geo=$(printf '%s' "$_ab" | sed 's/[^0-9]/ /g' | awk '{ if (NF >= 4) print $1","$2","$3","$4 }')
@@ -3956,6 +3981,12 @@ fl_force_apply() {
                         fl_compat_one "$_fp" yes >/dev/null 2>&1
                         _lb=$(fl_change_state "$COMPAT_ID" "$_fp" 2>/dev/null); [ -n "$_lb" ] || _lb=unknown
                         _mb=ayar-kapali ;;
+                    *)
+                        # v2.24.0: MIUI kuralina ek olarak Android FORCE_RESIZE_APP (letterbox) da aninda acilsin
+                        if [ "${COMPAT_MODE:-smart}" != "off" ] && [ "$COMPAT_FORCE_RESIZE" = "true" ]; then
+                            fl_compat_one "$_fp" no >/dev/null 2>&1
+                            _lb=$(fl_change_state "$COMPAT_ID" "$_fp" 2>/dev/null); [ -n "$_lb" ] || _lb=unknown
+                        fi ;;
                 esac
                 am force-stop "$_fp" >/dev/null 2>&1
                 fl_log "force-apply(miui): $_fp kural=$_kr canli=$_can motor=$_mt letterbox=$_lb"

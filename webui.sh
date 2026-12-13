@@ -191,9 +191,16 @@ set)  # set <paket> <force|never|auto>
     fl_pkg_installed "$_p" >/dev/null 2>&1
     if [ "$?" = "1" ]; then echo "HATA|paket-kurulu-degil: $_p"; exit 1; fi
     case "$_v" in
-        force) fl_list_add "$FL_FORCE" "$_p"; fl_list_del "$FL_NEVER" "$_p" ;;
-        never) fl_list_add "$FL_NEVER" "$_p"; fl_list_del "$FL_FORCE" "$_p" ;;
-        auto)  fl_list_del "$FL_FORCE" "$_p"; fl_list_del "$FL_NEVER" "$_p" ;;
+        force)
+            fl_list_add "$FL_FORCE" "$_p"; fl_list_del "$FL_NEVER" "$_p"
+            # v2.24.0: yatay zorlaninca eski "dikey" ozel yon kilidi varsa temizle (catismasin)
+            [ "$(fl_yon_get "$_p")" = "dikey" ] && fl_yon_del "$_p" ;;
+        never)
+            fl_list_add "$FL_NEVER" "$_p"; fl_list_del "$FL_FORCE" "$_p"
+            fl_yon_del "$_p" ;;
+        auto)
+            fl_list_del "$FL_FORCE" "$_p"; fl_list_del "$FL_NEVER" "$_p"
+            fl_yon_del "$_p" ;;
         *) echo "HATA|gecersiz deger: $_v"; exit 1 ;;
     esac
     # v2.8 BUYUK DUZELTME: "dokunma/otomatik" secilince once uygulanmis
@@ -285,6 +292,18 @@ yon)  # yon <paket> dikey|yatay|serbest
                 echo "HATA|paket-kurulu-degil: $_yp"; exit 1
             fi
             _yr=$(fl_yon_write "$_yp" "$_yv" 2>/dev/null); _yrc=$?
+            # v2.24.0: ozel yon (dikey/yatay) canli olarak watch.sh tarafindan uygulanir ->
+            # izleyici kapaliysa otomatik baslat (kullanici ekstra ayar aramasin).
+            if [ "$_yrc" = "0" ] && [ "$_yv" != "serbest" ] && [ "$(fl_watch_on)" != "acik" ]; then
+                cfg_set WATCH_FULLSCREEN true
+                rm -f "$FL_DIR/watch.pid" 2>/dev/null
+                [ -x "$MODDIR/watch.sh" ] || chmod 0755 "$MODDIR/watch.sh" 2>/dev/null
+                if command -v setsid >/dev/null 2>&1; then
+                    setsid sh "$MODDIR/watch.sh" >/dev/null 2>&1 < /dev/null &
+                else
+                    ( trap "" HUP; sh "$MODDIR/watch.sh" >/dev/null 2>&1 < /dev/null & )
+                fi
+            fi
             printf '%s\n' "$_yr"
             fl_cache_update_one "$_yp"
             [ "$_yrc" = "0" ] || exit 1
@@ -404,6 +423,9 @@ revert-all)   # her seyi geri al + dogrula (tek dugme)
     fl_list_clear "$FL_FORCE" 2>/dev/null
     fl_list_clear "$FL_APPMODE" 2>/dev/null
     fl_list_clear "$FL_MB_LIST" 2>/dev/null
+    : > "$FL_ORIENT_LIST" 2>/dev/null
+    : > "$FL_ORIENT_BAK" 2>/dev/null
+    rm -f "$FL_DIR/watch_base.state" 2>/dev/null
     : > "$FL_WANT" 2>/dev/null
     _x=/data/misc/appcompat/compat_framework_overrides.xml
     # v2.14: overrides XML'i sifirdan YAZILMAZ; kurulumda yedeği alinmis
@@ -569,7 +591,8 @@ verify)   # verify <paket> : TAHMIN YOK - sistemden gercek durum
     [ -n "$_p" ] || { echo "HATA|paket yok"; exit 1; }
     echo "paket|$_p"
     _lb=$(fl_change_state "$COMPAT_ID" "$_p")
-    echo "letterbox|$_lb|$(fl_compat_status_get "$_p")"
+    echo "letterbox|$_lb"
+    echo "letterbox_durum|$(fl_compat_status_get "$_p")"
     # v2.13: degerin HANGI kaynaktan okundugu (am / platform_compat / xml)
     echo "letterbox_kaynak|$(fl_change_state_src "$COMPAT_ID" "$_p" | cut -d'|' -f2-)"
     for _id in $FL_AM_LIST; do
@@ -623,6 +646,8 @@ appmode)  # appmode <paket> <on|off>   -> "ekrana yay" (komple yatay/tam ekran)
     esac
     case "$_v" in
         on|1|true)
+            fl_list_del "$FL_NEVER" "$_p"
+            [ "$(fl_yon_get "$_p")" = "dikey" ] && fl_yon_del "$_p"
             fl_appmode_add "$_p"
             _r=$(fl_appmode_apply "$_p" 2>/dev/null)
             case "$_r" in
