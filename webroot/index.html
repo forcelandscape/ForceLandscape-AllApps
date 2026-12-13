@@ -1090,7 +1090,7 @@ function yonBtns(a){
   return b("ortada","▯","ortada","Yatay tablette ekranın TAM ORTASINDA telefon sütunu olarak aç (MIUI orta sütun)")
        + b("dikey","▮","dikey","Bu uygulamayı açıldığında ekranı GERÇEKTEN DİKEYE döndür")
        + b("yatay","▬","yatay kilit","Bu uygulamayı açıldığında GERÇEKTEN YATAYA kilitle")
-       + b("serbest","⤢","serbest","Özel yön kilidi yok; tabletin genel yön ayarını takip eder");
+       + b("serbest","↺","serbest","Özel yön kilidi yok; tabletin genel yön ayarını takip eder");
 }
 function appRow(a){
   const badges = [];
@@ -1659,7 +1659,7 @@ async function setYon(pkg, val){
     toast("olmadı: " + hata);
   }
   busyEnd();
-  try{ await loadYon(); await loadApps(); await loadStatus(); }catch(e){}
+  try{ await loadApps(); await loadStatus(); }catch(e){}
   await render();
   await refreshOpenSheet(pkg, true);
 }
@@ -1683,7 +1683,6 @@ async function setApp(pkg, val){
     } else {
       sonuc = (val === "never" ? "dokunma — katman geri alındı" : "otomatik");
     }
-    await loadYon();
     await loadApps();
     await loadStatus();
   }catch(e){ sonuc = "hata: " + (e.message || e); }
@@ -1701,8 +1700,8 @@ async function setAppMode(pkg, on){
     const r = await out("appmode " + sq(pkg) + " " + (on ? "on" : "off"));
     const bad = String(r||"").split("\n").find(l => l.startsWith("HATA"));
     if(bad) throw new Error(bad.replace("HATA|",""));
-    await loadYon();
     await loadApps();
+    await loadStatus();
     let gercek = "";
     try{ const v = kvParse(await out("verify " + sq(pkg))); gercek = v.pencere || ""; }catch(e){}
     if(on){
@@ -1855,11 +1854,14 @@ async function openAppSheet(pkg){
       <button class="sm act ${YON[pkg]==="yatay"?"on":""}" data-yon="${esc(pkg)}" data-yonval="yatay"
         title="Bu uygulamayı YATAYA kilitle">▬ yatay kilit</button>
       <button class="sm act ${(!YON[pkg]||YON[pkg]==="serbest")?"on":""}" data-yon="${esc(pkg)}" data-yonval="serbest"
-        title="Özel yön kilidi yok; tabletin genel yön ayarını takip eder">⤢ serbest</button>
+        title="Özel yön kilidi yok; tabletin genel yön ayarını takip eder">↺ serbest</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="hint" style="align-self:center">siyah bant / oran:</span>
       <button class="sm act ${(APPS.find(x=>x.pkg===pkg)||{}).am?"on":""}"
         data-appmode="${esc(pkg)}" data-am="${(APPS.find(x=>x.pkg===pkg)||{}).am?"1":"0"}"
-        title="Ekrana yay: sağ-sol bantları kaldırır, tam ekran"><span class="ic">⤢</span><span class="cap">ekrana yay</span></button>
-      <span class="hint" style="flex-basis:100%">DİKEY/YATAY kilit: MIUI kural dosyasına yazılır ve <b>dosyadan geri okunarak doğrulanır</b>; uygulama otomatik kapatılır.</span>
+        title="Ekrana yay: 16:9 / sadece dikey oran kısıtını kaldırır, siyah bantları yok eder"><span class="ic">⤢</span><span class="cap">ekrana yay (siyah bantları kaldır)</span></button>
+      <span class="hint" style="flex-basis:100%"><b>özel yön</b> uygulamanın yönünü/sütununu seçer (<code>serbest</code> = özel kilit yok); <b>ekrana yay</b> ise oyun/uygulamanın en-boy oranı kısıtını kaldırıp siyah kenar boşluklarını yok eder.</span>
     </div>
     <div class="sep"></div>
     <div class="row">
@@ -2532,7 +2534,7 @@ document.addEventListener("click", async ev=>{
     if(host) host.innerHTML = `<pre class="hint mono" style="white-space:pre-wrap;margin:0">${esc(metin)}</pre>`
       + `<div class="${hukum === "CALISIYOR" ? "okbox" : "warnbox"}" style="margin-top:9px">HÜKÜM: <b>${esc(hukum)}</b> — ${esc(sebep)}</div>`
       + (hukum !== "CALISIYOR" ? `<div class="hint" style="margin-top:6px">Olmadıysa: <b>Ayarlar → Rapor oluştur</b> ve dosyayı gönder; ayrıca bir kez yeniden başlatıp tekrar dene.</div>` : "");
-    try{ await loadYon(); await loadApps(); await loadStatus(); }catch(e){}
+    try{ await loadApps(); await loadStatus(); }catch(e){}
     await render();
     await refreshOpenSheet(pkg2, false);
     return;
@@ -2572,7 +2574,7 @@ document.addEventListener("click", async ev=>{
       LAST_OP = "mailbox kapatıldı: " + d.mailbox;
     }catch(e){ toast("olmadı: " + (e.message || e)); }
     busyEnd();
-    try{ await loadYon(); await loadApps(); await loadStatus(); }catch(e){}
+    try{ await loadApps(); await loadStatus(); }catch(e){}
     await render();
     await refreshOpenSheet(d.mailbox, true);
     return;

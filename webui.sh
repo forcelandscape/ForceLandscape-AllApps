@@ -663,6 +663,7 @@ appmode)  # appmode <paket> <on|off>   -> "ekrana yay" (komple yatay/tam ekran)
     case "$_v" in
         on|1|true)
             fl_list_del "$FL_NEVER" "$_p"
+            fl_list_add "$FL_FORCE" "$_p"
             case "$(fl_yon_get "$_p")" in dikey|ortada) fl_yon_del "$_p" ;; esac
             fl_appmode_add "$_p"
             _r=$(fl_appmode_apply "$_p" 2>/dev/null)
