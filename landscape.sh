@@ -2140,10 +2140,10 @@ fl_dark_del() {   # $1 paket
 }
 fl_dark_miui_flag() {   # $1 paket  $2 true|false
     FL_CTX=fl_dark_miui_flag; FL_LINE=${LINENO:-0}
-    _dp=$1; _dv=$2
-    [ -n "$_dp" ] || return 0
-    settings put system last_app_dark_mode_pkg "${_dp}:${_dv}" >/dev/null 2>&1
-    if [ "$_dv" = "true" ]; then
+    _dmp=$1; _dmv=$2
+    [ -n "$_dmp" ] || return 0
+    settings put system last_app_dark_mode_pkg "${_dmp}:${_dmv}" >/dev/null 2>&1
+    if [ "$_dmv" = "true" ]; then
         settings put system dark_mode_enable 1 >/dev/null 2>&1
         cmd uimode night yes >/dev/null 2>&1
     fi
