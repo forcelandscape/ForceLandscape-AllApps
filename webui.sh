@@ -410,6 +410,11 @@ revert-all)   # her seyi geri al + dogrula (tek dugme)
     # baslangic (.fl.bak) geri konur. Eski kod head'i silip modulden
     # once sistemde var olan override'lari da yok ediyordu.
     [ -f "${_x}.fl.bak" ] && cp -f "${_x}.fl.bak" "$_x" 2>/dev/null
+    # v2.24.0: hepsini geri alinca olasi yon kilidini de serbest birak (sensor acik)
+    wm fixed-to-user-rotation -d 0 disabled >/dev/null 2>&1
+    settings put system accelerometer_rotation 1 >/dev/null 2>&1
+    wm user-rotation free >/dev/null 2>&1
+    fl_state_set mode sensor
     echo "temizlenen|$_n"
     if [ -n "$_hata" ]; then
         echo "HATA|kalan:${_hata#,}"
@@ -1186,7 +1191,8 @@ apply-chunk) # apply-chunk <paket-sayisi> [ilk|devam]
     FL_CHUNK_LIMIT=$_c
     FL_FAST=1
     FL_FIRST=1
-    case "$3" in devam) FL_SKIP_ORIENT=1 ;; *) FL_SKIP_ORIENT=0 ;; esac
+    # v2.24.0: Letterbox parcali uygulamasi kullanicinin mevcut yon/sensor ayarini ezmesin
+    FL_SKIP_ORIENT=1
     fl_apply > /dev/null 2>&1
     fl_progress_read
     echo "devam|${CHUNK_MORE:-0}"

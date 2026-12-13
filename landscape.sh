@@ -621,11 +621,12 @@ fl_lock_landscape() {
     fi
 
     # KAPALI DONGU DOGRULAMA: ekran gercekten yatay mi?
+    # v2.24.0: YALNIZCA yatay acilari (1 ve 3) dene; asla 0 veya 2 (dikey!) aciya kilitleme.
     _base=$ROTATION
-    _i=0
-    while [ "$_i" -lt 4 ]; do
-        _ang=$(( (_base + _i) % 4 ))
-        if [ "$_i" -gt 0 ]; then
+    case "$_base" in 1|3) : ;; *) _base=1 ;; esac
+    ROTATION=$_base
+    for _ang in $_base $(( (_base + 2) % 4 )); do
+        if [ "$_ang" != "$ROTATION" ]; then
             ROTATION=$_ang
             fl_run wm user-rotation lock "$ROTATION"
             if [ "$SETTINGS_FALLBACK" = "true" ]; then
@@ -640,14 +641,19 @@ fl_lock_landscape() {
             return 0
         fi
         if [ "$_rc" = "2" ]; then
-            fl_log "  dogrulama: ekran boyutu okunamadi, aci dogrulanamadi (aci=$ROTATION)"
+            fl_log "  dogrulama: ekran boyutu okunamadi, aci=$ROTATION korundu"
             return 0
         fi
-        fl_log "  dogrulama: aci=$ROTATION yatay degil (cur=$(fl_cur_size)) -> sonraki aci"
-        _i=$((_i + 1))
+        fl_log "  dogrulama: aci=$ROTATION yatay degil (cur=$(fl_cur_size))"
     done
-    fl_log "  dogrulama: 4 aci da yatay sonuc vermedi - ROM farkli davraniyor"
-    return 1
+    # Kilit ekraninda cur=1800x2880 olabilir -> aciyi dikey (0) yapma, yatay aci $_base'i koru
+    ROTATION=$_base
+    fl_run wm user-rotation lock "$ROTATION"
+    if [ "$SETTINGS_FALLBACK" = "true" ]; then
+        fl_run settings put system user_rotation "$ROTATION"
+    fi
+    fl_log "  dogrulama: kilit ekrani/uyku nedeniyle yatay olculemedi; aci=$_base korundu"
+    return 0
 }
 
 # ---------- letterbox: uygulama bazli FORCE_RESIZE_APP -------
@@ -2942,12 +2948,18 @@ fl_kesin() {   # $1 paket -> ADIM satirlari + SONUC satiri
 
 fl_screen_size() {
     FL_CTX=fl_screen_size; FL_LINE=${LINENO:-0}
+    # v2.24.0: once gercek anlik ekran olcusunu (cur=2880x1800) al;
+    # wm size her zaman fiziksel dikey olcuyu (1800x2880) doner ve task resize'i bozar.
+    _cs=$(fl_cur_size 2>/dev/null)
+    case "$_cs" in
+        [0-9]*x[0-9]*) echo "$_cs"; return 0 ;;
+    esac
     _ss=$(wm size 2>/dev/null | tr -d '\r' | awk '/Override size:/{print $3} /Physical size:/{p=$3} END{if(!p) p=""; print p}' | head -n 1)
     _so=$(wm size 2>/dev/null | tr -d '\r' | awk '/Override size:/{print $3; exit}')
     [ -n "$_so" ] && _ss=$_so
     case "$_ss" in
         [0-9]*x[0-9]*) echo "$_ss" ;;
-        *)             fl_cur_size 2>/dev/null || echo "" ;;
+        *)             echo "" ;;
     esac
 }
 
@@ -3497,13 +3509,11 @@ fl_revert_pkg() {   # $1 = paket  [$2 = "never" ise dokunma listesine ekle]
     fl_xml_drop_pkg "$_rv"
     fl_appmode_clear "$_rv" > /dev/null 2>&1   # v2.19: oran katmani da geri alinir (eksikti!)
     _mclr=$(fl_miui_clear "$_rv")          # v2.11+v2.20: mailbox/yatay kural + canli (tam|kismi|fail)
-    # v2.19: MIUI dosyalarinda satirimiz KALDI mi diye GERI OKU.
-    # Kalmissa "temiz" demek yalan olur -> HATA don.
+    # v2.24.0: yalnizca yazilabilir /data/system XML dosyalarinda satir kaldi mi diye bak;
+    # /product/etc/*.xml salt-okunur ROM dosyasidir, silinemez ve sahte revert-all hatasi uretir.
     _mkalan=""
     for _mf in /data/system/cloudFeature_fixed_orientation_list.xml \
-               /data/system/cloudFeature_embedded_rules_list.xml \
-               /product/etc/fixed_orientation_list.xml \
-               /product/etc/embedded_rules_list.xml; do
+               /data/system/cloudFeature_embedded_rules_list.xml; do
         [ -f "$_mf" ] || continue
         [ -n "$(fl_pkg_line "$_mf" "$_rv" 2>/dev/null)" ] && _mkalan="$_mkalan $_mf"
     done
@@ -3821,12 +3831,11 @@ fl_apply_orientation() {
     _ig=$(fl_rotation_lock_on)
     _mode=$_om
     if [ "$_mode" = "auto" ]; then
-        if [ "$_ig" = "acik" ]; then _mode=sensor; else _mode=lock; fi
+        # v2.24.0: auto modu ASLA sensoru kapatip lock moduna dusmez (kilit ekraninda
+        # ignore-orientation gecici false donebilir). Her zaman sensor serbest kalir.
+        _mode=sensor
     elif [ "$_mode" = "sensor" ] && [ "$_ig" = "kapali" ]; then
-        # v2.23: "sensor" icin ignore-orientation SART. Reddedildiyse
-        # sessizce kilit moduna gecmek yerine NEDEN oldugunu soyle.
-        fl_log "  UYARI: ignore-orientation reddedildi -> kilit moduna geciliyor"
-        _mode=lock
+        fl_log "  NOT: ignore-orientation su an kapali (uyku/kilit ekrani olabilir), yine de sensor serbest tutuluyor"
     fi
     case "$_mode" in
         lock)   fl_lock_landscape ;;
@@ -3956,7 +3965,7 @@ fl_apply() {
 
     # 1) Uygulamalarin "sadece dikey" istegini yok say
     FL_IGN_OK=unknown
-    if [ "$IGNORE_ORIENTATION" = "true" ]; then
+    if [ "$ROTATION_MODE" != "off" ] && [ "$IGNORE_ORIENTATION" = "true" ]; then
         for _d in $DISPLAYS; do
             fl_run wm set-ignore-orientation-request -d "$_d" true \
                 || fl_run wm set-ignore-orientation-request true
@@ -3995,21 +4004,18 @@ fl_apply() {
     fl_run settings put global force_resizable_activities 1
     fl_run settings put global enable_non_resizable_multi_window 1
 
-    # 3) Mod secimi
+    # 3) Mod secimi (v2.24.0: auto modu ASLA gizlice lock moduna dusup sensoru kapatmaz!)
     _mode=$ROTATION_MODE
     case "$_mode" in
         auto)
-            if [ "$FL_IGN_OK" = "yes" ]; then _mode=sensor; else _mode=lock; fi
+            _mode=sensor
             ;;
         sensor)
-            if [ "$FL_IGN_OK" = "no" ]; then
-                fl_log "  UYARI: ROM ignore-orientation istegini kabul etmiyor -> SENSOR modu bosuna olur, GARANTILI KILIT'e geciliyor"
-                _mode=lock
-            fi
+            [ "$FL_IGN_OK" = "no" ] && fl_log "  NOT: ignore-orientation su an kapali (uyku/kilit ekrani olabilir), sensor serbest tutuluyor"
             ;;
         lock|off) : ;;
-        *) fl_log "  UYARI: bilinmeyen ROTATION_MODE='$_mode' -> kilit modu kullaniliyor"
-           _mode=lock ;;
+        *) fl_log "  UYARI: bilinmeyen ROTATION_MODE='$_mode' -> sensor modu kullaniliyor"
+           _mode=sensor ;;
     esac
     FL_MODE=$_mode
     fl_log "  uygulanan mod=$FL_MODE"
