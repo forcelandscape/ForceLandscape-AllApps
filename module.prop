@@ -1,0 +1,7 @@
+id=force_landscape_all
+name=Force Landscape - All Apps
+version=v2.24.0
+versionCode=43
+updateJson=https://github.com/forcelandscape/ForceLandscape-AllApps/releases/latest/download/update.json
+author=forcelandscape
+description=MIUI 14 / Android 13+ tam uyumlu yatay ekran & letterbox modulu. v2.24.0: platform_compat gercek okuma, MIUI 14 dump-rule/clear-fixedOri/update-rule duzeltmesi, pkg_meta toybox awk duzeltmesi, ignoreOrientationRequest izleyici korumasi ve SukiSU Ultra WebUI uyumu.
