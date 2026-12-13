@@ -765,12 +765,13 @@ stop) # stop <paket> : uygulamayi tamamen kapat (yeni ayar bir sonraki acilista 
     ;;
 
 # ------------------------------------------------------------
-repair) # repair [saniye] : kalan paketlere letterbox ayarini uygula
+repair) # repair [saniye] : kalan veya hatali paketlere letterbox ayarini uygula
     _b=${2:-180}
     case "$_b" in ''|*[!0-9]*) _b=180 ;; esac
     _obal=$COMPAT_BUDGET
     COMPAT_BUDGET=$_b
     FL_FIRST=0
+    FL_SKIP_ORIENT=1
     fl_compat_batch > /dev/null 2>&1
     COMPAT_BUDGET=$_obal
     echo "OK|$(fl_compat_summary)"

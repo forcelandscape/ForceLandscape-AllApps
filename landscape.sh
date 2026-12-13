@@ -1320,11 +1320,50 @@ fl_compat_targets() {
 fl_compat_left() {
     FL_CTX=fl_compat_left; FL_LINE=${LINENO:-0}
     if [ -f "$FL_TARGETS" ]; then
-        _l=$(awk 'NR==FNR { h[$0] = 1; next } NF && !($0 in h)' "$FL_DONE" "$FL_TARGETS" 2>/dev/null | grep -c .)
+        [ -f "$FL_DONE" ]  || : > "$FL_DONE" 2>/dev/null
+        [ -f "$FL_CSTAT" ] || : > "$FL_CSTAT" 2>/dev/null
+        _l=$(awk -F'\t' -v fd="$FL_DONE" -v fc="$FL_CSTAT" '
+            FILENAME == fd { d[$0] = 1; next }
+            FILENAME == fc { if ($2 == "fail" && $3 != "geri-alindi") f[$1] = 1; next }
+            NF && (!($0 in d) || ($0 in f)) { c++ }
+            END { print c + 0 }
+        ' "$FL_DONE" "$FL_CSTAT" "$FL_TARGETS" 2>/dev/null)
         echo "${_l:-0}"
         return 0
     fi
     echo 0
+}
+
+# v2.24.0: compat_applied.txt (FL_DONE) ile compat_status.txt (FL_CSTAT) arasindaki
+# tutarsizliklari temizler:
+#   - CSTAT'ta "fail" (geri-alindi haric) gorunen paketler FL_DONE'dan cikarilir ki
+#     repair / apply-chunk bunlari gercekten yeniden uygulayabilsin.
+#   - Kuyrukta olmayan (kaldirilmis) veya artik hedef olmayan paketlerin eski
+#     "fail" kayitlari CSTAT'tan dusurulur (hayalet hata birikmez).
+fl_compat_reconcile() {
+    FL_CTX=fl_compat_reconcile; FL_LINE=${LINENO:-0}
+    [ -f "$FL_DONE" ]  || : > "$FL_DONE" 2>/dev/null
+    [ -f "$FL_CSTAT" ] || : > "$FL_CSTAT" 2>/dev/null
+    if [ -s "$FL_DONE" ]; then
+        awk -F'\t' -v fq="$FL_QUEUE" -v fc="$FL_CSTAT" '
+            FILENAME == fq { q[$0] = 1; next }
+            FILENAME == fc { if ($2 == "fail") bad[$1] = 1; next }
+            NF && ($0 in q) && !($0 in bad) { print $0 }
+        ' "$FL_QUEUE" "$FL_CSTAT" "$FL_DONE" 2>/dev/null > "$FL_DONE.tmp"
+        mv -f "$FL_DONE.tmp" "$FL_DONE" 2>/dev/null
+    fi
+    if [ -s "$FL_CSTAT" ] && [ -f "$FL_TARGETS" ]; then
+        awk -F'\t' -v fq="$FL_QUEUE" -v ft="$FL_TARGETS" '
+            FILENAME == fq { q[$0] = 1; next }
+            FILENAME == ft { t[$0] = 1; next }
+            NF {
+                if (!($1 in q)) next
+                if ($2 == "fail" && $3 != "geri-alindi" && !($1 in t)) next
+                print $0
+            }
+        ' "$FL_QUEUE" "$FL_TARGETS" "$FL_CSTAT" 2>/dev/null > "$FL_CSTAT.tmp"
+        mv -f "$FL_CSTAT.tmp" "$FL_CSTAT" 2>/dev/null
+    fi
 }
 
 # ---------- compat: letterbox katmani (v2.1) ------------------
@@ -1572,6 +1611,7 @@ fl_compat_batch() {
         return 0
     fi
     fl_compat_targets
+    fl_compat_reconcile
     _tgt=$(grep -c . "$FL_TARGETS" 2>/dev/null)
     fl_log "compat: kuyruk $(grep -c . "$FL_QUEUE" 2>/dev/null) paket, hedef ${_tgt:-0} paket"
 
@@ -3507,6 +3547,12 @@ fl_revert_pkg() {   # $1 = paket  [$2 = "never" ise dokunma listesine ekle]
     [ -n "$_rv" ] || return 1
     _r=$(fl_reset_pkg_ids "$_rv")          # 4 saglayici + dogrulama
     fl_xml_drop_pkg "$_rv"
+    # v2.24.0: platform_compat sifirlandiysa FL_DONE'dan hemen dus; sonraki bir adim
+    # basarisiz olsa bile paket "uygulanmis" sanilip onarima takilmasin.
+    if [ "$_r" = "temiz" ] && [ -f "$FL_DONE" ]; then
+        grep -vx "$_rv" "$FL_DONE" > "$FL_DONE.tmp" 2>/dev/null
+        mv -f "$FL_DONE.tmp" "$FL_DONE" 2>/dev/null
+    fi
     fl_appmode_clear "$_rv" > /dev/null 2>&1   # v2.19: oran katmani da geri alinir (eksikti!)
     _mclr=$(fl_miui_clear "$_rv")          # v2.11+v2.20: mailbox/yatay kural + canli (tam|kismi|fail)
     # v2.24.0: yalnizca yazilabilir /data/system XML dosyalarinda satir kaldi mi diye bak;
