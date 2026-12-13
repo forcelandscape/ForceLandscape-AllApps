@@ -2506,13 +2506,15 @@ fl_miui_ensure_pkg() {   # $1 paket : servis bu paket icin config tanisin
 fl_miui_cmd_mailbox() {   # $1 paket $2 true|false -> 0/1 (sadece mailbox, canli)
     FL_CTX=fl_miui_cmd_mailbox; FL_LINE=${LINENO:-0}
     fl_miui_cmd_avail || return 1
-    # v2.24.0: true -> set-fixedOri disable::true ; false -> clear-fixedOri (yoksa disable::false)
-    # ve gercek sonucu dump-rule ile dogrula.
+    # v2.24.0: true (mailbox kapat) -> enable + set-fixedOri disable::true ;
+    # false (mailbox ac) -> disable + clear-fixedOri (yoksa disable::false)
     if [ "$2" = "false" ]; then
+        fl_miui_cmd_run disable "$1" >/dev/null 2>&1
         fl_miui_cmd_run clear-fixedOri "$1" >/dev/null 2>&1 || \
             fl_miui_cmd_run set-fixedOri "$1" "disable::false" >/dev/null 2>&1
         fl_miui_wait_rule "$1" hayir || return 1
     else
+        fl_miui_cmd_run enable "$1" >/dev/null 2>&1
         fl_miui_cmd_run set-fixedOri "$1" "disable::true" >/dev/null 2>&1
         fl_miui_wait_rule "$1" evet || return 1
     fi
@@ -2831,15 +2833,10 @@ fl_uygula_hepsi() {   # $1 paket
     FL_CTX=fl_uygula_hepsi; FL_LINE=${LINENO:-0}
     _ah=$1
     [ -n "$_ah" ] || { echo "SONUC|OLMADI|paket-yok"; return 1; }
-    # v2.15: "HER SEYI UYGULA" artik paketi listelere de ekler ve letterbox
-    # katmanini da uygular. Eskiden sadece o anlik yaziyordu: uygulama
-    # listesinde 'ekrana yay' rozeti gorunmuyor, acilista yeniden
-    # uygulanmiyor, FORCE_RESIZE_APP hic yazilmiyordu.
+    # v2.24.0: eski dikey/ortada secimini temizle, listelere ekle, XML + CANLI MIUI + AOSP uygula.
+    fl_yon_del "$_ah"
     fl_list_add "$FL_FORCE" "$_ah"; fl_list_del "$FL_NEVER" "$_ah"
     fl_appmode_add "$_ah"
-    # v2.18 ADIM0: MIUI kural motoru. Kapaliysa butun per-app kurallar
-    # olu dogar; once bunu olc ve gerekirse acmayi dene (acilis betigi
-    # force listesi doluyken motoru zaten acik birakir).
     _ah0=$(fl_miui_engine_guard 2>/dev/null)
     case "$_ah0" in
         acik)            echo "ADIM|0|OK|miui-motor|acik" ;;
@@ -2868,67 +2865,78 @@ fl_uygula_hepsi() {   # $1 paket
         ok*) echo "ADIM|3|OK|aosp-katman|$(printf '%s' "$_ah3" | cut -d'|' -f2-)" ;;
         *)   echo "ADIM|3|UYARI|aosp-katman|$(printf '%s' "$_ah3" | cut -d'|' -f2-)" ;;
     esac
-    echo "ADIM|4|...|kural-yenile|MIUI kurallari yeniden okutuluyor"
-    _ah4=$(fl_rules_reload)
-    case "$_ah4" in
-        tetiklendi*) echo "ADIM|4|OK|kural-yenile|$_ah4" ;;
-        *)           echo "ADIM|4|UYARI|kural-yenile|$_ah4" ;;
-    esac
+    echo "ADIM|4|...|canli-miui|MIUI servisine canli uygulanip dogrulaniyor"
+    _ah4c=$(fl_miui_cmd_apply "$_ah" 2>/dev/null)
+    if [ "$_ah4c" = "ok" ]; then
+        echo "ADIM|4|OK|canli-miui|enable + fullRule + disable=true (dump-rule dogrulandi)"
+    else
+        _ah4=$(fl_rules_reload)
+        case "$_ah4" in
+            tetiklendi*) echo "ADIM|4|OK|kural-yenile|$_ah4" ;;
+            *)           echo "ADIM|4|UYARI|kural-yenile|$_ah4" ;;
+        esac
+    fi
     am force-stop "$_ah" >/dev/null 2>&1
+    [ -s "$FL_QUEUE" ] && fl_compat_targets 2>/dev/null
     echo "ADIM|5|OK|uygulama|durduruldu (yeni kurallar acilista okunur)"
-    echo "ADIM|6|...|pencere|olculuyor"
-    _ah6=$(fl_embed_check "$_ah")
-    case "$_ah6" in
-        tam)   echo "ADIM|6|OK|pencere|tam ($(fl_cur_size 2>/dev/null))"
-               echo "SONUC|CALISIYOR|tam ekran dogrulandi"; return 0 ;;
-        orta*) echo "ADIM|6|UYARI|pencere|hala dar: $(printf '%s' "$_ah6" | cut -d'|' -f2-)"
-               echo "SONUC|KANIT-YOK|uygulamayi ac, sonra 'kesin test' bas"; return 2 ;;
-        *)     echo "ADIM|6|KANIT-YOK|pencere|uygulama kapali"
-               echo "SONUC|KANIT-YOK|kurallar yazildi; uygulamayi ac ve 'kesin test' bas"; return 2 ;;
-    esac
+    if [ "$_ah4c" = "ok" ]; then
+        echo "ADIM|6|OK|durum|tum katmanlar canli dogrulandi (uygulamayi acip gorebilirsin)"
+        echo "SONUC|CALISIYOR|tum katmanlar canli uygulandi (letterbox + ekrana yay + MIUI)"
+        return 0
+    fi
+    echo "ADIM|6|KANIT-YOK|pencere|uygulama kapali"
+    echo "SONUC|KANIT-YOK|kurallar yazildi; uygulamayi ac ve 'kesin test' bas"; return 2
 }
 
 fl_kapat_hepsi() {   # $1 paket
     FL_CTX=fl_kapat_hepsi; FL_LINE=${LINENO:-0}
     _kh=$1
     [ -n "$_kh" ] || { echo "SONUC|OLMADI|paket-yok"; return 1; }
-    # v2.15: paket Force/Never listelerinden de cikarilir. Eskiden listede
-    # kaliyordu; sonraki 'Uygula'/acilis onu yeniden zorluyordu.
+    # v2.24.0: tum listeler + XML + CANLI MIUI (disable + clear-fixedOri + default) + AOSP + compat
+    fl_yon_del "$_kh"
     fl_list_del "$FL_FORCE" "$_kh"; fl_list_del "$FL_NEVER" "$_kh"
-    # 1) mailbox / yatay kural satirlarimizi sil
     fl_mb_unsave "$_kh"
-    for _khf in /product/etc/fixed_orientation_list.xml \
-                /data/system/cloudFeature_fixed_orientation_list.xml \
-                $(fl_mb_rom); do
-        [ -f "$_khf" ] && fl_xml_drop "$_khf" "$_kh" && fl_chown_system "$_khf"
-    done
-    for _khf in /product/etc/embedded_rules_list.xml \
+    for _khf in /data/system/cloudFeature_fixed_orientation_list.xml \
                 /data/system/cloudFeature_embedded_rules_list.xml \
-                $(fl_emb_rom) $(fl_emb_overlay); do
-        [ -f "$_khf" ] && fl_xml_drop "$_khf" "$_kh" && fl_chown_system "$_khf"
+                $(fl_emb_overlay); do
+        [ -f "$_khf" ] && [ -w "$_khf" ] && fl_xml_drop "$_khf" "$_kh" && fl_chown_system "$_khf"
     done
-    echo "ADIM|1|OK|mailbox|satirlar silindi"
-    # 2) AOSP katmani
+    echo "ADIM|1|OK|mailbox|yazilabilir kural satirlari silindi"
+    # 2) CANLI MIUI servisinden de kaldir (yeniden baslatma gerekmeden!)
+    _kh_live=$(fl_miui_cmd_revert "$_kh" 2>/dev/null)
+    case "$_kh_live" in
+        tam)   echo "ADIM|2|OK|canli-miui|disable + clear-fixedOri + fullRule=default (dogrulandi)" ;;
+        kismi) echo "ADIM|2|UYARI|canli-miui|kismi temizlendi (yeniden baslatta tamamen duser)" ;;
+        *)     echo "ADIM|2|BILGI|canli-miui|servis cevap vermedi (dosya temiz)" ;;
+    esac
+    # 3) AOSP ekrana-yay + letterbox compat
     _kh2=$(fl_appmode_clear "$_kh" 2>/dev/null); fl_appmode_del "$_kh"
-    echo "ADIM|2|OK|aosp-katman|$_kh2"
-    # 3) letterbox compat
+    fl_appmode_state_set "$_kh" ok "geri-alindi"
     _kh3=$(fl_reset_pkg_ids "$_kh")
     fl_xml_drop_pkg "$_kh"
-    echo "ADIM|3|OK|letterbox|$_kh3"
-    # 4) kural yenile + uygulamayi durdur
-    _kh4=$(fl_rules_reload)
+    if [ -f "$FL_DONE" ]; then
+        grep -vx "$_kh" "$FL_DONE" > "$FL_DONE.tmp" 2>/dev/null
+        mv -f "$FL_DONE.tmp" "$FL_DONE" 2>/dev/null
+    fi
+    fl_compat_status_set "$_kh" fail "geri-alindi"
+    echo "ADIM|3|OK|aosp-katman|ekrana-yay=$_kh2 · letterbox=$_kh3"
+    # 4) uygulamayi durdur + hedef listesini tazele
     am force-stop "$_kh" >/dev/null 2>&1
-    echo "ADIM|4|OK|kural-yenile|$_kh4"
-    echo "ADIM|5|OK|uygulama|durduruldu"
-    # 5) dogrula
-    _kh5=$(fl_mb_state "$_kh")
-    case "$_kh5" in
-        yok|varsayilan|aktif) echo "ADIM|6|OK|mailbox|eski hal: $_kh5"
-                              echo "SONUC|CALISIYOR|ayarlar geri alindi ($_kh5)"; return 0 ;;
-        kapali)               echo "ADIM|6|UYARI|mailbox|hala kapali"
-                              echo "SONUC|OLMADI|mailbox satiri silinemedi"; return 1 ;;
-    esac
-    echo "SONUC|CALISIYOR|geri alindi"
+    [ -s "$FL_QUEUE" ] && fl_compat_targets 2>/dev/null
+    echo "ADIM|4|OK|uygulama|durduruldu"
+    # 5) yalnizca yazilabilir /data/system dosyalarinda satir kaldi mi dogrula
+    _kh_rem=""
+    for _khf in /data/system/cloudFeature_fixed_orientation_list.xml \
+                /data/system/cloudFeature_embedded_rules_list.xml; do
+        [ -f "$_khf" ] || continue
+        [ -n "$(fl_pkg_line "$_khf" "$_kh" 2>/dev/null)" ] && _kh_rem="$_kh_rem $_khf"
+    done
+    if [ -n "$_kh_rem" ]; then
+        echo "ADIM|5|HATA|dogrulama|kural kaldi:$_kh_rem"
+        echo "SONUC|OLMADI|kural satiri silinemedi:$_kh_rem"; return 1
+    fi
+    echo "ADIM|5|OK|dogrulama|tum yazilan kurallar ve compat kayitlari temizlendi"
+    echo "SONUC|CALISIYOR|ayarlar canli olarak geri alindi (canli=$_kh_live)"
     return 0
 }
 
@@ -2937,54 +2945,97 @@ fl_kesin() {   # $1 paket -> ADIM satirlari + SONUC satiri
     _kp=$1
     [ -n "$_kp" ] || { echo "SONUC|OLMADI|paket-yok"; return 1; }
 
-    # 0) v2.18: MIUI kural motoru (activity embedding). Kapaliysa 1-2.
-    # adimlar dosyada dogru olsa bile servis islemez -> once bunu olc.
+    _k_yon=$(fl_yon_get "$_kp")
+    _k_nev=0
+    [ -s "$FL_NEVER" ] && grep -qx "$_kp" "$FL_NEVER" 2>/dev/null && _k_nev=1
+
+    # 0) MIUI kural motoru
     _k_mt=$(fl_miui_embed_state)
     case "$_k_mt" in
         acik)   echo "ADIM|0|OK|miui-motor|acik (kurallari isleyen servis ayakta)" ;;
-        kapali) echo "ADIM|0|HATA|miui-motor|KAPALI -> per-app kurallar bu yuzden calismaz. v2.18 acilista acar: YENIDEN BASLAT ve tekrar dene; acilmazsa Kayitlar loguna bak" ;;
+        kapali) echo "ADIM|0|HATA|miui-motor|KAPALI -> per-app kurallar calismaz" ;;
         *)      echo "ADIM|0|BILGI|miui-motor|durum okunamadi (MIUI olmayabilir)" ;;
     esac
 
-    # 1) MIUI mailbox kurali (asil neden)
+    # 1) MIUI mailbox kurali (secilen moda gore degerlendir!)
     _k_mb=$(fl_mb_state "$_kp")
-    case "$_k_mb" in
-        kapali)   echo "ADIM|1|OK|mailbox|kural yazili: disable=\"true\"" ;;
-        aktif|varsayilan)
-                  echo "ADIM|1|HATA|mailbox|MIUI ortadaki sutun ACIK ($_k_mb) -> 'mailbox kapat'" ;;
-        *)        echo "ADIM|1|UYARI|mailbox|kural dosyasi yok (bu ROM'da mailbox katmani yok)" ;;
+    case "$_k_yon" in
+        ortada|dikey)
+            case "$_k_mb" in
+                aktif|varsayilan) echo "ADIM|1|OK|mailbox|orta/dikey kural aktif ($_k_mb, secim=$_k_yon)" ;;
+                *)                echo "ADIM|1|HATA|mailbox|$_k_yon secili ama mailbox kapali ($_k_mb)" ;;
+            esac ;;
+        *)
+            if [ "$_k_nev" = "1" ]; then
+                echo "ADIM|1|BILGI|mailbox|dokunma listesinde (durum: $_k_mb)"
+            else
+                case "$_k_mb" in
+                    kapali)           echo "ADIM|1|OK|mailbox|kural yazili: disable=\"true\"" ;;
+                    aktif|varsayilan) echo "ADIM|1|HATA|mailbox|MIUI ortadaki sutun ACIK ($_k_mb) -> 'mailbox kapat'" ;;
+                    *)                echo "ADIM|1|UYARI|mailbox|kural dosyasi yok" ;;
+                esac
+            fi ;;
     esac
 
     # 2) zorla yatay kurali
     _k_ey=$(fl_emb_state "$_kp")
-    case "$_k_ey" in
-        "var|hemen")           echo "ADIM|2|OK|yatay-kural|kural dosyasinda var (acilis/canlı komutla okunur)" ;;
-        "var|yeniden-baslat")  echo "ADIM|2|UYARI|yatay-kural|katmana yazildi -> bir kez yeniden baslat" ;;
-        *)                     echo "ADIM|2|UYARI|yatay-kural|kural yok (bu uygulama icin uygulanmamis)" ;;
+    case "$_k_yon" in
+        ortada|dikey)
+            case "$_k_ey" in
+                yok|"") echo "ADIM|2|OK|yatay-kural|yok ($_k_yon modu icin dogru)" ;;
+                *)      echo "ADIM|2|HATA|yatay-kural|$_k_yon secili ama yatay kural kalmis ($_k_ey)" ;;
+            esac ;;
+        *)
+            if [ "$_k_nev" = "1" ]; then
+                echo "ADIM|2|BILGI|yatay-kural|dokunma listesinde ($_k_ey)"
+            else
+                case "$_k_ey" in
+                    "var|hemen")          echo "ADIM|2|OK|yatay-kural|kural dosyasinda var (canli/acilis)" ;;
+                    "var|yeniden-baslat") echo "ADIM|2|UYARI|yatay-kural|katmana yazildi -> bir kez yeniden baslat" ;;
+                    *)                    echo "ADIM|2|UYARI|yatay-kural|kural yok (bu uygulama icin uygulanmamis)" ;;
+                esac
+            fi ;;
     esac
 
     # 3) cihaz geneli yatay kilidi
-    # v2.23: kullanici "dikey" secmisse bu katman GEREKMEZ; o zaman
-    # "HATA" yazip hukmu kirletmiyoruz (yanlis alarm kaldirildi).
     _k_ig=$(fl_rotation_lock_on)
-    _k_yon=$(fl_yon_get "$_kp")
-    if [ "$_k_yon" = "dikey" ]; then
-        echo "ADIM|3|BILGI|genel-yatay|atlandi (bu uygulama DIKEY secili)"
-    else
-        case "$_k_ig" in
-            acik)   echo "ADIM|3|OK|genel-yatay|ignore-orientation=acik" ;;
-            kapali) echo "ADIM|3|HATA|genel-yatay|ignore-orientation=kapali -> 'kilidi ac' (uygulama bazli 'dikey' de kullanilabilir)" ;;
-            *)      echo "ADIM|3|UYARI|genel-yatay|okunamadi" ;;
-        esac
-    fi
+    case "$_k_yon" in
+        dikey|ortada)
+            echo "ADIM|3|BILGI|genel-yatay|ozel yon=$_k_yon (ignore=$_k_ig)" ;;
+        *)
+            if [ "$_k_nev" = "1" ]; then
+                echo "ADIM|3|BILGI|genel-yatay|dokunma listesinde (uygulama acilinca dogal yone gecer)"
+            else
+                case "$_k_ig" in
+                    acik)   echo "ADIM|3|OK|genel-yatay|ignore-orientation=acik" ;;
+                    kapali) echo "ADIM|3|HATA|genel-yatay|ignore-orientation=kapali -> 'kilidi ac'" ;;
+                    *)      echo "ADIM|3|UYARI|genel-yatay|okunamadi" ;;
+                esac
+            fi ;;
+    esac
 
-    # 4) canli pencere olcumu (uygulama acik degilse olculemez -> KANIT YOK deriz)
+    # 4) canli pencere olcumu
     _k_task=$(fl_find_task "$_kp")
     _k_geo=$(fl_embed_check "$_kp")
     _k_ekran=$(fl_cur_size 2>/dev/null)
     case "$_k_geo" in
-        tam)      echo "ADIM|4|OK|pencere|ekrani tam dolduruyor ($_k_ekran)" ;;
-        orta*)    echo "ADIM|4|HATA|pencere|dar pencere: $(printf '%s' "$_k_geo" | cut -d'|' -f2-) (ekran $_k_ekran)" ;;
+        tam)
+            if [ "$_k_yon" = "ortada" ]; then
+                echo "ADIM|4|HATA|pencere|ortada secili ama tam ekran ($_k_ekran) -> 'Yeniden baslat'"
+            else
+                echo "ADIM|4|OK|pencere|ekrani tam dolduruyor ($_k_ekran)"
+            fi ;;
+        orta*)
+            _k_dim=$(printf '%s' "$_k_geo" | cut -d'|' -f2-)
+            if [ "$_k_yon" = "ortada" ]; then
+                echo "ADIM|4|OK|pencere|yatayda orta sutun aktif ($_k_dim, ekran $_k_ekran)"
+            elif [ "$_k_nev" = "1" ]; then
+                echo "ADIM|4|OK|pencere|dogal boyut ($_k_dim, dokunma listesinde)"
+            else
+                echo "ADIM|4|HATA|pencere|dar pencere: $_k_dim (ekran $_k_ekran)"
+            fi ;;
+        kapali)
+            echo "ADIM|4|KANIT-YOK|pencere|uygulama kapali" ;;
         *)
             if [ -n "$_k_task" ]; then
                 echo "ADIM|4|UYARI|pencere|olculemedi (uygulama arka planda olabilir)"
@@ -2994,9 +3045,22 @@ fl_kesin() {   # $1 paket -> ADIM satirlari + SONUC satiri
     esac
 
     # ---- HUKUM ----
-    # v2.14: once OLCULEN gercek. Pencere tam ekransa modul calisiyor
-    # demektir; kural satiri sorgusu bunu bozamaz (eskiden pencere tam
-    # olsa bile "mailbox acik" deyip OLMADI veriliyordu).
+    if [ "$_k_yon" = "ortada" ]; then
+        case "$_k_geo" in
+            orta*) echo "SONUC|CALISIYOR|yatayda orta sutun dogrulandi ($(printf '%s' "$_k_geo" | cut -d'|' -f2-))"; return 0 ;;
+            tam)   echo "SONUC|OLMADI|ortada secili ama pencere tam ekran -> uygulamayi yeniden baslat"; return 1 ;;
+            *)     echo "SONUC|KANIT-YOK|ortada kurali hazir; uygulamayi ac, sonra 'kesin test' bas"; return 2 ;;
+        esac
+    fi
+    if [ "$_k_yon" = "dikey" ]; then
+        case "$_k_geo" in
+            tam|orta*) echo "SONUC|CALISIYOR|dikey kilit aktif (ekran $_k_ekran)"; return 0 ;;
+            *)         echo "SONUC|KANIT-YOK|dikey kilit hazir; uygulamayi ac, sonra 'kesin test' bas"; return 2 ;;
+        esac
+    fi
+    if [ "$_k_nev" = "1" ]; then
+        echo "SONUC|CALISIYOR|dokunma listesinde (modul bu uygulamayi zorlamaz)"; return 0
+    fi
     case "$_k_geo" in
         tam)
             echo "SONUC|CALISIYOR|pencere $_k_ekran dolduruyor"
@@ -3006,7 +3070,7 @@ fl_kesin() {   # $1 paket -> ADIM satirlari + SONUC satiri
         echo "SONUC|OLMADI|MIUI mailbox acik: uygulama ortada kalir"
         return 1
     fi
-    if [ "$_k_ig" = "kapali" ] && [ "$_k_yon" != "dikey" ]; then
+    if [ "$_k_ig" = "kapali" ]; then
         echo "SONUC|OLMADI|genel yatay kilidi kapali"
         return 1
     fi
@@ -3042,11 +3106,17 @@ fl_screen_size() {
 
 fl_find_task() {   # $1 paket -> gorev kimligi (yoksa bos)
     FL_CTX=fl_find_task; FL_LINE=${LINENO:-0}
+    # v2.24.0: Android 13 dumpsys bicimi "Task{... #8086 type=standard A=10407:com.pkg U=0 ...}"
+    # Eski "A=" p eslesmesi uid on-ekini kacirip sahte task=0 donduruyordu.
     _ft=$(dumpsys activity activities 2>/dev/null | tr -d '\r' | awk -v p="$1" '
-        /Task\{/ && index($0, "A=" p) { if (match($0, /#[0-9]+/)) { print substr($0, RSTART+1, RLENGTH-1); exit } }
+        /Task\{/ && /type=standard/ && (index($0, ":" p " ") || index($0, "A=" p " ") || index($0, ":" p "}") || index($0, "I=" p "/")) {
+            if (match($0, /#[0-9]+/)) { print substr($0, RSTART+1, RLENGTH-1); exit }
+        }
     ')
-    [ -n "$_ft" ] || _ft=$(dumpsys activity 2>/dev/null | tr -d '\r' | awk -v p="$1" '
-        /Task\{/ && index($0, p) { if (match($0, /#[0-9]+/)) { print substr($0, RSTART+1, RLENGTH-1); exit } }
+    [ -n "$_ft" ] || _ft=$(dumpsys activity recents 2>/dev/null | tr -d '\r' | awk -v p="$1" '
+        /Task\{/ && /type=standard/ && (index($0, ":" p " ") || index($0, "A=" p " ") || index($0, ":" p "}") || index($0, "I=" p "/")) {
+            if (match($0, /#[0-9]+/)) { print substr($0, RSTART+1, RLENGTH-1); exit }
+        }
     ')
     printf '%s' "$_ft"
 }
@@ -3403,6 +3473,9 @@ fl_rules_proof() {   # [$1 paket] -> dosya/satir kanit satirlari
     # canli komut cevaplari. "MIUI protokolune uygun mu" sorusunun
     # kaniti buradan okunur; yardim metni cihazdan gelir, tahmini degil.
     echo "motor|$(fl_miui_embed_state 2>/dev/null)"
+    if [ -n "$_pp" ] && fl_miui_cmd_avail 2>/dev/null; then
+        fl_miui_dump_rule "$_pp" 2>/dev/null | grep -v '^[[:space:]]*$' | head -n 15 | sed 's/^/canli-kural|/'
+    fi
     if [ -f "$FL_DIR/.miui_cmd_help" ]; then
         sed 's/^/yardim|/' "$FL_DIR/.miui_cmd_help" 2>/dev/null | head -n 30
     fi

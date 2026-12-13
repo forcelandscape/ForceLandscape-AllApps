@@ -1659,8 +1659,9 @@ async function setYon(pkg, val){
     toast("olmadı: " + hata);
   }
   busyEnd();
-  try{ await loadYon(); await loadApps(); }catch(e){}
+  try{ await loadYon(); await loadApps(); await loadStatus(); }catch(e){}
   await render();
+  await refreshOpenSheet(pkg, true);
 }
 
 async function setApp(pkg, val){
@@ -1684,9 +1685,11 @@ async function setApp(pkg, val){
     }
     await loadYon();
     await loadApps();
+    await loadStatus();
   }catch(e){ sonuc = "hata: " + (e.message || e); }
   busyEnd();
   await render();
+  await refreshOpenSheet(pkg, true);
   toast(nm + " → " + sonuc);
 }
 
@@ -1714,6 +1717,38 @@ async function setAppMode(pkg, on){
   }
   busyEnd();
   await render();
+  await refreshOpenSheet(pkg, true);
+}
+
+let OPEN_SHEET_PKG = "";
+async function refreshOpenSheet(pkg, reloadReal){
+  if(!OPEN_SHEET_PKG || OPEN_SHEET_PKG !== pkg) return;
+  const host = $("sheetHost");
+  if(!host || !host.innerHTML) { OPEN_SHEET_PKG = ""; return; }
+  const a = APPS.find(x => x.pkg === pkg);
+  if(a){
+    const bf = host.querySelector(`[data-force]`);
+    const bn = host.querySelector(`[data-never]`);
+    const ba = host.querySelector(`[data-appmode]`);
+    if(bf) bf.classList.toggle("on", a.dec === "force");
+    if(bn) bn.classList.toggle("on", a.dec !== "force");
+    if(ba){ ba.classList.toggle("on", !!a.am); ba.dataset.am = a.am ? "1" : "0"; }
+  }
+  yonPaint(pkg, YON[pkg] || "serbest");
+  if(reloadReal){
+    const el = $("sheetReal");
+    if(el){
+      try{
+        const real = kvParse(await out("verify " + sq(pkg)));
+        const rows = realStateRows(real);
+        const mbAcik = (real.mailbox === "aktif" || real.mailbox === "varsayilan") && YON[pkg] !== "ortada" && YON[pkg] !== "dikey";
+        const uyari = mbAcik
+          ? `<div class="warnbox" style="margin-top:9px">Bu uygulama <b>MIUI mailbox</b> (ortada telefon sütunu) kuralında. AOSP ayarları bunu kaldırmaz — <b>📬 mailbox kapat</b> düğmesine bas, sonra uygulamayı <b>↻ yeniden başlat</b>.</div>`
+          : "";
+        el.innerHTML = rows.map(([k,v])=>kv(k,v)).join("") + uyari;
+      }catch(e){}
+    }
+  }
 }
 
 /* v2.8: "gerçek durum" satırları — sistemden okunan değerleri Türkçeye çevirir.
@@ -2363,6 +2398,7 @@ document.addEventListener("click", async ev=>{
   if(d.close){
     const _h = $("sheetHost");
     if(typeof _h._askDone === "function"){ const _f = _h._askDone; _h._askDone = null; _f(false); return; }
+    OPEN_SHEET_PKG = "";
     _h.innerHTML = "";
     return;
   }
@@ -2425,7 +2461,8 @@ document.addEventListener("click", async ev=>{
           return kv(p[1].split("/").pop(), p[2] === "yok"
             ? "yok ✗"
             : `${p[3]} · ${p[4]} · ${p[5]}`);
-        return `<div class="hint mono" style="word-break:break-all">${esc(l.slice(6))}</div>`;
+        const rest = p.slice(1).join(" · ");
+        return `<div class="hint mono" style="word-break:break-all"><b>${esc(p[0])}:</b> ${esc(rest)}</div>`;
       }).join("") || `<div class="hint">kanıt satırı yok</div>`;
     }
     const satir = lines.filter(l => l.indexOf("satir|") === 0).length;
@@ -2495,8 +2532,9 @@ document.addEventListener("click", async ev=>{
     if(host) host.innerHTML = `<pre class="hint mono" style="white-space:pre-wrap;margin:0">${esc(metin)}</pre>`
       + `<div class="${hukum === "CALISIYOR" ? "okbox" : "warnbox"}" style="margin-top:9px">HÜKÜM: <b>${esc(hukum)}</b> — ${esc(sebep)}</div>`
       + (hukum !== "CALISIYOR" ? `<div class="hint" style="margin-top:6px">Olmadıysa: <b>Ayarlar → Rapor oluştur</b> ve dosyayı gönder; ayrıca bir kez yeniden başlatıp tekrar dene.</div>` : "");
-    try{ await loadApps(); }catch(e){}
+    try{ await loadYon(); await loadApps(); await loadStatus(); }catch(e){}
     await render();
+    await refreshOpenSheet(pkg2, false);
     return;
   }
   if(d.kesin){
@@ -2533,10 +2571,13 @@ document.addEventListener("click", async ev=>{
       toast(appName(d.mailbox) + " → mailbox kapalı ✓ · şimdi “↻ yeniden başlat”");
       LAST_OP = "mailbox kapatıldı: " + d.mailbox;
     }catch(e){ toast("olmadı: " + (e.message || e)); }
-    busyEnd(); await render();
+    busyEnd();
+    try{ await loadYon(); await loadApps(); await loadStatus(); }catch(e){}
+    await render();
+    await refreshOpenSheet(d.mailbox, true);
     return;
   }
-  if(d.detail){ await openAppSheet(d.detail); return; }
+  if(d.detail){ OPEN_SHEET_PKG = d.detail; await openAppSheet(d.detail); return; }
   if(d.open){ await appAction("app-start", d.open, "açıldı"); return; }
   if(d.stop){ await appAction("app-stop", d.stop, "durduruldu"); return; }
   if(d.restart){ await appAction("app-restart", d.restart, "yeniden başlatıldı"); return; }

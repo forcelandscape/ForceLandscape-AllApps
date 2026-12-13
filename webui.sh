@@ -208,7 +208,7 @@ set)  # set <paket> <force|never|auto>
     # geri alma bir sonraki toplu "Uygula"ya kaliyordu (sahada: kullanici
     # kapatiyor, 5 dakika sonra hala yatay zorlanmis goruyordu).
     case "$_v" in
-        never|auto)
+        never)
             # v2.9: geri alma DOGRULANIR; basarisizsa OK yazilmaz
             _rr=$(fl_revert_pkg "$_p")
             case "$_rr" in
@@ -217,11 +217,25 @@ set)  # set <paket> <force|never|auto>
                         fl_log "webui: $_p -> $_v REDDEDILDI ($_rr)"
                         fl_cache_update_one "$_p"; exit 1 ;;
             esac ;;
+        auto)
+            # v2.24.0: Otomatik modda gercek karari yeniden hesapla ve onu uygula!
+            fl_maps_reset
+            if [ "$(fl_app_decision "$_p")" = "force" ]; then
+                _fo=$(fl_force_apply "$_p" 2>/dev/null); _frc=$?
+                _rv="otomatik=yatay ($(printf '%s' "$_fo" | cut -d'|' -f4-))"
+                if [ "$_frc" != "0" ]; then
+                    fl_log "webui: $_p -> auto(force) HATA ($_rv)"
+                    fl_cache_update_one "$_p"
+                    echo "HATA|$_p|auto|$_rv"; exit 1
+                fi
+            else
+                _rr=$(fl_revert_pkg "$_p")
+                case "$_rr" in
+                    OK*) _rv="otomatik=dokunma ($(printf '%s' "$_rr" | cut -d'|' -f3-))" ;;
+                    *)   echo "HATA|$_p|$_rr"; fl_cache_update_one "$_p"; exit 1 ;;
+                esac
+            fi ;;
         *)
-            # v2.14: "Yatay zorla" = TEK pakete TUM katmanlar (letterbox +
-            # MIUI mailbox + yatay kurali + ekrana-yay), her biri olculur.
-            # Eski yol sadece letterbox yaziyordu; MIUI'li cihazda secim
-            # ekranda hicbir sey degistirmiyordu.
             _fo=$(fl_force_apply "$_p" 2>/dev/null); _frc=$?
             _rv=$(printf '%s' "$_fo" | cut -d'|' -f4-)
             [ -n "$_rv" ] || _rv="uygulandi"
@@ -233,6 +247,7 @@ set)  # set <paket> <force|never|auto>
             fi
             ;;
     esac
+    [ -s "$FL_QUEUE" ] && fl_compat_targets 2>/dev/null
     fl_log "webui: $_p -> $_v ($_rv)"
     fl_cache_update_one "$_p"
     echo "OK|$_p|$_v|$_rv"
@@ -489,6 +504,7 @@ uygula-hepsi)   # uygula-hepsi <paket> : TEK DUGME - her katmani uygula + olc
     _p=$2
     [ -n "$_p" ] || { echo "HATA|paket yok"; exit 1; }
     _o=$(fl_uygula_hepsi "$_p" 2>/dev/null); printf '%s\n' "$_o"
+    fl_cache_update_one "$_p"
     case "$(printf '%s\n' "$_o" | grep -m1 '^SONUC|')" in
         *"|CALISIYOR|"*) exit 0 ;;
         *"|KANIT-YOK|"*) exit 2 ;;
@@ -501,6 +517,7 @@ kapat-hepsi)    # kapat-hepsi <paket> : TEK DUGME - her seyi geri al + dogrula
     _p=$2
     [ -n "$_p" ] || { echo "HATA|paket yok"; exit 1; }
     _o=$(fl_kapat_hepsi "$_p" 2>/dev/null); printf '%s\n' "$_o"
+    fl_cache_update_one "$_p"
     case "$(printf '%s\n' "$_o" | grep -m1 '^SONUC|')" in
         *"|CALISIYOR|"*) exit 0 ;;
         *)               exit 1 ;;
@@ -540,21 +557,20 @@ mailbox)  # mailbox <paket> <ac|kapat|durum>  -> MIUI ortadaki sutunu
     # ile YATAY kuralini da siliyordu -> butonlar birbirinin isini bozuyordu.
     case "$_v" in
         ac|on|1)
-            # v2.23.4: ESKI HATA — buton "ac" derken durum "kapali" donuyordu.
-            # Kullanici haklı: basinca tersini yapiyor gibi gorunuyordu.
-            # Sebep: fl_miui_cmd_mailbox "successful" cevabina guveniyordu,
-            # oysa servis paket icin config yoksa yazmayi SESSIZCE YUTUYOR.
-            # Artik: config hazirla -> yaz -> SERVISTEN GERI OKU -> dogrula.
+            case "$(fl_yon_get "$_p")" in dikey|ortada) fl_yon_del "$_p" ;; esac
+            fl_list_del "$FL_NEVER" "$_p"
             _r=$(fl_mb_write2 "$_p" true 2>/dev/null)
             case "$_r" in
                 ok*)  fl_mb_save "$_p" ;;
                 *)    echo "HATA|kural-dosyasi|$(printf '%s' "$_r" | cut -d'|' -f2-)"; exit 1 ;;
             esac
             if fl_miui_cmd_mailbox "$_p" true; then
+                fl_cache_update_one "$_p"
                 echo "OK|mailbox|ac|kapali|canli=ok"
                 fl_log "webui: mailbox AC $_p -> kapali (canli DOGRULANDI: dump-rule)"
             else
                 _mbst=$(fl_mb_state "$_p")
+                fl_cache_update_one "$_p"
                 echo "OK|mailbox|ac|$_mbst|canli=YOK"
                 fl_evt WARN "mailbox ac $_p" 1 \
                     "kural dosyasina yazildi, dosya durumu=$_mbst, ama MIUI servisi kurali yazmadi" \
