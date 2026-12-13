@@ -10,15 +10,13 @@
 MODDIR=${0%/*}
 [ -f "$MODDIR/landscape.sh" ] || MODDIR=/data/adb/modules/force_landscape_all
 . "$MODDIR/landscape.sh"
+# landscape.sh TERM tuzagini ez: watch.sh kapatilirken temiz ciksin, sahte crash yazmasin
+trap 'rm -f "$FL_DIR/watch.pid" 2>/dev/null; exit 0' TERM INT
 
 fl_prepare
 # Eski / cift watch.sh orneklerini temizle (asla duplicate surec calismasin)
-for _pd in /proc/[0-9]*; do
-    _pp=${_pd#/proc/}
-    [ "$_pp" = "$$" ] && continue
-    if [ -r "$_pd/cmdline" ] && tr '\0' ' ' < "$_pd/cmdline" 2>/dev/null | grep -q "force_landscape_all/watch.sh"; then
-        kill "$_pp" 2>/dev/null
-    fi
+for _pp in $(ps -ef 2>/dev/null | awk -v me="$$" -v par="$PPID" '/force_landscape_all\/watch\.sh/ && !/awk/ && !/webui\.sh/ && !/ -c / { if ($2 != me && $2 != par) print $2 }'); do
+    kill -9 "$_pp" 2>/dev/null
 done
 echo $$ > "$FL_DIR/watch.pid" 2>/dev/null
 LOG="$FL_LOG"
