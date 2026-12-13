@@ -118,8 +118,8 @@ COMPAT_ID=174042936            # Android 13: FORCE_RESIZE_APP
 # SAHA KANITI: tek id (174042936) kullanildiginda "ekrana yay" acarken
 # disable PORTRAIT_ONLY kapiciyi kapatiyordu -> ozellik hic calismiyordu.
 FL_ID_GATE=${FL_ID_GATE:-174042980}        # OVERRIDE_MIN_ASPECT_RATIO (KAPICI)
-FL_ID_LARGE=${FL_ID_LARGE:-180326787}      # OVERRIDE_MIN_ASPECT_RATIO_LARGE
-FL_ID_MEDIUM=${FL_ID_MEDIUM:-180326787}
+FL_ID_LARGE=${FL_ID_LARGE:-180326787}      # OVERRIDE_MIN_ASPECT_RATIO_LARGE (16:9)
+FL_ID_MEDIUM=${FL_ID_MEDIUM:-180326845}    # OVERRIDE_MIN_ASPECT_RATIO_MEDIUM (3:2 = 16:10 tablet dostu)
 FL_ID_PONLY=${FL_ID_PONLY:-203647190}      # ..._PORTRAIT_ONLY
 FL_ID_ANYORIENT=${FL_ID_ANYORIENT:-310816437}  # Android 14+
 COMPAT_BUDGET=120             # saniye (boot'u bekletmemek icin butce)
@@ -1750,7 +1750,7 @@ fl_compat_errors_tail() {  # $1 = satir sayisi
 #      oyun cokmez (zaten boyutlanabilir hale getirir).
 # ============================================================
 FL_AM_GATE=OVERRIDE_MIN_ASPECT_RATIO
-FL_AM_LIST="OVERRIDE_MIN_ASPECT_RATIO OVERRIDE_MIN_ASPECT_RATIO_LARGE OVERRIDE_MIN_ASPECT_RATIO_PORTRAIT_ONLY OVERRIDE_ANY_ORIENTATION_TO_USER"
+FL_AM_LIST="OVERRIDE_MIN_ASPECT_RATIO OVERRIDE_MIN_ASPECT_RATIO_LARGE OVERRIDE_MIN_ASPECT_RATIO_MEDIUM OVERRIDE_MIN_ASPECT_RATIO_PORTRAIT_ONLY OVERRIDE_ANY_ORIENTATION_TO_USER"
 
 # ============================================================
 #  v2.8 — MIUI ORTA-PENCERE (activity embedding) KAPATMA
@@ -3060,7 +3060,7 @@ fl_ids_of_pkg() {   # $1 paket -> bu uygulamaya uygulanmis olabilecek id listesi
 # Bu id "kapali olmasi gereken" mi? (0 = evet, 1 = hayir)
 fl_id_should_off() {
     FL_CTX=fl_id_should_off; FL_LINE=${LINENO:-0}
-    case " $COMPAT_ID OVERRIDE_MIN_ASPECT_RATIO OVERRIDE_MIN_ASPECT_RATIO_LARGE OVERRIDE_ANY_ORIENTATION_TO_USER " in
+    case " $COMPAT_ID OVERRIDE_MIN_ASPECT_RATIO OVERRIDE_MIN_ASPECT_RATIO_LARGE OVERRIDE_MIN_ASPECT_RATIO_MEDIUM OVERRIDE_ANY_ORIENTATION_TO_USER " in
         *" $1 "*) return 0 ;;
     esac
     return 1
@@ -3091,7 +3091,7 @@ fl_id_num() {   # $1 kimlik adi -> change id (sayisal)
         FORCE_RESIZE_APP)                        echo "${COMPAT_ID:-174042936}" ;;
         OVERRIDE_MIN_ASPECT_RATIO)               echo "${FL_ID_GATE:-174042980}" ;;
         OVERRIDE_MIN_ASPECT_RATIO_LARGE)         echo "${FL_ID_LARGE:-180326787}" ;;
-        OVERRIDE_MIN_ASPECT_RATIO_MEDIUM)        echo "${FL_ID_MEDIUM:-180326787}" ;;
+        OVERRIDE_MIN_ASPECT_RATIO_MEDIUM)        echo "${FL_ID_MEDIUM:-180326845}" ;;
         OVERRIDE_MIN_ASPECT_RATIO_PORTRAIT_ONLY) echo "${FL_ID_PONLY:-203647190}" ;;
         OVERRIDE_ANY_ORIENTATION_TO_USER)        echo "${FL_ID_ANYORIENT:-310816437}" ;;
         *)  # bilinmeyen ad: ROM'un kendi haritasindan oku, yoksa kapici
@@ -3141,7 +3141,7 @@ fl_reset_pkg_ids() {   # $1 paket -> "temiz" | "kalan:id1,id2"
     # kendi id'sini eklemis olabilir. Bilinen tum id'ler icin bir kez
     # daha reset atilir (idempotent).
     for _id in $COMPAT_ID OVERRIDE_MIN_ASPECT_RATIO OVERRIDE_MIN_ASPECT_RATIO_LARGE \
-               OVERRIDE_ANY_ORIENTATION_TO_USER OVERRIDE_MIN_ASPECT_RATIO_PORTRAIT_ONLY; do
+               OVERRIDE_MIN_ASPECT_RATIO_MEDIUM OVERRIDE_ANY_ORIENTATION_TO_USER OVERRIDE_MIN_ASPECT_RATIO_PORTRAIT_ONLY; do
         case " $(fl_ids_of_pkg "$_rp") " in *" $_id "*) continue ;; esac
         [ "$(fl_change_state "$_id" "$_rp")" = "enabled" ] || continue
         fl_id_should_off "$_id" || continue
@@ -3616,22 +3616,58 @@ fl_appmode_apply() {   # $1 paket -> "ok|<yontemler>" | "fail|<sebep>" (return 1
     _sdk=$(getprop ro.build.version.sdk 2>/dev/null)
     case "$_sdk" in ''|*[!0-9]*) _sdk=33 ;; esac
 
-    # 1) KAPICI: acilmadan hicbir oran override'i islemez
-    # v2.23.4 DUZELTME: "$( )" ATAMASINDAN SONRA $? HER ZAMAN 0'dir
-    # (atama komutunun kendi cikis kodu). Eski kod "_w=$(...); _ok=$?" ile
-    # komutun basarisini olcuyordu -> her zaman 0 -> kapici reddetse bile
-    # "basarili" sayiliyordu. Bu yuzden "ekrana yay" cihazda sessizce
-    # yarim kaliyordu. Artik if ile dogrudan cikis kodu olculur.
+    # 1) FORCE_RESIZE_APP + KAPICI: acilmadan hicbir oran override'i islemez
+    if fl_am_cmd enable "$COMPAT_ID" "$_ap" >/dev/null 2>&1; then
+        fl_compat_status_set "$_ap" ok "am"
+    fi
     if _w=$(fl_am_cmd enable "$FL_AM_GATE" "$_ap" 2>/dev/null); then _ok=0; else _ok=1; fi
     _st=$(fl_am_state "$FL_AM_GATE" "$_ap")
     [ "$_ok" = "0" ] || [ "$_st" = "on" ] || { echo "fail|kapici-reddetti"; return 1; }
     _m="MIN:${_w:-state}"
 
-    # 2) 16:9'a kadar izin -> sag-sol bantlar kalkar (genis ekran doldurma)
-    if _w=$(fl_am_cmd enable OVERRIDE_MIN_ASPECT_RATIO_LARGE "$_ap" 2>/dev/null); then
-        _m="$_m LARGE:$_w"
+    # 2) Ekran en/boy oranina gore dogru hedef sec (v2.24.0):
+    #    16:10 (2880x1800 = 1.60) tablette LARGE (16:9 = 1.78) acilirsa Android
+    #    alttan ~180px kesip siyah bant birakir! 16:10/3:2 ekranlarda LARGE
+    #    sifirlanir ve MEDIUM (3:2 = 1.50) acilir -> kenardan kenara tam ekran.
+    _ap_sz=$(fl_cur_size 2>/dev/null)
+    _ap_w=$(printf '%s' "$_ap_sz" | cut -dx -f1)
+    _ap_h=$(printf '%s' "$_ap_sz" | cut -dx -f2)
+    _ap_ratio=160
+    case "${_ap_w}${_ap_h}" in
+        ''|*[!0-9]*) _ap_ratio=160 ;;
+        *)
+            if [ "$_ap_w" -gt 0 ] && [ "$_ap_h" -gt 0 ]; then
+                if [ "$_ap_w" -ge "$_ap_h" ]; then
+                    _ap_ratio=$(( _ap_w * 100 / _ap_h ))
+                else
+                    _ap_ratio=$(( _ap_h * 100 / _ap_w ))
+                fi
+            fi ;;
+    esac
+
+    _ap_target="OVERRIDE_MIN_ASPECT_RATIO_MEDIUM"
+    _ap_tname="MEDIUM(3:2)"
+    if [ "$_ap_ratio" -ge 178 ]; then
+        _ap_target="OVERRIDE_MIN_ASPECT_RATIO_LARGE"
+        _ap_tname="LARGE(16:9)"
+        fl_am_cmd reset OVERRIDE_MIN_ASPECT_RATIO_MEDIUM "$_ap" >/dev/null 2>&1 || :
+    elif [ "$_ap_ratio" -ge 150 ]; then
+        fl_am_cmd reset OVERRIDE_MIN_ASPECT_RATIO_LARGE "$_ap" >/dev/null 2>&1 || :
     else
-        _m="$_m LARGE:-"
+        _ap_target=""
+        _ap_tname="RESIZE"
+        fl_am_cmd reset OVERRIDE_MIN_ASPECT_RATIO_LARGE "$_ap" >/dev/null 2>&1 || :
+        fl_am_cmd reset OVERRIDE_MIN_ASPECT_RATIO_MEDIUM "$_ap" >/dev/null 2>&1 || :
+    fi
+
+    if [ -n "$_ap_target" ]; then
+        if _w=$(fl_am_cmd enable "$_ap_target" "$_ap" 2>/dev/null); then
+            _m="$_m $_ap_tname:$_w"
+        else
+            _m="$_m $_ap_tname:-"
+        fi
+    else
+        _m="$_m $_ap_tname:ok"
     fi
 
     # 3) "sadece dikey aktiviteye uygula" kisitini kaldir
@@ -3648,18 +3684,15 @@ fl_appmode_apply() {   # $1 paket -> "ok|<yontemler>" | "fail|<sebep>" (return 1
     fi
     # 5) v2.8: "komut basarili dedi" YETMEZ -> sistemden gercek durumu oku
     _st_gate=$(fl_change_state "$FL_AM_GATE" "$_ap")
-    _st_large=$(fl_change_state OVERRIDE_MIN_ASPECT_RATIO_LARGE "$_ap")
-    # DIKKAT: "unknown" (ROM 'am compat state' bilmiyor) OLUMCUL DEGIL.
-    # Sadece sistem ACIKCA "disabled" derse basarisiz say.
+    _st_tgt="$_ap_target"
+    [ -n "$_st_tgt" ] || _st_tgt="OVERRIDE_MIN_ASPECT_RATIO_LARGE"
+    _st_large=$(fl_change_state "$_st_tgt" "$_ap")
     case "$_st_gate" in
         disabled) echo "fail|dogrulanmadi(gate=disabled)"; return 1 ;;
     esac
-    # v2.23.4: "dogrulandi" YALNIZCA gercekten okunabilen alanlar icin.
-    # Cihaz logunda "gate=unknown,large=unknown" goruldu: ROM `am compat state`
-    # cevap vermiyor. Eskiden buna ragmen "dogrulandi" yaziyordu = YALAN.
     _ap_g=$_st_gate; [ "$_ap_g" = "unknown" ] && _ap_g="okunamadi"
     _ap_l=$_st_large; [ "$_ap_l" = "unknown" ] && _ap_l="okunamadi"
-    _m="$_m gate=$_ap_g($FL_ID_GATE) large=$_ap_l($FL_ID_LARGE)"
+    _m="$_m gate=$_ap_g($FL_ID_GATE) oran=$_ap_l($(fl_id_num "$_st_tgt"))"
 
     # 6) v2.11: MIUI mailbox (asil neden) + "强制横屏" kurali.
     #    AOSP anahtarlari MIUI'nin ortadaki telefon sutununu KALDIRMAZ;
